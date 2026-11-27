@@ -4966,7 +4966,7 @@
             "outputs_independent": true
           },
           "observation_contracts": {
-            "outputs_independent": "Main plot hidden; comparison image and explanation visible; comparison statistics hidden, estimates unchanged."
+            "outputs_independent": "Main plot hidden; comparison image visible; no generic explanation in a valid layout. Show only applicable layout warnings; comparison statistics hidden, estimates unchanged. Common-sample notes accompany statistics only when additional exclusions occur."
           },
           "expected_result_visibility": {
             "plot": false,
@@ -18611,7 +18611,7 @@
             "comparison_restored": true
           },
           "observation_contracts": {
-            "comparison_restored": "Both images render with their own titles and settings; independent coefficients, intervals and comparison statistics unchanged."
+            "comparison_restored": "Both images render with independent settings. Main retains its probability title; comparison uses its raw-probability label context. Earlier overlay/logit titles remain in their original stores and return with that context. Independent coefficients, intervals and comparison statistics unchanged."
           },
           "expected_result_visibility": {
             "plot": true,

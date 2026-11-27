@@ -50,5 +50,7 @@ vignettes/regex_syntax.txt
 ^research$
 ^binned_banding\.jpg$
 
+^data/EXAMPLES\.md$
+^data/(income-training|school-mathematics)\.omv$
 ^dev$
 ^\.jamovi-dev$

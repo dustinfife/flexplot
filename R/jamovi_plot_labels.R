@@ -5,12 +5,15 @@ jamovi_plot_label_row = function(role, variable, value="", display, context=NULL
   list(key=key, role=role, variable=variable, value=value, display=display, label="")
 }
 
-jamovi_plot_label_catalog = function(plot, layout, context=NULL) {
+jamovi_plot_label_catalog = function(plot, layout, context=NULL, include_titles=FALSE) {
   if (!is.null(context)) return(jamovi_plot_scoped_catalog(plot,layout,context))
   x = layout$x
   if (is.null(x)) x = jamovi_plot_axis_key(plot,"x")
   rows = list(jamovi_plot_label_row("x", paste(x,collapse=""), display="X-axis label"),
     jamovi_plot_label_row("y", jamovi_plot_axis_key(plot,"y"), display="Y-axis label"))
+  if (include_titles) rows = c(list(
+    jamovi_plot_label_row("title","plot",display="Plot title"),
+    jamovi_plot_label_row("subtitle","plot",display="Plot subtitle")),rows)
   group = layout$group
   guides = if (length(group) || isTRUE(layout$comparison))
     jamovi_plot_label_guides(plot,jamovi_plot_build_legend_metadata(plot)) else list()
@@ -65,9 +68,9 @@ jamovi_plot_remember_labels = function(store, current) {
 }
 
 jamovi_plot_sync_labels = function(options, plot=NULL, layout=NULL, context=NULL,
-                                    rows="plotLabels", retained="plotLabelStore") {
+                                    rows="plotLabels", retained="plotLabelStore", include_titles=FALSE) {
   store = jamovi_plot_remember_labels(options[[retained]],options[[rows]])
-  catalog = if (is.null(plot)) list() else if (is.null(context)) jamovi_plot_label_catalog(plot,layout) else
+  catalog = if (is.null(plot)) list() else if (is.null(context)) jamovi_plot_label_catalog(plot,layout,include_titles=include_titles) else
     tryCatch(jamovi_plot_label_catalog(plot,layout,context),error=function(error) list())
   keys = vapply(store,`[[`,character(1),"key")
   for (i in seq_along(catalog)) {

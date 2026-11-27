@@ -88,7 +88,7 @@ const {pathToFileURL} = require('node:url');
             const editor = nodes.find(item=>item.name===name);
             assert.equal(editor.height,'large');assert.equal(editor.type,'ListBox');
             assert.ok(editor.contentLink.includes(name==='comparisonPlotLabels' ? 'modifyComparisonPlotLabels' : 'modifyPlotLabels'));
-            if (runtime && analysis!=='mixedmodel') require('./jamovi-binomial-visibility.cjs')(fs.readFileSync(runtime,'utf8'),editor,null,compilerPath);
+            if (runtime) require('./jamovi-binomial-visibility.cjs')(fs.readFileSync(runtime,'utf8'),editor,null,compilerPath);
         }
 
         const dual = controls.has('comparisonTerms');

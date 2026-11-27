@@ -4,6 +4,9 @@ title: Flexplot
 menuGroup: Flexplot
 version: '1.0.0'
 jas: '1.2'
+description:
+  main: >-
+    Explore numeric and categorical outcomes with automatically selected plots, conditioning panels, fitted summaries and reference ghost lines.
 
 options:
     - name: data

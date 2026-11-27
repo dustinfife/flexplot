@@ -34,3 +34,35 @@ test_that("LM and GLM publish independent label editors through the real host pr
     expect_equal(restored$options$comparisonPlotLabels,options$comparisonPlotLabels)
   }
 })
+
+
+test_that("Mixed generated title rows round trip through real host options", {
+  jmvcore:::initProtoBuf()
+  message = jmvcore:::RProtoBuf_new(get("jamovi.coms.AnalysisOptions",asNamespace("jmvcore")))
+  template = jmvcore:::RProtoBuf_new(get("jamovi.coms.AnalysisOption",asNamespace("jmvcore")))
+  initial = list(out="y",preds=c("x","z"),cluster="id",compare=TRUE,graphic=TRUE,
+    comparisonGraphic=TRUE,modelTerms=list("x","z"),comparisonFixed="x",comparisonTerms=list("x"),
+    predictionType="population",comparisonPredictionType="population",plotX="x",comparisonX="x")
+  message$names=names(initial)
+  message$options=lapply(initial,jamovi_mixed_saved_option,option_template=template,group_template=message)
+  options=flexplot:::mixedmodelOptions$new();options$fromProtoBuf(message)
+  analysis=flexplot:::mixedmodelClass$new(options=options,data=jamovi_mixed_test_data())
+  expect_true(analysis$run())
+  for(name in c("plotLabels","comparisonPlotLabels")) {
+    rows=options[[name]]
+    expect_identical(rows[[1]]$role,"title")
+    rows[[1]]$label=paste(name,"native title")
+    option=options$option(name);option$value=rows
+  }
+  analysis$optionsChangedHandler(c("plotLabels","comparisonPlotLabels"));expect_true(analysis$run())
+  for(cycle in 1:2) {
+    reopened=flexplot:::mixedmodelOptions$new();reopened$fromProtoBuf(options$asProtoBuf())
+    for(name in c("plotLabels","plotLabelStore","comparisonPlotLabels","comparisonPlotLabelStore"))
+      expect_identical(reopened[[name]],options[[name]])
+    restored=flexplot:::mixedmodelClass$new(options=reopened,data=jamovi_mixed_test_data())
+    expect_true(restored$run())
+    expect_identical(reopened$plotLabels[[1]]$label,"plotLabels native title")
+    expect_identical(reopened$comparisonPlotLabels[[1]]$label,"comparisonPlotLabels native title")
+    options=reopened
+  }
+})

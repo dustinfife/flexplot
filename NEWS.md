@@ -1,5 +1,42 @@
 # flexplot 0.27.0
 
+## jamovi module
+
+* All four analyses now pair their output with clearer controls and descriptions:
+  Flexplot, Linear Model, Generalized Linear Model and Mixed Models. Two registered
+  Data Library examples and README walkthroughs demonstrate conditioning, reference
+  curves, model comparisons, logistic displays and clustered data.
+* Linear and generalized linear models support explicit interactions and squared
+  terms, independent model specifications and common-sample comparisons. Main and
+  comparison visualizations have independent output choices and label editors.
+* Generalized Linear Model provides Gaussian, binomial/logit, Poisson/log,
+  Gamma/log, Gamma/inverse and negative-binomial/log fits. The interface displays
+  the selected concrete family/link and retains existing automatic outcome
+  resolution for compatible saved analyses. Probability/logit and raw/overlay
+  choices describe the effective display without changing the fitted model.
+* Mixed Models supports random intercepts and selected random slopes, REML/ML,
+  and cluster-adjusted, population-level and cluster-specific visualizations.
+  New analyses default to cluster-adjusted plots; saved prediction choices remain
+  independent. Model comparisons use ML refits while estimates/visualizations
+  retain the requested fitting method. Both native label editors now include
+  title and subtitle rows alongside existing axis, legend and panel labels.
+* Ordinary Flexplot improves fit/ghost suppression and measurement-aware bin
+  controls. Plot-local diagnostics, concise statistical notes and bibliography
+  handling improve output readability while preserving unaffected results.
+* Saved custom labels and display preferences survive supported option changes;
+  GLM labels remain scoped to their plot meaning. Recalculation refreshes cached
+  output after installing the update.
+
+## Linear-model pairwise confidence intervals
+
+* Individual, **unadjusted 95% residual-t confidence intervals** replace the prior
+  Tukey–Kramer/Bonferroni paths for pairwise factor contrasts. These are individual
+  intervals, not simultaneous familywise intervals.
+* The change affects both jamovi **Linear Model** and public
+  `estimates(lm(...))`. Contrast estimates, full covariance-based standard errors
+  and Cohen's d are unchanged. GLM and Mixed Models inference is unchanged.
+* Previously cached results require recalculation to obtain the new bounds.
+
 ## Model comparisons
 
 * `compare_fits()` is now the canonical API. `compare.fits()` remains an exported,

@@ -4,6 +4,9 @@ title: Linear Model
 menuGroup: Flexplot
 version: '1.0.0'
 jas: '1.2'
+description:
+  main: >-
+    Fit linear models with main effects, interactions and squared terms; examine estimates and compare models with independent visualizations.
 # Keep the public R wrapper in R/glmbasic.R when regenerating R6 classes.
 export: false
 

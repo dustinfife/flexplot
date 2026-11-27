@@ -6,35 +6,47 @@ jms: '1.0'
 authors:
   - Dustin Fife
 maintainer: Dustin Fife <fife.dustin@gmail.com>
-date: '2019-08-05'
+date: '2026-11-27'
 type: R
 description: >-
-  The flexplot suite is a graphically-based set of tools for doing data
-  analysis. Flexplot allows users to specify a formula and the software
-  automatically choses what sort of graphic to present. glinmod allows linear
-  modeling and, like flexplot,  chooses an appropriate graphic to present
-  alongside the statistical 
+  Explore data and statistical models through graphics. Flexplot selects plots
+  for numeric and categorical variables and supports conditioning panels and
+  reference curves. Linear, generalized linear and linear mixed models pair
+  estimates and model comparisons with independently configurable visualizations.
+datasets:
+  - name: Income training
+    path: income-training.omv
+    description: Simulated income, training group and education; explore conditioning, interactions and logistic predictions. Created by Dustin Fife.
+    tags: [Flexplot, Linear Model, Generalized Linear Model]
+  - name: School mathematics
+    path: school-mathematics.omv
+    description: Mathematics achievement for 7,185 students in 160 schools; compare cluster-adjusted and cluster-specific visualizations. Existing Flexplot math data, matching nlme MathAchieve.
+    tags: [Mixed Models, Multilevel]
 analyses:
   - title: Flexplot
     name: flexplota
+    description: Explore numeric and categorical outcomes with automatically selected plots, conditioning panels, fitted summaries and reference ghost lines.
     ns: flexplot
     menuGroup: Flexplot
     menuTitle: Flexplot
     category: analyses
   - title: Linear Model
     name: glmbasic
+    description: Fit linear models with main effects, interactions and squared terms; examine estimates and compare models with independent visualizations.
     ns: flexplot
     menuGroup: Flexplot
     menuTitle: Linear Model
     category: analyses
   - title: Generalized Linear Model
     name: glmgeneralized
+    description: Fit generalized linear models for binary, count and positive continuous outcomes; inspect distribution-specific estimates and independently visualize model comparisons.
     ns: flexplot
     menuGroup: Flexplot
     menuTitle: Generalized Linear Model
     category: analyses
   - title: Mixed Models
     name: mixedmodel
+    description: Fit linear mixed models with a cluster variable, random intercepts and optional random slopes; compare models and visualize cluster-adjusted, population-level or cluster-specific predictions.
     ns: flexplot
     menuGroup: Flexplot
     menuTitle: Mixed Models

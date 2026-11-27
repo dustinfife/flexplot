@@ -1641,3 +1641,89 @@ References block. The already-confirmed native reference component can retain
 old [3]/[4] in an existing view even after empty refs arrive; fully reopening the
 view/jamovi clears that stale display. No host renderer/CSS workaround was added.
 Latest module is left installed for manual review; comprehensive E2E stays paused.
+
+
+## Stage 12C checkpoint — 2026-11-27
+
+Bounded submission corrections completed on `ggplot-objects`, unchanged HEAD
+`e2554ace`; **all changes remain uncommitted and unpushed**. The Stage 12B audit
+is preserved. Full details, current requirement dispositions and limitations are
+in the [Stage 12C audit](RELEASE-READINESS-AUDIT.md#stage-12c--submission-corrections-checkpoint-2026-11-27).
+This is an implementation review checkpoint, not release/submission approval.
+
+- Registered two existing public, data-only examples: Income training (207 x 6)
+  for Flexplot/LM/GLM; School mathematics (7,185 x 6, 160 schools) for Mixed.
+  Native library cards/imports verified. Values, labels, types, category order and
+  missingness roundtrip verified; original R datasets unchanged. Sources/permissions
+  and reproducible validation are in `data/EXAMPLES.md` and
+  `dev/jamovi/prepare-library-examples.R`. The exact nlme 3.1-168 source note grants
+  GPL-2-or-later; retained in ignored diagnostic evidence.
+- README.md/Rmd now explain jamovi installation and four distinctive, reproducible
+  workflows. Module/analysis descriptions completed, stale badges/ref corrected;
+  useful R documentation retained. All four documented fits/renderers checked
+  against the actual installed module and native option labels, not all GUI clicks.
+- NEWS records major jamovi changes and the established individual, unadjusted
+  residual-t LM pairwise 95% CI policy, both affected APIs and cache recalculation.
+- Mixed now opts into native title/subtitle rows through existing catalog/binding
+  machinery. Existing keys, independent settings, rendering/statistics retained.
+  Focused source/real-protobuf/installed tests plus actual native edits, output/editor
+  disable/restore and save/reopen verify the bounded fix.
+- GLM image discrepancy did not reproduce with settled results: saved images match
+  HTML-export bytes; reopened titles persist and remain editable. Historical cause
+  remains unknown; no GLM production fix. LM-11/6 and GLM-23/8 observation prose
+  reconciled with intended conditional notes/scoped titles; numeric references and
+  option sequences unchanged. Original ledgers retained; no entire scenario rerun.
+- Removed 17 tracked `.DS_Store` files; existing ignore rule applies. Retained
+  `R/00jmv.R` and four `.h.R` sources. Ordinary R source build/install/load passed.
+- Licensing clearance sheet has precise questions, routes/fallbacks and unsent
+  drafts. No license/dependency changes or external correspondence. Relevant own-code,
+  cowplot/party and incorporated-code permissions remain unresolved gates.
+
+Focused source: **356 assertions / 19 cases**. Native: **188 / 5**. Installed new
+regressions: **46 / 2**. Each final group has zero failures, errors, test warnings
+or skips. Installed four-example checks and independent LM/GLM/lme4 fits passed.
+UI compile and established cached isolated module build/install passed, with source/
+archive/payload and running-GUI identity verified. Existing startup warning and
+2 LM prediction-range clipping warnings outside test assertions are recorded in
+the audit. No baseline regeneration; all 153 protected inventory files unchanged,
+including the 140 SVGs. `git diff --check` passed.
+
+Latest installed version stays 0.27.0. Source fingerprint
+`a700833d24f2e8c00f090351fa14d5a267c596193255e2a791a4522a6b57610d`;
+archive `9ff49677e410b86730a416b4137ebb8a57c7c68892c35ff053097ace1f00661c`;
+payload `9a48591a4aaac727e8e5f15f7940c55d726ad310fcb443561c73f39d0e20b195`.
+Ignored `.jamovi-dev/stage12c/` preserves logs/counts/receipt, probe script,
+source identity, GUI screenshots/AX states, final owned OMVs and export checks;
+`e2e/stage12c-evidence.json` indexes hashes. Owned temporary GUI windows closed;
+user manual-review/testing files unchanged. Module remains installed for review.
+
+**Next: Stage 12D only after checkpoint approval and necessary clearance decisions.**
+Run one consolidated package/native/140-reference validation on final approved
+source and approved graphics environment; reconcile frozen source/fixture metadata
+without changing numerical baselines; finish only necessary remaining acceptance;
+resolve/record clean official dependency availability and isolated build/install,
+including cross-platform limits. The cached 12C build does not establish this.
+Last full regression is still 11D.2 (24,546 package / 4,925 native / 140 visual),
+**before manual corrections**. No final consolidated run has occurred since.
+Obtain authority/permissions before license harmonization; clarify jamovi bundling,
+optional JASP packages and submission refs. Keep JASP compatibility campaign deferred.
+Version, dependencies, licenses and branch/default stay unchanged. No commit, push,
+merge, tag, release or submission without explicit approval.
+
+
+### Stage 12C checkpoint acceptance and commit review (2026-11-27)
+
+The user accepted Stage 12C and authorized committing the preserved Stage 12B/12C
+work on `ggplot-objects`, without push, merge, tag or submission. The complete
+working-tree review passed: only authorized source/documentation/tests/data and
+17 `.DS_Store` deletions; no credentials, personal machine configuration,
+temporary files or compiled distribution artifacts. The two native data archives
+are intentional public examples, not build outputs. All 153 protected inventory
+hashes (including 140 SVGs) match; the five generated R installation sources,
+original R datasets, DESCRIPTION and NAMESPACE are unchanged. Both release
+versions remain 0.27.0. The evidence index matches all 50 ignored evidence files.
+`git diff --check` passed. This note is included in the checkpoint commit; earlier
+statements that the work was uncommitted describe the pre-acceptance checkpoint.
+No new regression campaign, production correction, license/dependency change or
+external correspondence was performed. Stage 12D remains proposed, not executed;
+licensing and clean dependency/platform validation gates remain outstanding.

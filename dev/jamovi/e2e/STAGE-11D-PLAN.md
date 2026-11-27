@@ -155,3 +155,22 @@ captured coordinates and selected cluster IDs. MM-20 uses independent lmer fits
 for its explicit restored fixed/random formulas and requested estimation methods;
 comparison inference uses the existing eligible common sample and ML copies.
 Do not add or overwrite stored numerical artifacts to record these GUI checks.
+
+
+## Stage 12C acceptance clarification (2026-11-27)
+
+The original 11D ledgers remain unchanged and retain their build identities.
+For new executions, LM-11/6 does not require a generic explanation for a valid
+comparison-only image. Common-sample notes are conditional on additional
+exclusions and accompany the statistics; actionable layout diagnostics remain.
+GLM-23/8 selects the raw-probability label context. Earlier overlay/logit titles
+remain stored in those contexts and must reappear on return; they need not be
+propagated across meanings. The main output remains independent. Two prose
+observation contracts in manifest.json now say this explicitly; no numerical
+reference, fixture, option batch or historical verdict was changed.
+
+See the Stage 12C section in the release audit for current targeted native evidence
+and the Mixed title-row correction. The original complete campaign is not
+retroactively passed. Stage 12D must check final validation metadata/source
+identities alongside its consolidated run; older frozen validation records remain
+evidence of the earlier source, not a new run.

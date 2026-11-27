@@ -4,6 +4,9 @@ title: Generalized Linear Model
 menuGroup: Flexplot
 version: '1.0.0'
 jas: '1.2'
+description:
+  main: >-
+    Fit generalized linear models for binary, count and positive continuous outcomes; inspect distribution-specific estimates and independently visualize model comparisons.
 export: false
 options:
   - name: data

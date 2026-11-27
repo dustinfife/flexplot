@@ -1,14 +1,124 @@
 
 # flexplot <img src='flexplot.svg' align="right" height="139" /></a>
 
-<!-- badges: start -->
 
-<!-- [![CRAN status](https://www.r-pkg.org/badges/version/dplyr)](https://cran.r-project.org/package=dplyr) -->
 
-[![Travis build
-status](https://travis-ci.org/dustinfife/flexplot.svg?branch=master)](https://travis-ci.org/dustinfife/flexplot)
-[![codecov](https://codecov.io/gh/dustinfife/flexplot/branch/master/graph/badge.svg)](https://codecov.io/gh/dustinfife/flexplot)
-<!-- badges: end -->
+## Flexplot in jamovi
+
+The 0.27.0 release candidate provides **Flexplot**, **Linear Model**,
+**Generalized Linear Model**, and **Mixed Models**. It is newer than the version
+currently in the official library. Until the update is accepted, use the locally
+built 0.27.0 module for these instructions; installing from the library may give
+an older interface. A side-loaded `.jmo` must match your operating system,
+processor architecture and jamovi series.
+
+After installing the module, open **File → Open → Data Library → Flexplot**.
+Choose **Income training** or **School mathematics**. These are existing public
+example data, not internal test fixtures. Their sources, redistribution terms,
+measurement levels and missingness are documented in [data/EXAMPLES.md](data/EXAMPLES.md).
+The simulated income data illustrate model interpretation, not real training
+benefits or causal effects.
+
+### Flexplot: compare patterns across panels
+
+1. Open **Income training**, then choose **Analyses → Flexplot → Flexplot**.
+2. Put `income_after` in **Outcome variable**, `income_before` in **Predictor
+   variable**, and `group` followed by `graduate` in **Paneled variable**.
+3. Under **Fit options**, choose **Regression** for **Fitted line (for
+   scatterplots)** and keep **Confidence bands (for scatterplots)** on. Under
+   **Paneling options**, enable **Ghost line** if it is not already checked.
+4. Compare the before–after income relationships across training/education panels.
+   Dashed reference curves help compare panels against a common panel; they do
+   not represent extra observations. Toggle **Suppress fitted line** under
+   **Fit options** to inspect raw observations, then restore it.
+
+Expect panelled scatterplots, fitted lines and bands where estimable. This
+illustrates how paneling and reference curves expose differences that a pooled
+scatterplot can conceal, without first specifying a statistical model.
+
+### Linear Model: compare an interaction with an additive model
+
+1. Open **Income training**, then choose **Flexplot → Linear Model**.
+2. Assign `income_after` to **Outcome Variable** and `income_before`, `group`
+   to **Predictor Variable(s)**. Enable **Include Interactions** and add
+   `income_before × group` to **Primary model terms**, keeping both main effects.
+3. Under **Model Visualization**, put `income_before` on **Plot x variable
+   (automatic if empty)** and `group` in **Panel variables**. Keep **95%
+   confidence intervals** and **Show ghost lines** enabled.
+4. Expand **Model Comparison**, enable **Compare two models**, and keep Model 2's
+   main effects `income_before` and `group` without their interaction. Keep its
+   visualization and comparison statistics enabled. In **Model Comparison
+   Visualization**, set x to `income_before` and panels to `group`.
+
+Expect coefficient and factor summaries, an interaction visualization and a
+separate two-model comparison on the same 207 observations. The comparison asks
+whether allowing different before–after slopes changes the fitted relationship.
+**Include p-values** governs eligible test columns. Main and comparison
+visualizations have independent output and labeling controls. Factor pairwise
+bounds are individual, unadjusted 95% residual-t intervals; this is not a
+familywise multiplicity adjustment. If a plot reports predictions outside the
+observed outcome range, read its range warning; the displayed y-axis can be
+clipped to that range without changing fitted estimates.
+
+### Generalized Linear Model: visualize a binary outcome
+
+1. Open **Income training**, then choose **Flexplot → Generalized Linear Model**.
+2. Set **Outcome Variable** to `graduate` and **Predictor Variable(s)** to
+   `stats_skills` and `group`. Confirm **Distribution and link** is
+   **Binomial / Logistic (logit)**.
+3. Under **Model Visualization**, assign x = `stats_skills`, panels = `group`.
+   Use **Probability** for **Visualization scale** and **Automatic (logistic
+   overlay for continuous x)** for **Binomial visualization**, keeping **95%
+   confidence intervals** enabled. The success level is `college graduate`;
+   `hs graduate` is the first/reference level.
+4. Compare this view with **Raw observations and model predictions** and, for
+   the overlay, **Logit** scale. Restore Probability afterward. Main/comparison
+   plot settings remain independent if you enable a model comparison.
+
+Expect binomial coefficient/effect summaries and fitted probabilities of
+`college graduate`, with binned observed proportions in the logistic overlay.
+Raw binary observations and binned proportions answer different visual questions;
+logit scale changes the display, not the model. Custom labels are retained
+separately for different outcome/family/scale/display meanings: returning to a
+previous context restores its labels. These simulated data do not establish
+actual education probabilities or causal effects.
+
+### Mixed Models: separate within-school and between-school patterns
+
+1. Open **School mathematics**, then choose **Flexplot → Mixed Models**.
+2. Assign `MathAch` to **Outcome Variable**, `School` to **Cluster Variable**, and
+   `SES`, `MEANSES`, `Sex` to **Fixed-effect Predictors**. Keep **Random intercept**
+   enabled and **Estimation** at **REML**; do not add random slopes for this example.
+3. Under **Model Visualization**, use **Cluster-adjusted scatterplot**, x = `SES`
+   and panels = `Sex`. The adjustment explanation describes what is removed from
+   the plotted outcome. This is the new-analysis default.
+4. Switch **Predictions** to **Cluster-specific**, replace the panels with `School`,
+   and set **Number of displayed clusters** to 3. Expect three sampled school
+   curves, rather than interpreting the cluster-adjusted observations as three
+   school predictions. Use **Population-level** for fixed-effect
+   predictions instead.
+5. Return to the cluster-adjusted view. Enable **Modify Plot Labels** and edit
+   **Plot title**. For a two-model illustration, enable **Compare two models**, assign
+   Model 2 the predictors `SES` and `Sex` with the same cluster/random-intercept
+   structure, and use x = `SES` in **Model Comparison Visualization**. Set its own
+   title using **Modify Plot Labels** in the comparison section. These title settings are separate.
+
+Expect fixed-effect estimates and random-effect summaries for 7,185 students in
+160 schools. `SES` describes student-level socioeconomic status; `MEANSES` describes
+its school mean. Comparing a model with and without `MEANSES` illustrates the
+additional school-level predictor. Comparison statistics use ML refits while the
+requested REML fits remain the visualization/estimate source. Cluster-adjusted
+comparison panels can use different model-specific adjustments; read their notes
+rather than treating those adjusted outcomes as identical raw measurements.
+
+Blurring a custom-label cell or pressing Enter commits an edit. Wait for plots to
+finish updating before saving. Save an `.omv`, close it, and reopen it to retain
+variable types, model options and custom labels. **Modify Plot Labels** controls
+editor visibility; turning it off does not erase committed labels. Missing values
+are handled using the variables required for the analysis; model comparisons use
+common complete observations. A common-sample note appears only when this excludes
+additional observations from an independently fitted model.
+
 
 ## Overview
 
@@ -52,10 +162,10 @@ Arxiv](https://psyarxiv.com/kh9c3)
 
 ``` r
 # install.packages("devtools")
-# install the stable version
+# install the default-branch R package (separate from the jamovi module)
 devtools::install_github("dustinfife/flexplot")
-# install the development version
-devtools::install_github("dustinfife/flexplot", ref="development")
+# install this release candidate from the development branch
+devtools::install_github("dustinfife/flexplot", ref="ggplot-objects")
 ```
 
 ## Usage

@@ -4,6 +4,9 @@ title: Mixed Models
 menuGroup: Flexplot
 version: '1.0.0'
 jas: '1.2'
+description:
+  main: >-
+    Fit linear mixed models with a cluster variable, random intercepts and optional random slopes; compare models and visualize cluster-adjusted, population-level or cluster-specific predictions.
 export: false
 options:
   - name: data

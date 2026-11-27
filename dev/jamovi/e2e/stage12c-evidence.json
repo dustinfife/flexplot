@@ -1,0 +1,112 @@
+{
+  "stage": "12C",
+  "date": "2026-11-27",
+  "branch": "ggplot-objects",
+  "head": "e2554acea8c8e692dd44c2d1c18886178eedbc6a",
+  "source_sha256": "a700833d24f2e8c00f090351fa14d5a267c596193255e2a791a4522a6b57610d",
+  "tests": {
+    "focused-source": {
+      "passed": 356,
+      "failed": 0,
+      "errors": 0,
+      "warnings": 0,
+      "skipped": 0,
+      "cases": 19
+    },
+    "focused-native": {
+      "passed": 188,
+      "failed": 0,
+      "errors": 0,
+      "warnings": 0,
+      "skipped": 0,
+      "cases": 5
+    },
+    "installed": {
+      "flexplota": {
+        "rows": 207,
+        "rendered": true,
+        "independent_fit": null
+      },
+      "glmbasic": {
+        "rows": 207,
+        "rendered": true,
+        "independent_fit": true
+      },
+      "glmgeneralized": {
+        "rows": 207,
+        "rendered": true,
+        "independent_fit": true
+      },
+      "mixedmodel": {
+        "rows": 7185,
+        "rendered": true,
+        "independent_fit": true
+      },
+      "tests": {
+        "passed": 46,
+        "failed": 0,
+        "errors": 0,
+        "warnings": 0,
+        "skipped": 0,
+        "cases": 2
+      }
+    }
+  },
+  "evidence": {
+    ".jamovi-dev/stage12c/build-receipt.json": "22cbc98004bd24a318b345b8d768d05ee06492acb3c3797cc327a72a8c488077",
+    ".jamovi-dev/stage12c/final-source-identity.json": "a6d55c62d9dbfe9ca5cc90c865a86496186a504dcd22c9f44736db5947e5dfdd",
+    ".jamovi-dev/stage12c/focused-native-summary.json": "e27b7ead2574abeb4d113fca4d1cc97016eb85d83abed28871459b947c812c6e",
+    ".jamovi-dev/stage12c/focused-native.log": "7c8b622e312484ef01262b96d070536721e38f25b2028bf27660ed0aa96fbd4f",
+    ".jamovi-dev/stage12c/focused-native.rds": "d8a878e2a56f376d34d5f8b96154556be24a0a478af839e5050ea5b245562f73",
+    ".jamovi-dev/stage12c/focused-source-summary.json": "b1fbe771cf9994003a5694df2bc9f28d2a8435c69a5b1bba40f595c77058105f",
+    ".jamovi-dev/stage12c/focused-source.log": "2b3a8a0f12a690d8604af696f11ecaa59d6f9ea8bd5e53b0627c542e343aabb5",
+    ".jamovi-dev/stage12c/focused-source.rds": "6aca7c676a912747d2b42357263aacd62bd783f1923a3862f4050dfd319f1924",
+    ".jamovi-dev/stage12c/gui/data-library-ax.txt": "92df5ddc9057b479a575a5fe10c2ff57a8896ba2d9765b31f1a10e65b4a5ec93",
+    ".jamovi-dev/stage12c/gui/data-library.png": "99b29edda6bce47b10230d844f205621a4942387473b173201aff502a324a8ed",
+    ".jamovi-dev/stage12c/gui/glm-export-check.json": "5c2a6e79570c17aeb5d6d816d2b76687effb3220d2152e267a41fb8730275544",
+    ".jamovi-dev/stage12c/gui/glm-final.json": "8a71fc7411931a6f8396776a9a91593c7b822b936a806c51cbd6e375dfdfa2fe",
+    ".jamovi-dev/stage12c/gui/glm-final.omv": "9069f111b52ad3512d453325af20522bac7d4b5ef663453abcfb72b9ca420ad6",
+    ".jamovi-dev/stage12c/gui/glm-initial-export.html": "21dca767aee5946ea8a306855eb37c86b4d2ec4ccd8dd256b13f5ea4b3ac9404",
+    ".jamovi-dev/stage12c/gui/glm-main-ax.txt": "288befe82631ba630247e8e54491823e1ef226701ad13dee89b6aede8ff90a6c",
+    ".jamovi-dev/stage12c/gui/glm-main.png": "88d9312a5de6b2bf8a71d9abbaf4e8ac7ceb323b97864b888b11b8e55af44038",
+    ".jamovi-dev/stage12c/gui/glm-raw-context-ax.txt": "692449f4fd98b98840352e939d9c753435aa0b50af738c132a2bcfd935b0da86",
+    ".jamovi-dev/stage12c/gui/glm-raw-context.json": "c22fe9a7cbbb1ac1e2c588aff2387b0ae5631d946ac90ff8283b115e855f1494",
+    ".jamovi-dev/stage12c/gui/glm-raw-context.omv": "296046267bf422b24e7189087528d83ec0a022e21f496d48fa833e6bced51b33",
+    ".jamovi-dev/stage12c/gui/glm-reopened-ax.txt": "c5cfb47a7e35b46f94698323038419c95b579800e8bacff99c8e074a3d9adb75",
+    ".jamovi-dev/stage12c/gui/glm-reopened.png": "5f6983e4aba9ffca0ad9eef6cf3b929c3c5037830a577229c5ab40b4647eac10",
+    ".jamovi-dev/stage12c/gui/glm-restored-context-ax.txt": "4ebde33765b99ea9756e29387d3000851b459fa92d4ae50fb087ab4c6c32655a",
+    ".jamovi-dev/stage12c/gui/glm-saved-13c9550e43a4d13a.png": "e231dc19f7ea800c9b32c8550014ec32b72c767a516c9cdd770529772a7a6323",
+    ".jamovi-dev/stage12c/gui/glm-saved-5d30f53e235938bd.png": "70cdcd25c9ea0058966a6835b819f5470cf4c086d788a4632858940d94b425bb",
+    ".jamovi-dev/stage12c/gui/income-graduate-metadata.png": "f288fdf9c8eed5387645188b231003cedcd25d15e0c055ffdc190f5ab2691449",
+    ".jamovi-dev/stage12c/gui/income-native-ax.txt": "c8f017b8912856127d8da753d365394ea8565b1c64158a3a2c6e997d4d9c7442",
+    ".jamovi-dev/stage12c/gui/lm-conditional-note-ax.txt": "1c0f71cfa0392479307ec5f5ebb0b53fb86a0b1b48c71b9771346d14ff4b250c",
+    ".jamovi-dev/stage12c/gui/lm-conditional-note.png": "bbaa3a047859ecffb4977e09f7fd70f1341578f4720b099e0bd71abb5855af65",
+    ".jamovi-dev/stage12c/gui/lm-final.json": "f96a20259043d9f38ba88ae87fc86043cbd0af1a7ed17b387d148cf55a667cb8",
+    ".jamovi-dev/stage12c/gui/lm-final.omv": "6ab0306d49a1181d71c51eff0aa03a7931d83a94ab9c58e58e1f5beb9c683999",
+    ".jamovi-dev/stage12c/gui/mixed-before-reopen-ax.txt": "b7fd44220c72e2c0f2e4c3e8d8aae91b3cb525d285b2cce8e9096b9cab5d26ae",
+    ".jamovi-dev/stage12c/gui/mixed-before-reopen.png": "db3a6eda4b21bb734cb28bbd8cba07dd839307cc52aa85e5b233b816d11cbb3b",
+    ".jamovi-dev/stage12c/gui/mixed-final.json": "6f86eaa28dcb5b58063b62cae48054b85ba03ea170e0f82ba884002d0ebff361",
+    ".jamovi-dev/stage12c/gui/mixed-final.omv": "95ddffcbbbc3fdd0f51949b24495fbcc9d01afcabd76803a79505bc24072182d",
+    ".jamovi-dev/stage12c/gui/mixed-reopened-ax.txt": "fa69e9519a1cf1377f9ebaa3dadf5560e063a2015f779a201d4829f9c5da2bd4",
+    ".jamovi-dev/stage12c/gui/mixed-reopened.png": "c814c9efdc8f67819ad904a7710af52cf8a1d81ffe5062d40b7594e3a3cc157b",
+    ".jamovi-dev/stage12c/gui/mixed-saved-86869ef52d26c0f0.png": "c0c67bca78f85c74f7076d9dbf9ee2c17ba31ae38246c15944eee9bf61465090",
+    ".jamovi-dev/stage12c/gui/mixed-saved-a459904d1339fc4e.png": "61f9fa2067d70ea01a61f4ed5c11be0ed7172dffe4d413031a22d634cae68679",
+    ".jamovi-dev/stage12c/gui/nlme-source-permissions.json": "6a77c919a4017281590f3813b3a547a83dad35d65a27cbeafebf25b891196a38",
+    ".jamovi-dev/stage12c/gui/school-metadata.png": "15357eb0da1f04e88ab08cee93f35817c93e3bfbf1b4ae41168392a1aeb3f93a",
+    ".jamovi-dev/stage12c/gui/school-native-ax.txt": "d81c012624bfefa936f98f96ba84bfde5052085ff0b9c1e3922f51c2a9a85753",
+    ".jamovi-dev/stage12c/gui/stage12c-glm-initial.json": "38932e0a5ddca395cac32f5f98a8da71320c2a18822fb04f6e695429861b84a5",
+    ".jamovi-dev/stage12c/gui/stage12c-glm-reopened.json": "a6c7ee976832fd68467c869c37918e76f0bdb2f34b93cfe79e58a23344460e68",
+    ".jamovi-dev/stage12c/gui/stage12c-glm-saved.json": "368ecec4a9109527a16508fcbfdabf90481a4e4840a3e4f2134206d57d5a5677",
+    ".jamovi-dev/stage12c/gui/stage12c-mixed-saved.json": "8efcfe4e0af0001901f030cf7ea6a7e8a3f11a534127cab64d6b28f40dd68de7",
+    ".jamovi-dev/stage12c/installed-examples-probe.R": "e0589076b3061633d479cc985ea2ba39e74e54c1bc3c4e83bc8711a5b58be50b",
+    ".jamovi-dev/stage12c/installed-examples.log": "fc4f8f842c1e05896a7576482999b59db045eda1fe3f37d0c8d1d8ccf6949b89",
+    ".jamovi-dev/stage12c/installed-summary.json": "3c571299f512fa32c29b9d38272f76263594c4cf4db7b1a29e1fcc9998671233",
+    ".jamovi-dev/stage12c/running-preflight.json": "632014a80adeba9069c6890553e7e91b641699ecd766db1483d5453f80d7d560",
+    ".jamovi-dev/stage12c/ui-compilation.log": "3c305316513def8054200ba254b544d2b6681ec2fbd902d6eb85d93100ceaa73"
+  },
+  "limits": [
+    "Targeted acceptance only; full Stage 12D regression not run.",
+    "Cached dependencies used for module build; official clean dependency resolution unverified.",
+    "No JASP compatibility campaign or external correspondence."
+  ]
+}
