@@ -24,7 +24,19 @@ test_that("native options and result protobuf restoration replace stale comparis
     expect_identical(reopened$results$items,objects)
     expect_true(reopened$run())
     table=reopened$results$comparison
-    expect_identical(table$getColumn("p")$title,"p")
+    state = reopened$results$comparisonplot$state
+    eligible = if(module=="mixedmodel") is.finite(state$statistics$p) else is.finite(state$p)
+    if(module!="mixedmodel") expect_true(eligible)
+    expect_identical(table$getColumn("p")$visible,eligible)
+    if(eligible) expect_jamovi_column_note(table,if(module=="glmbasic") "p" else "test",
+      switch(module,glmbasic="Nested-model F-test.",
+        glmgeneralized="Likelihood-ratio test; asymptotic chi-square reference.",
+        mixedmodel="Nested fixed-effects LRT (asymptotic chi-square)."),
+      if(module=="glmbasic") c(p="p") else c(lr="Likelihood ratio")) else {
+      expect_identical(table$getColumn("p")$title,"p")
+      expect_null(table$notes$column_test)
+    }
+    if(module!="glmbasic") expect_identical(table$getColumn("p")$title,"p")
     expect_false(any(grepl("Obsolete",jamovi_test_table_notes(table))))
     expected=table$asDF;notes=jamovi_test_table_notes(table)
     expect_true(reopened$run());expect_identical(table$asDF,expected)

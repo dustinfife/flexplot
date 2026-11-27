@@ -44,6 +44,7 @@ test_that("ordinary Flexplot retains full bibliography without plot or empty-ana
   expect_identical(restored$results$itemNames,c("waiting","explanation","plot"))
   # Constructing another ordinary analysis does not change an earlier instance.
   expect_flexplot_bibliography_only(analysis)
-  glm = flexplot:::glmgeneralizedResults$new(flexplot:::glmgeneralizedOptions$new())
-  expect_identical(glm$getRefs(),c("flexplot","graphicalAnalysis"))
+  glm = flexplot:::glmgeneralizedClass$new(options=flexplot:::glmgeneralizedOptions$new(),data=NULL)$results
+  expect_length(glm$getRefs(),0L)
+  expect_identical(glm$getRefs(recurse=TRUE),c("flexplot","graphicalAnalysis"))
 })

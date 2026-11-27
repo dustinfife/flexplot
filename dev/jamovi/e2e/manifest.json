@@ -1841,39 +1841,55 @@
     {
       "id": "FP-13",
       "analysis": "flexplota",
-      "title": "Paired difference option",
+      "title": "Legacy paired-difference restoration without a native checkbox",
       "dataset": "paired",
-      "initial_options": {
-        "out": "y",
-        "preds": [
-          "condition"
-        ],
-        "diff": true
-      },
+      "initial_options": {},
       "steps": [
         {
-          "action": "set_options_through_native_controls",
-          "description": "Select the specified variables and wait for completion",
+          "action": "restore_saved_options",
+          "description": "Open the owned legacy paired-difference document; verify retained diff and actual +0.5 differences, save/reopen and edit supported controls.",
           "changes": {},
           "expected_status": "complete",
-          "expected_ui": {},
+          "expected_ui": {
+            "diff.visible": false
+          },
           "reference": null,
           "expected_warnings_or_errors": [],
           "expected_options": {
             "out": "y",
             "preds": [
               "condition"
-            ],
+            ]
+          },
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
             "diff": true
           },
-          "verify_visible_against_saved_options": true
+          "restoration": {
+            "saved_options": {
+              "out": "y",
+              "preds": [
+                "condition"
+              ],
+              "diff": true
+            },
+            "format": "jamovi AnalysisOptions protobuf",
+            "origin": "Disposable legacy paired-difference option fixture; the retained diff flag is not an editable native control."
+          },
+          "required_observations": {
+            "legacy_paired": true
+          },
+          "observation_contracts": {
+            "legacy_paired": "Restore diff=true through actual protobuf/owned OMV. No related-t checkbox appears. For the eligible paired fixture the rendered Difference values equal independently calculated second-condition minus first-condition row pairs (+0.5), not raw observations. Save/reopen preserves the legacy flag and supported edits."
+          }
         }
       ],
       "verification": {
         "interface": [
           "visible controls equal expected_options",
           "result state completes or exposes the specified error; no persistent spinner",
-          "no stale/duplicate rows after edits"
+          "no stale/duplicate rows after edits",
+          "Hidden diff has no native checkbox; legacy initialization is explicitly restoration, not a native edit."
         ],
         "statistical": [
           "paired order is the existing row-pair convention; differences exactly +0.5; no inference of subject IDs"
@@ -1898,7 +1914,9 @@
         "test-flexplot-standard-error.R",
         "test-flexplot-categorical-object.R",
         "test-magnet_plot.R",
-        "test-flexplot-association-object.R"
+        "test-flexplot-association-object.R",
+        "test-jamovi-flexplot-suppression.R",
+        "test-e2e-reconciliation.R"
       ],
       "coverage_level": "headless R6/renderer and/or installed-handler tests; actual GUI campaign pending",
       "priority": "P1",
@@ -1910,13 +1928,7 @@
       ],
       "initialization": {
         "action": "enter_initial_options_through_native_controls",
-        "options": {
-          "out": "y",
-          "preds": [
-            "condition"
-          ],
-          "diff": true
-        },
+        "options": {},
         "dataset": "paired",
         "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
       },
@@ -1925,7 +1937,15 @@
         "live_executed_current_build": false,
         "live_passed_current_build": false,
         "native_evidence": "See existing_coverage tests; not proof of the complete live scenario."
-      }
+      },
+      "indirect_coverage": [
+        {
+          "option": "diff",
+          "checkpoint": 1,
+          "kind": "restoration",
+          "observation": "legacy_paired"
+        }
+      ]
     },
     {
       "id": "FP-14",
@@ -5969,7 +5989,6 @@
           "z",
           "binary"
         ],
-        "family": "gaussian",
         "modelTerms": [
           [
             "x"
@@ -5981,7 +6000,8 @@
             "binary"
           ]
         ],
-        "plotX": "x"
+        "plotX": "x",
+        "familySelection": "gaussian"
       },
       "steps": [
         {
@@ -6008,7 +6028,6 @@
               "z",
               "binary"
             ],
-            "family": "gaussian",
             "modelTerms": [
               [
                 "x"
@@ -6020,9 +6039,13 @@
                 "binary"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "gaussian"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gaussian"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6047,7 +6070,6 @@
               "z",
               "binary"
             ],
-            "family": "gaussian",
             "modelTerms": [
               [
                 "x"
@@ -6060,9 +6082,13 @@
               ]
             ],
             "plotX": "x",
-            "includeP": true
+            "includeP": true,
+            "familySelection": "gaussian"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gaussian"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6087,7 +6113,6 @@
               "z",
               "binary"
             ],
-            "family": "gaussian",
             "modelTerms": [
               [
                 "x"
@@ -6101,9 +6126,13 @@
             ],
             "plotX": "x",
             "includeP": true,
-            "se": false
+            "se": false,
+            "familySelection": "gaussian"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gaussian"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6129,7 +6158,6 @@
               "z",
               "binary"
             ],
-            "family": "gaussian",
             "modelTerms": [
               [
                 "x"
@@ -6143,9 +6171,13 @@
             ],
             "plotX": "x",
             "includeP": false,
-            "se": true
+            "se": true,
+            "familySelection": "gaussian"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gaussian"
+          }
         }
       ],
       "verification": {
@@ -6198,7 +6230,6 @@
             "z",
             "binary"
           ],
-          "family": "gaussian",
           "modelTerms": [
             [
               "x"
@@ -6210,10 +6241,15 @@
               "binary"
             ]
           ],
-          "plotX": "x"
+          "plotX": "x",
+          "familySelection": "gaussian"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "poisson",
+          "gaussian"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -6234,7 +6270,6 @@
           "z",
           "binary"
         ],
-        "family": "binomial",
         "modelTerms": [
           [
             "x"
@@ -6246,7 +6281,8 @@
             "binary"
           ]
         ],
-        "plotX": "x"
+        "plotX": "x",
+        "familySelection": "binomial"
       },
       "steps": [
         {
@@ -6273,7 +6309,6 @@
               "z",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -6285,9 +6320,13 @@
                 "binary"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6312,7 +6351,6 @@
               "z",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -6325,9 +6363,13 @@
               ]
             ],
             "plotX": "x",
-            "includeP": true
+            "includeP": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6352,7 +6394,6 @@
               "z",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -6366,9 +6407,13 @@
             ],
             "plotX": "x",
             "includeP": true,
-            "se": false
+            "se": false,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6394,7 +6439,6 @@
               "z",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -6408,9 +6452,13 @@
             ],
             "plotX": "x",
             "includeP": false,
-            "se": true
+            "se": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6429,7 +6477,6 @@
               "z",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -6444,13 +6491,17 @@
             "plotX": "x",
             "includeP": false,
             "se": true,
-            "showEstimates": false
+            "showEstimates": false,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_result_visibility": {
             "coefficients": false,
             "irt": true,
             "probabilities": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         },
         {
@@ -6470,7 +6521,6 @@
               "z",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -6486,13 +6536,17 @@
             "includeP": false,
             "se": true,
             "showEstimates": false,
-            "showIRT": false
+            "showIRT": false,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_result_visibility": {
             "coefficients": false,
             "irt": false,
             "probabilities": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         },
         {
@@ -6512,7 +6566,6 @@
               "z",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -6529,13 +6582,17 @@
             "se": true,
             "showEstimates": false,
             "showIRT": false,
-            "showProbabilities": false
+            "showProbabilities": false,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_result_visibility": {
             "coefficients": false,
             "irt": false,
             "probabilities": false
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         },
         {
@@ -6563,7 +6620,6 @@
               "z",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -6580,13 +6636,17 @@
             "se": true,
             "showEstimates": true,
             "showIRT": true,
-            "showProbabilities": true
+            "showProbabilities": true,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_result_visibility": {
             "coefficients": true,
             "irt": true,
             "probabilities": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         }
       ],
@@ -6645,7 +6705,6 @@
             "z",
             "binary"
           ],
-          "family": "binomial",
           "modelTerms": [
             [
               "x"
@@ -6657,10 +6716,15 @@
               "binary"
             ]
           ],
-          "plotX": "x"
+          "plotX": "x",
+          "familySelection": "binomial"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "binomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -6681,7 +6745,6 @@
           "z",
           "binary"
         ],
-        "family": "poisson",
         "modelTerms": [
           [
             "x"
@@ -6693,7 +6756,8 @@
             "binary"
           ]
         ],
-        "plotX": "x"
+        "plotX": "x",
+        "familySelection": "poisson"
       },
       "steps": [
         {
@@ -6720,7 +6784,6 @@
               "z",
               "binary"
             ],
-            "family": "poisson",
             "modelTerms": [
               [
                 "x"
@@ -6732,9 +6795,13 @@
                 "binary"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6759,7 +6826,6 @@
               "z",
               "binary"
             ],
-            "family": "poisson",
             "modelTerms": [
               [
                 "x"
@@ -6772,9 +6838,13 @@
               ]
             ],
             "plotX": "x",
-            "includeP": true
+            "includeP": true,
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6799,7 +6869,6 @@
               "z",
               "binary"
             ],
-            "family": "poisson",
             "modelTerms": [
               [
                 "x"
@@ -6813,9 +6882,13 @@
             ],
             "plotX": "x",
             "includeP": true,
-            "se": false
+            "se": false,
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -6841,7 +6914,6 @@
               "z",
               "binary"
             ],
-            "family": "poisson",
             "modelTerms": [
               [
                 "x"
@@ -6855,9 +6927,13 @@
             ],
             "plotX": "x",
             "includeP": false,
-            "se": true
+            "se": true,
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         }
       ],
       "verification": {
@@ -6910,7 +6986,6 @@
             "z",
             "binary"
           ],
-          "family": "poisson",
           "modelTerms": [
             [
               "x"
@@ -6922,10 +6997,15 @@
               "binary"
             ]
           ],
-          "plotX": "x"
+          "plotX": "x",
+          "familySelection": "poisson"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "poisson"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -6946,7 +7026,6 @@
           "z",
           "binary"
         ],
-        "family": "gammaLog",
         "modelTerms": [
           [
             "x"
@@ -6958,7 +7037,8 @@
             "binary"
           ]
         ],
-        "plotX": "x"
+        "plotX": "x",
+        "familySelection": "gammaLog"
       },
       "steps": [
         {
@@ -6985,7 +7065,6 @@
               "z",
               "binary"
             ],
-            "family": "gammaLog",
             "modelTerms": [
               [
                 "x"
@@ -6997,9 +7076,13 @@
                 "binary"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "gammaLog"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gammaLog"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7024,7 +7107,6 @@
               "z",
               "binary"
             ],
-            "family": "gammaLog",
             "modelTerms": [
               [
                 "x"
@@ -7037,9 +7119,13 @@
               ]
             ],
             "plotX": "x",
-            "includeP": true
+            "includeP": true,
+            "familySelection": "gammaLog"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gammaLog"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7064,7 +7150,6 @@
               "z",
               "binary"
             ],
-            "family": "gammaLog",
             "modelTerms": [
               [
                 "x"
@@ -7078,9 +7163,13 @@
             ],
             "plotX": "x",
             "includeP": true,
-            "se": false
+            "se": false,
+            "familySelection": "gammaLog"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gammaLog"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7106,7 +7195,6 @@
               "z",
               "binary"
             ],
-            "family": "gammaLog",
             "modelTerms": [
               [
                 "x"
@@ -7120,9 +7208,13 @@
             ],
             "plotX": "x",
             "includeP": false,
-            "se": true
+            "se": true,
+            "familySelection": "gammaLog"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gammaLog"
+          }
         }
       ],
       "verification": {
@@ -7175,7 +7267,6 @@
             "z",
             "binary"
           ],
-          "family": "gammaLog",
           "modelTerms": [
             [
               "x"
@@ -7187,10 +7278,15 @@
               "binary"
             ]
           ],
-          "plotX": "x"
+          "plotX": "x",
+          "familySelection": "gammaLog"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "gammaLog"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -7210,7 +7306,6 @@
           "x",
           "z"
         ],
-        "family": "Gamma",
         "modelTerms": [
           [
             "x"
@@ -7219,7 +7314,8 @@
             "z"
           ]
         ],
-        "plotX": "x"
+        "plotX": "x",
+        "familySelection": "Gamma"
       },
       "steps": [
         {
@@ -7245,7 +7341,6 @@
               "x",
               "z"
             ],
-            "family": "Gamma",
             "modelTerms": [
               [
                 "x"
@@ -7254,9 +7349,13 @@
                 "z"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "Gamma"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "Gamma"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7280,7 +7379,6 @@
               "x",
               "z"
             ],
-            "family": "Gamma",
             "modelTerms": [
               [
                 "x"
@@ -7290,9 +7388,13 @@
               ]
             ],
             "plotX": "x",
-            "includeP": true
+            "includeP": true,
+            "familySelection": "Gamma"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "Gamma"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7316,7 +7418,6 @@
               "x",
               "z"
             ],
-            "family": "Gamma",
             "modelTerms": [
               [
                 "x"
@@ -7327,9 +7428,13 @@
             ],
             "plotX": "x",
             "includeP": true,
-            "se": false
+            "se": false,
+            "familySelection": "Gamma"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "Gamma"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7354,7 +7459,6 @@
               "x",
               "z"
             ],
-            "family": "Gamma",
             "modelTerms": [
               [
                 "x"
@@ -7365,9 +7469,13 @@
             ],
             "plotX": "x",
             "includeP": false,
-            "se": true
+            "se": true,
+            "familySelection": "Gamma"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "Gamma"
+          }
         }
       ],
       "verification": {
@@ -7419,7 +7527,6 @@
             "x",
             "z"
           ],
-          "family": "Gamma",
           "modelTerms": [
             [
               "x"
@@ -7428,10 +7535,15 @@
               "z"
             ]
           ],
-          "plotX": "x"
+          "plotX": "x",
+          "familySelection": "Gamma"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "Gamma"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -7452,7 +7564,6 @@
           "z",
           "binary"
         ],
-        "family": "negativebinomial",
         "modelTerms": [
           [
             "x"
@@ -7464,7 +7575,8 @@
             "binary"
           ]
         ],
-        "plotX": "x"
+        "plotX": "x",
+        "familySelection": "negativebinomial"
       },
       "steps": [
         {
@@ -7491,7 +7603,6 @@
               "z",
               "binary"
             ],
-            "family": "negativebinomial",
             "modelTerms": [
               [
                 "x"
@@ -7503,9 +7614,13 @@
                 "binary"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "negativebinomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "negativebinomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7530,7 +7645,6 @@
               "z",
               "binary"
             ],
-            "family": "negativebinomial",
             "modelTerms": [
               [
                 "x"
@@ -7543,9 +7657,13 @@
               ]
             ],
             "plotX": "x",
-            "includeP": true
+            "includeP": true,
+            "familySelection": "negativebinomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "negativebinomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7570,7 +7688,6 @@
               "z",
               "binary"
             ],
-            "family": "negativebinomial",
             "modelTerms": [
               [
                 "x"
@@ -7584,9 +7701,13 @@
             ],
             "plotX": "x",
             "includeP": true,
-            "se": false
+            "se": false,
+            "familySelection": "negativebinomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "negativebinomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7612,7 +7733,6 @@
               "z",
               "binary"
             ],
-            "family": "negativebinomial",
             "modelTerms": [
               [
                 "x"
@@ -7626,9 +7746,13 @@
             ],
             "plotX": "x",
             "includeP": false,
-            "se": true
+            "se": true,
+            "familySelection": "negativebinomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "negativebinomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7653,7 +7777,6 @@
               "z",
               "binary"
             ],
-            "family": "negativebinomial",
             "modelTerms": [
               [
                 "x"
@@ -7668,9 +7791,13 @@
             "plotX": "x",
             "includeP": false,
             "se": true,
-            "graphic": false
+            "graphic": false,
+            "familySelection": "negativebinomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "negativebinomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -7695,7 +7822,6 @@
               "z",
               "binary"
             ],
-            "family": "negativebinomial",
             "modelTerms": [
               [
                 "x"
@@ -7710,9 +7836,13 @@
             "plotX": "x",
             "includeP": false,
             "se": true,
-            "graphic": true
+            "graphic": true,
+            "familySelection": "negativebinomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "negativebinomial"
+          }
         }
       ],
       "verification": {
@@ -7765,7 +7895,6 @@
             "z",
             "binary"
           ],
-          "family": "negativebinomial",
           "modelTerms": [
             [
               "x"
@@ -7777,10 +7906,15 @@
               "binary"
             ]
           ],
-          "plotX": "x"
+          "plotX": "x",
+          "familySelection": "negativebinomial"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "negativebinomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -7812,7 +7946,7 @@
         },
         {
           "action": "set_options_through_native_controls",
-          "description": "Select logistic model",
+          "description": "Select logistic model Use family_choice_path through the visible dropdown in order; verify hidden family only from its resulting saved projection, never by editing it directly. Complete the distribution choice before any simultaneous outcome change where a binary outcome is already selected.",
           "changes": {
             "out": "binary_y",
             "preds": [
@@ -7827,9 +7961,9 @@
                 "z"
               ]
             ],
-            "family": "binomial",
             "plotX": "x",
-            "plotStyle": "raw"
+            "plotStyle": "raw",
+            "familySelection": "binomial"
           },
           "expected_status": "complete",
           "expected_ui": {
@@ -7857,18 +7991,25 @@
                 "z"
               ]
             ],
-            "family": "binomial",
             "plotX": "x",
-            "plotStyle": "raw"
+            "plotStyle": "raw",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          },
+          "family_choice_path": [
+            "gaussian",
+            "binomial"
+          ]
         },
         {
           "action": "set_options_through_native_controls",
-          "description": "Switch to Poisson outcome",
+          "description": "Switch to Poisson outcome Use family_choice_path through the visible dropdown in order; verify hidden family only from its resulting saved projection, never by editing it directly. Complete the distribution choice before any simultaneous outcome change where a binary outcome is already selected.",
           "changes": {
-            "family": "poisson",
-            "out": "count_y"
+            "out": "count_y",
+            "familySelection": "poisson"
           },
           "expected_status": "complete",
           "expected_ui": {
@@ -7898,18 +8039,25 @@
                 "z"
               ]
             ],
-            "family": "poisson",
             "plotX": "x",
-            "plotStyle": "raw"
+            "plotStyle": "raw",
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          },
+          "family_choice_path": [
+            "gaussian",
+            "poisson"
+          ]
         },
         {
           "action": "set_options_through_native_controls",
-          "description": "Return logistic",
+          "description": "Return logistic Use family_choice_path through the visible dropdown in order; verify hidden family only from its resulting saved projection, never by editing it directly. Complete the distribution choice before any simultaneous outcome change where a binary outcome is already selected.",
           "changes": {
-            "family": "binomial",
-            "out": "binary_y"
+            "out": "binary_y",
+            "familySelection": "binomial"
           },
           "expected_status": "complete",
           "expected_ui": {
@@ -7938,11 +8086,18 @@
                 "z"
               ]
             ],
-            "family": "binomial",
             "plotX": "x",
-            "plotStyle": "raw"
+            "plotStyle": "raw",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          },
+          "family_choice_path": [
+            "gaussian",
+            "binomial"
+          ]
         },
         {
           "action": "set_options_through_native_controls",
@@ -7970,12 +8125,15 @@
                 "z"
               ]
             ],
-            "family": "binomial",
             "plotX": "x",
-            "plotStyle": "raw"
+            "plotStyle": "raw",
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
-          "expected_diagnostic_phase": "waiting"
+          "expected_diagnostic_phase": "waiting",
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         }
       ],
       "verification": {
@@ -8042,7 +8200,6 @@
           "x",
           "z"
         ],
-        "family": "binomial",
         "modelTerms": [
           [
             "x"
@@ -8071,7 +8228,8 @@
         "comparisonX": "x",
         "interactions": true,
         "polynomials": true,
-        "comparisonPolynomials": true
+        "comparisonPolynomials": true,
+        "familySelection": "binomial"
       },
       "steps": [
         {
@@ -8099,7 +8257,6 @@
               "x",
               "z"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8132,14 +8289,16 @@
               "z"
             ],
             "polynomials": true,
-            "comparisonPolynomials": true
+            "comparisonPolynomials": true,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_derived_options": {
             "mainEffects": [
               "x",
               "z"
-            ]
+            ],
+            "family": "binomial"
           }
         },
         {
@@ -8167,7 +8326,6 @@
               "x",
               "z"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8196,14 +8354,16 @@
               "z"
             ],
             "polynomials": true,
-            "comparisonPolynomials": true
+            "comparisonPolynomials": true,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_derived_options": {
             "mainEffects": [
               "x",
               "z"
-            ]
+            ],
+            "family": "binomial"
           }
         },
         {
@@ -8230,7 +8390,6 @@
               "x",
               "z"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8256,14 +8415,16 @@
             "comparisonMainEffects": [
               "z"
             ],
-            "polynomials": true
+            "polynomials": true,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_derived_options": {
             "mainEffects": [
               "x",
               "z"
-            ]
+            ],
+            "family": "binomial"
           }
         },
         {
@@ -8289,7 +8450,6 @@
               "x",
               "z"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8311,14 +8471,16 @@
             "comparisonQuadratic": [],
             "comparisonX": "x",
             "interactions": false,
-            "polynomials": true
+            "polynomials": true,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_derived_options": {
             "mainEffects": [
               "x",
               "z"
-            ]
+            ],
+            "family": "binomial"
           }
         },
         {
@@ -8345,7 +8507,6 @@
               "x",
               "z"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8371,14 +8532,16 @@
             "comparisonMainEffects": [
               "z"
             ],
-            "polynomials": true
+            "polynomials": true,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_derived_options": {
             "mainEffects": [
               "x",
               "z"
-            ]
+            ],
+            "family": "binomial"
           }
         }
       ],
@@ -8436,7 +8599,6 @@
             "x",
             "z"
           ],
-          "family": "binomial",
           "modelTerms": [
             [
               "x"
@@ -8465,10 +8627,15 @@
           "comparisonX": "x",
           "interactions": true,
           "polynomials": true,
-          "comparisonPolynomials": true
+          "comparisonPolynomials": true,
+          "familySelection": "binomial"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "binomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -8488,7 +8655,6 @@
           "x",
           "binary"
         ],
-        "family": "binomial",
         "modelTerms": [
           [
             "x"
@@ -8497,7 +8663,8 @@
             "binary"
           ]
         ],
-        "plotX": "x"
+        "plotX": "x",
+        "familySelection": "binomial"
       },
       "steps": [
         {
@@ -8520,7 +8687,6 @@
               "x",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8529,9 +8695,13 @@
                 "binary"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -8555,7 +8725,6 @@
               "x",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8564,9 +8733,13 @@
                 "binary"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -8590,7 +8763,6 @@
               "x",
               "binary"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8599,9 +8771,13 @@
                 "binary"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         }
       ],
       "verification": {
@@ -8652,7 +8828,6 @@
             "x",
             "binary"
           ],
-          "family": "binomial",
           "modelTerms": [
             [
               "x"
@@ -8661,10 +8836,15 @@
               "binary"
             ]
           ],
-          "plotX": "x"
+          "plotX": "x",
+          "familySelection": "binomial"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "binomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -8686,7 +8866,6 @@
           "binary",
           "group"
         ],
-        "family": "binomial",
         "modelTerms": [
           [
             "x"
@@ -8708,7 +8887,8 @@
         ],
         "plotStyle": "auto",
         "plotScale": "probability",
-        "interactions": true
+        "interactions": true,
+        "familySelection": "binomial"
       },
       "steps": [
         {
@@ -8735,7 +8915,6 @@
               "binary",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8756,9 +8935,13 @@
               "binary"
             ],
             "plotStyle": "auto",
-            "interactions": true
+            "interactions": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -8785,7 +8968,6 @@
               "binary",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8806,9 +8988,13 @@
               "binary"
             ],
             "plotStyle": "raw",
-            "interactions": true
+            "interactions": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -8837,7 +9023,6 @@
               "binary",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8857,9 +9042,13 @@
             "plotPanels": [],
             "plotStyle": "auto",
             "plotGroup": "binary",
-            "interactions": true
+            "interactions": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -8886,7 +9075,6 @@
               "binary",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8907,9 +9095,13 @@
             "plotStyle": "auto",
             "plotGroup": "binary",
             "plotScale": "logit",
-            "interactions": true
+            "interactions": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -8936,7 +9128,6 @@
               "binary",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -8957,9 +9148,13 @@
             "plotStyle": "auto",
             "plotGroup": "binary",
             "plotScale": "probability",
-            "interactions": true
+            "interactions": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         }
       ],
       "verification": {
@@ -9014,7 +9209,6 @@
             "binary",
             "group"
           ],
-          "family": "binomial",
           "modelTerms": [
             [
               "x"
@@ -9036,10 +9230,15 @@
           ],
           "plotStyle": "auto",
           "plotScale": "probability",
-          "interactions": true
+          "interactions": true,
+          "familySelection": "binomial"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "binomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -9055,7 +9254,6 @@
       "dataset": "primary",
       "initial_options": {
         "out": "binary_y",
-        "family": "binomial",
         "preds": [
           "x",
           "binary"
@@ -9070,7 +9268,8 @@
         ],
         "plotX": "x",
         "polynomials": false,
-        "comparisonPolynomials": false
+        "comparisonPolynomials": false,
+        "familySelection": "binomial"
       },
       "steps": [
         {
@@ -9094,7 +9293,6 @@
           "expected_warnings_or_errors": [],
           "expected_options": {
             "out": "binary_y",
-            "family": "binomial",
             "preds": [
               "x",
               "binary"
@@ -9111,9 +9309,13 @@
             "quadratic": [
               "x"
             ],
-            "polynomials": true
+            "polynomials": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -9136,7 +9338,6 @@
           "expected_warnings_or_errors": [],
           "expected_options": {
             "out": "binary_y",
-            "family": "binomial",
             "preds": [
               "x",
               "binary"
@@ -9155,9 +9356,13 @@
             ],
             "plotPanels": [],
             "plotGroup": null,
-            "polynomials": true
+            "polynomials": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -9185,7 +9390,6 @@
           "expected_warnings_or_errors": [],
           "expected_options": {
             "out": "binary_y",
-            "family": "binomial",
             "preds": [
               "binary"
             ],
@@ -9198,9 +9402,13 @@
             "quadratic": [],
             "plotPanels": [],
             "plotGroup": null,
-            "polynomials": true
+            "polynomials": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         }
       ],
       "verification": {
@@ -9247,7 +9455,6 @@
         "action": "enter_initial_options_through_native_controls",
         "options": {
           "out": "binary_y",
-          "family": "binomial",
           "preds": [
             "x",
             "binary"
@@ -9262,10 +9469,15 @@
           ],
           "plotX": "x",
           "polynomials": false,
-          "comparisonPolynomials": false
+          "comparisonPolynomials": false,
+          "familySelection": "binomial"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "binomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -9285,7 +9497,6 @@
           "x",
           "z_missing"
         ],
-        "family": "gaussian",
         "modelTerms": [
           [
             "x"
@@ -9308,7 +9519,8 @@
         "comparisonInteractions": false,
         "comparisonMainEffects": [
           "x"
-        ]
+        ],
+        "familySelection": "gaussian"
       },
       "steps": [
         {
@@ -9332,7 +9544,6 @@
               "x",
               "z_missing"
             ],
-            "family": "gaussian",
             "modelTerms": [
               [
                 "x"
@@ -9355,14 +9566,16 @@
             "comparisonMainEffects": [
               "x"
             ],
-            "interactions": false
+            "interactions": false,
+            "familySelection": "gaussian"
           },
           "verify_visible_against_saved_options": true,
           "expected_derived_options": {
             "mainEffects": [
               "x",
               "z_missing"
-            ]
+            ],
+            "family": "gaussian"
           }
         },
         {
@@ -9387,7 +9600,6 @@
               "x",
               "z_missing"
             ],
-            "family": "gaussian",
             "modelTerms": [
               [
                 "x"
@@ -9406,14 +9618,16 @@
             "comparisonPanels": [
               "z_missing"
             ],
-            "interactions": false
+            "interactions": false,
+            "familySelection": "gaussian"
           },
           "verify_visible_against_saved_options": true,
           "expected_derived_options": {
             "mainEffects": [
               "x",
               "z_missing"
-            ]
+            ],
+            "family": "gaussian"
           }
         }
       ],
@@ -9466,7 +9680,6 @@
             "x",
             "z_missing"
           ],
-          "family": "gaussian",
           "modelTerms": [
             [
               "x"
@@ -9489,10 +9702,15 @@
           "comparisonInteractions": false,
           "comparisonMainEffects": [
             "x"
-          ]
+          ],
+          "familySelection": "gaussian"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "poisson",
+          "gaussian"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -9512,7 +9730,6 @@
           "x",
           "z_missing"
         ],
-        "family": "binomial",
         "modelTerms": [
           [
             "x"
@@ -9528,7 +9745,8 @@
           ]
         ],
         "comparisonX": "x",
-        "plotScale": "probability"
+        "plotScale": "probability",
+        "familySelection": "binomial"
       },
       "steps": [
         {
@@ -9552,7 +9770,6 @@
               "x",
               "z_missing"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -9567,9 +9784,13 @@
                 "x"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -9594,7 +9815,6 @@
               "x",
               "z_missing"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -9610,9 +9830,13 @@
               ]
             ],
             "comparisonX": "x",
-            "plotScale": "logit"
+            "plotScale": "logit",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -9637,7 +9861,6 @@
               "x",
               "z_missing"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -9653,9 +9876,13 @@
               ]
             ],
             "comparisonX": "x",
-            "plotScale": "probability"
+            "plotScale": "probability",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -9679,7 +9906,6 @@
               "x",
               "z_missing"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -9694,9 +9920,13 @@
                 "x"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         }
       ],
       "verification": {
@@ -9749,7 +9979,6 @@
             "x",
             "z_missing"
           ],
-          "family": "binomial",
           "modelTerms": [
             [
               "x"
@@ -9765,10 +9994,15 @@
             ]
           ],
           "comparisonX": "x",
-          "plotScale": "probability"
+          "plotScale": "probability",
+          "familySelection": "binomial"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "binomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -9788,7 +10022,6 @@
           "x",
           "z_missing"
         ],
-        "family": "poisson",
         "modelTerms": [
           [
             "x"
@@ -9803,7 +10036,8 @@
             "x"
           ]
         ],
-        "comparisonX": "x"
+        "comparisonX": "x",
+        "familySelection": "poisson"
       },
       "steps": [
         {
@@ -9827,7 +10061,6 @@
               "x",
               "z_missing"
             ],
-            "family": "poisson",
             "modelTerms": [
               [
                 "x"
@@ -9842,9 +10075,13 @@
                 "x"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -9868,7 +10105,6 @@
               "x",
               "z_missing"
             ],
-            "family": "poisson",
             "modelTerms": [
               [
                 "x"
@@ -9883,9 +10119,13 @@
                 "x"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         }
       ],
       "verification": {
@@ -9936,7 +10176,6 @@
             "x",
             "z_missing"
           ],
-          "family": "poisson",
           "modelTerms": [
             [
               "x"
@@ -9951,10 +10190,15 @@
               "x"
             ]
           ],
-          "comparisonX": "x"
+          "comparisonX": "x",
+          "familySelection": "poisson"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "poisson"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -9974,7 +10218,6 @@
           "x",
           "z_missing"
         ],
-        "family": "gammaLog",
         "modelTerms": [
           [
             "x"
@@ -9989,7 +10232,8 @@
             "x"
           ]
         ],
-        "comparisonX": "x"
+        "comparisonX": "x",
+        "familySelection": "gammaLog"
       },
       "steps": [
         {
@@ -10013,7 +10257,6 @@
               "x",
               "z_missing"
             ],
-            "family": "gammaLog",
             "modelTerms": [
               [
                 "x"
@@ -10028,9 +10271,13 @@
                 "x"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "gammaLog"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gammaLog"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -10054,7 +10301,6 @@
               "x",
               "z_missing"
             ],
-            "family": "gammaLog",
             "modelTerms": [
               [
                 "x"
@@ -10069,9 +10315,13 @@
                 "x"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "gammaLog"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "gammaLog"
+          }
         }
       ],
       "verification": {
@@ -10122,7 +10372,6 @@
             "x",
             "z_missing"
           ],
-          "family": "gammaLog",
           "modelTerms": [
             [
               "x"
@@ -10137,10 +10386,15 @@
               "x"
             ]
           ],
-          "comparisonX": "x"
+          "comparisonX": "x",
+          "familySelection": "gammaLog"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "gammaLog"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -10160,7 +10414,6 @@
           "x",
           "z_missing"
         ],
-        "family": "negativebinomial",
         "modelTerms": [
           [
             "x"
@@ -10175,7 +10428,8 @@
             "x"
           ]
         ],
-        "comparisonX": "x"
+        "comparisonX": "x",
+        "familySelection": "negativebinomial"
       },
       "steps": [
         {
@@ -10199,7 +10453,6 @@
               "x",
               "z_missing"
             ],
-            "family": "negativebinomial",
             "modelTerms": [
               [
                 "x"
@@ -10214,9 +10467,13 @@
                 "x"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "negativebinomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "negativebinomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -10240,7 +10497,6 @@
               "x",
               "z_missing"
             ],
-            "family": "negativebinomial",
             "modelTerms": [
               [
                 "x"
@@ -10255,9 +10511,13 @@
                 "x"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "negativebinomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "negativebinomial"
+          }
         }
       ],
       "verification": {
@@ -10308,7 +10568,6 @@
             "x",
             "z_missing"
           ],
-          "family": "negativebinomial",
           "modelTerms": [
             [
               "x"
@@ -10323,10 +10582,15 @@
               "x"
             ]
           ],
-          "comparisonX": "x"
+          "comparisonX": "x",
+          "familySelection": "negativebinomial"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "negativebinomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -10342,7 +10606,6 @@
       "dataset": "primary",
       "initial_options": {
         "out": "count_y",
-        "family": "poisson",
         "preds": [
           "x",
           "z"
@@ -10358,7 +10621,8 @@
             "z"
           ]
         ],
-        "comparisonX": "x"
+        "comparisonX": "x",
+        "familySelection": "poisson"
       },
       "steps": [
         {
@@ -10378,7 +10642,6 @@
           "expected_warnings_or_errors": [],
           "expected_options": {
             "out": "count_y",
-            "family": "poisson",
             "preds": [
               "x",
               "z"
@@ -10394,9 +10657,13 @@
                 "z"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         }
       ],
       "verification": {
@@ -10443,7 +10710,6 @@
         "action": "enter_initial_options_through_native_controls",
         "options": {
           "out": "count_y",
-          "family": "poisson",
           "preds": [
             "x",
             "z"
@@ -10459,10 +10725,15 @@
               "z"
             ]
           ],
-          "comparisonX": "x"
+          "comparisonX": "x",
+          "familySelection": "poisson"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "poisson"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -10486,7 +10757,7 @@
             "x"
           ]
         ],
-        "family": "binomial"
+        "familySelection": "binomial"
       },
       "steps": [
         {
@@ -10510,17 +10781,20 @@
                 "x"
               ]
             ],
-            "family": "binomial"
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
-          "expected_diagnostic_phase": "fitting_error"
+          "expected_diagnostic_phase": "fitting_error",
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         },
         {
           "action": "set_options_through_native_controls",
-          "description": "Invalid count",
+          "description": "Invalid count Use family_choice_path through the visible dropdown in order; verify hidden family only from its resulting saved projection, never by editing it directly. Complete the distribution choice before any simultaneous outcome change where a binary outcome is already selected.",
           "changes": {
             "out": "negative_count",
-            "family": "poisson"
+            "familySelection": "poisson"
           },
           "expected_status": "error",
           "expected_ui": {},
@@ -10538,10 +10812,17 @@
                 "x"
               ]
             ],
-            "family": "poisson"
+            "familySelection": "poisson"
           },
           "verify_visible_against_saved_options": true,
-          "expected_diagnostic_phase": "fitting_error"
+          "expected_diagnostic_phase": "fitting_error",
+          "expected_derived_options": {
+            "family": "poisson"
+          },
+          "family_choice_path": [
+            "gaussian",
+            "poisson"
+          ]
         },
         {
           "action": "set_options_through_native_controls",
@@ -10565,17 +10846,20 @@
                 "x"
               ]
             ],
-            "family": "poisson"
+            "familySelection": "poisson"
           },
           "verify_visible_against_saved_options": true,
-          "expected_diagnostic_phase": "fitting_error"
+          "expected_diagnostic_phase": "fitting_error",
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         },
         {
           "action": "set_options_through_native_controls",
-          "description": "Invalid Gamma",
+          "description": "Invalid Gamma Use family_choice_path through the visible dropdown in order; verify hidden family only from its resulting saved projection, never by editing it directly. Complete the distribution choice before any simultaneous outcome change where a binary outcome is already selected.",
           "changes": {
             "out": "nonpositive_gamma",
-            "family": "gammaLog"
+            "familySelection": "gammaLog"
           },
           "expected_status": "error",
           "expected_ui": {},
@@ -10593,17 +10877,24 @@
                 "x"
               ]
             ],
-            "family": "gammaLog"
+            "familySelection": "gammaLog"
           },
           "verify_visible_against_saved_options": true,
-          "expected_diagnostic_phase": "fitting_error"
+          "expected_diagnostic_phase": "fitting_error",
+          "expected_derived_options": {
+            "family": "gammaLog"
+          },
+          "family_choice_path": [
+            "gaussian",
+            "gammaLog"
+          ]
         },
         {
           "action": "set_options_through_native_controls",
-          "description": "Constant Gaussian",
+          "description": "Constant Gaussian Use family_choice_path through the visible dropdown in order; verify hidden family only from its resulting saved projection, never by editing it directly. Complete the distribution choice before any simultaneous outcome change where a binary outcome is already selected.",
           "changes": {
             "out": "constant_y",
-            "family": "gaussian"
+            "familySelection": "gaussian"
           },
           "expected_status": "error",
           "expected_ui": {},
@@ -10621,10 +10912,17 @@
                 "x"
               ]
             ],
-            "family": "gaussian"
+            "familySelection": "gaussian"
           },
           "verify_visible_against_saved_options": true,
-          "expected_diagnostic_phase": "fitting_error"
+          "expected_diagnostic_phase": "fitting_error",
+          "expected_derived_options": {
+            "family": "gaussian"
+          },
+          "family_choice_path": [
+            "poisson",
+            "gaussian"
+          ]
         },
         {
           "action": "set_options_through_native_controls",
@@ -10648,10 +10946,13 @@
                 "x"
               ]
             ],
-            "family": "gaussian"
+            "familySelection": "gaussian"
           },
           "verify_visible_against_saved_options": true,
-          "expected_diagnostic_phase": "fitting_error"
+          "expected_diagnostic_phase": "fitting_error",
+          "expected_derived_options": {
+            "family": "gaussian"
+          }
         }
       ],
       "verification": {
@@ -10706,10 +11007,14 @@
               "x"
             ]
           ],
-          "family": "binomial"
+          "familySelection": "binomial"
         },
         "dataset": "invalid",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "binomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -10728,13 +11033,13 @@
         "preds": [
           "x"
         ],
-        "family": "binomial",
         "modelTerms": [
           [
             "x"
           ]
         ],
-        "plotX": "x"
+        "plotX": "x",
+        "familySelection": "binomial"
       },
       "steps": [
         {
@@ -10750,13 +11055,13 @@
             "preds": [
               "x"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
               ]
             ],
-            "plotX": "x"
+            "plotX": "x",
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_diagnostic_text_any": [
@@ -10768,7 +11073,10 @@
           "expected_diagnostic_phase": [
             "warning",
             "fitting_error"
-          ]
+          ],
+          "expected_derived_options": {
+            "family": "binomial"
+          }
         }
       ],
       "verification": {
@@ -10818,16 +11126,20 @@
           "preds": [
             "x"
           ],
-          "family": "binomial",
           "modelTerms": [
             [
               "x"
             ]
           ],
-          "plotX": "x"
+          "plotX": "x",
+          "familySelection": "binomial"
         },
         "dataset": "separation",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "binomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -10843,7 +11155,6 @@
       "dataset": "primary",
       "initial_options": {
         "out": "count_y",
-        "family": "poisson",
         "preds": [
           "x",
           "z",
@@ -10863,7 +11174,8 @@
         "plotX": "x",
         "plotPanels": [
           "group"
-        ]
+        ],
+        "familySelection": "poisson"
       },
       "steps": [
         {
@@ -10879,7 +11191,6 @@
           "expected_warnings_or_errors": [],
           "expected_options": {
             "out": "count_y",
-            "family": "poisson",
             "preds": [
               "x",
               "z",
@@ -10898,9 +11209,13 @@
             ],
             "plotX": "x",
             "plotPanels": [],
-            "plotGroup": "group"
+            "plotGroup": "group",
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -10926,7 +11241,6 @@
           "expected_warnings_or_errors": [],
           "expected_options": {
             "out": "count_y",
-            "family": "poisson",
             "preds": [
               "z",
               "group"
@@ -10941,9 +11255,13 @@
             ],
             "plotX": "z",
             "plotPanels": [],
-            "plotGroup": "group"
+            "plotGroup": "group",
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -10960,7 +11278,6 @@
           ],
           "expected_options": {
             "out": "count_y",
-            "family": "poisson",
             "preds": [
               "z",
               "group"
@@ -10969,7 +11286,8 @@
             "plotX": null,
             "plotPanels": [],
             "plotGroup": null,
-            "quadratic": []
+            "quadratic": [],
+            "familySelection": "poisson"
           },
           "verify_visible_against_saved_options": true,
           "expected_diagnostic_phase": "waiting",
@@ -10978,6 +11296,9 @@
           },
           "observation_contracts": {
             "empty_cleanup": "Empty native term destination clears stale x/color roles, old plot resources and fitted tables; only the waiting instruction is displayed. Display preferences unrelated to predictor eligibility are not part of this cleanup."
+          },
+          "expected_derived_options": {
+            "family": "poisson"
           }
         },
         {
@@ -11003,7 +11324,6 @@
           "expected_warnings_or_errors": [],
           "expected_options": {
             "out": "count_y",
-            "family": "poisson",
             "preds": [
               "z",
               "group"
@@ -11016,9 +11336,13 @@
             "plotX": "z",
             "plotPanels": [],
             "plotGroup": null,
-            "quadratic": []
+            "quadratic": [],
+            "familySelection": "poisson"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "poisson"
+          }
         }
       ],
       "verification": {
@@ -11065,7 +11389,6 @@
         "action": "enter_initial_options_through_native_controls",
         "options": {
           "out": "count_y",
-          "family": "poisson",
           "preds": [
             "x",
             "z",
@@ -11085,10 +11408,15 @@
           "plotX": "x",
           "plotPanels": [
             "group"
-          ]
+          ],
+          "familySelection": "poisson"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "poisson"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -13427,7 +13755,9 @@
             "comparisonClusters": 3
           },
           "expected_status": "complete",
-          "expected_ui": {},
+          "expected_ui": {
+            "includeP.enabled": true
+          },
           "reference": {
             "formulas": [
               "mixed_y ~ x+z+binary+(1+x|id)",
@@ -13487,7 +13817,16 @@
             "comparisonPredictionType": "cluster",
             "comparisonClusters": 3
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "comparisonPAvailable": true
+          },
+          "required_observations": {
+            "p_eligibility": true
+          },
+          "observation_contracts": {
+            "p_eligibility": "Inspect native Include p-values enabled state and saved backend-derived comparisonPAvailable. Eligible nested fixed-effects comparisons permit the retained preference and independently checked ML p-value; random-boundary/nonnested comparisons hide the p column while retaining finite eligible LR/df and the saved preference. Never edit comparisonPAvailable as a control."
+          }
         },
         {
           "action": "set_options_through_native_controls",
@@ -13503,7 +13842,9 @@
             "comparisonClusters": 3
           },
           "expected_status": "complete",
-          "expected_ui": {},
+          "expected_ui": {
+            "includeP.enabled": true
+          },
           "reference": {
             "formulas": [
               "mixed_y ~ x+z+binary+(1+x|id)",
@@ -13565,7 +13906,16 @@
             "comparisonPredictionType": "cluster",
             "comparisonClusters": 3
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "comparisonPAvailable": true
+          },
+          "required_observations": {
+            "p_eligibility": true
+          },
+          "observation_contracts": {
+            "p_eligibility": "Inspect native Include p-values enabled state and saved backend-derived comparisonPAvailable. Eligible nested fixed-effects comparisons permit the retained preference and independently checked ML p-value; random-boundary/nonnested comparisons hide the p column while retaining finite eligible LR/df and the saved preference. Never edit comparisonPAvailable as a control."
+          }
         }
       ],
       "verification": {
@@ -13662,7 +14012,15 @@
         "live_executed_current_build": false,
         "live_passed_current_build": false,
         "native_evidence": "See existing_coverage tests; not proof of the complete live scenario."
-      }
+      },
+      "indirect_coverage": [
+        {
+          "option": "comparisonPAvailable",
+          "checkpoint": 1,
+          "kind": "derived",
+          "observation": "p_eligibility"
+        }
+      ]
     },
     {
       "id": "MM-08",
@@ -13713,7 +14071,9 @@
           "x"
         ],
         "includeP": true,
-        "comparisonRandomIntercept": true
+        "comparisonRandomIntercept": true,
+        "predictionType": "cas",
+        "comparisonPredictionType": "cas"
       },
       "steps": [
         {
@@ -13728,7 +14088,9 @@
             "comparisonClusters": 3
           },
           "expected_status": "complete",
-          "expected_ui": {},
+          "expected_ui": {
+            "includeP.enabled": false
+          },
           "reference": {
             "formulas": [
               "mixed_y ~ x+z+binary+(1|id)",
@@ -13788,13 +14150,23 @@
               "id"
             ],
             "comparisonPredictionType": "cluster",
-            "comparisonClusters": 3
+            "comparisonClusters": 3,
+            "predictionType": "cas"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "comparisonPAvailable": false
+          },
+          "required_observations": {
+            "p_eligibility": true
+          },
+          "observation_contracts": {
+            "p_eligibility": "Inspect native Include p-values enabled state and saved backend-derived comparisonPAvailable. Eligible nested fixed-effects comparisons permit the retained preference and independently checked ML p-value; random-boundary/nonnested comparisons hide the p column while retaining finite eligible LR/df and the saved preference. Never edit comparisonPAvailable as a control."
+          }
         },
         {
-          "action": "set_options_through_native_controls",
-          "description": "Hide entire p column and its explanatory note",
+          "action": "restore_saved_options",
+          "description": "Restore Include p-values=false while random-boundary inference remains unavailable; p stays hidden and its preference-dependent explanatory note clears. Do not click the disabled native checkbox.",
           "changes": {
             "includeP": false,
             "comparisonX": "x",
@@ -13805,7 +14177,9 @@
             "comparisonClusters": 3
           },
           "expected_status": "complete",
-          "expected_ui": {},
+          "expected_ui": {
+            "includeP.enabled": false
+          },
           "reference": {
             "formulas": [
               "mixed_y ~ x+z+binary+(1|id)",
@@ -13865,9 +14239,78 @@
               "id"
             ],
             "comparisonPredictionType": "cluster",
-            "comparisonClusters": 3
+            "comparisonClusters": 3,
+            "predictionType": "cas"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "comparisonPAvailable": false
+          },
+          "required_observations": {
+            "p_eligibility": true
+          },
+          "observation_contracts": {
+            "p_eligibility": "Inspect native Include p-values enabled state and saved backend-derived comparisonPAvailable. Eligible nested fixed-effects comparisons permit the retained preference and independently checked ML p-value; random-boundary/nonnested comparisons hide the p column while retaining finite eligible LR/df and the saved preference. Never edit comparisonPAvailable as a control."
+          },
+          "restoration": {
+            "saved_options": {
+              "out": "mixed_y",
+              "preds": [
+                "x",
+                "z",
+                "binary"
+              ],
+              "cluster": "id",
+              "modelTerms": [
+                [
+                  "x"
+                ],
+                [
+                  "z"
+                ],
+                [
+                  "binary"
+                ]
+              ],
+              "plotX": "x",
+              "plotPanels": [
+                "id"
+              ],
+              "compare": true,
+              "comparisonFixed": [
+                "x",
+                "z",
+                "binary"
+              ],
+              "comparisonTerms": [
+                [
+                  "x"
+                ],
+                [
+                  "z"
+                ],
+                [
+                  "binary"
+                ]
+              ],
+              "comparisonRandomSlopes": [
+                "x"
+              ],
+              "includeP": false,
+              "comparisonRandomIntercept": true,
+              "comparisonX": "x",
+              "comparisonPanels": [
+                "id"
+              ],
+              "comparisonPredictionType": "cluster",
+              "comparisonClusters": 3,
+              "outputOptionsVersion": 2,
+              "plotLabelEditorVersion": 1,
+              "predictionType": "cas"
+            },
+            "format": "jamovi AnalysisOptions protobuf",
+            "origin": "Current-format saved preference includeP=false while the comparison capability disables native editing; fitting specification is unchanged."
+          }
         }
       ],
       "verification": {
@@ -13956,7 +14399,9 @@
             "x"
           ],
           "includeP": true,
-          "comparisonRandomIntercept": true
+          "comparisonRandomIntercept": true,
+          "predictionType": "cas",
+          "comparisonPredictionType": "cas"
         },
         "dataset": "primary",
         "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
@@ -13966,7 +14411,15 @@
         "live_executed_current_build": false,
         "live_passed_current_build": false,
         "native_evidence": "See existing_coverage tests; not proof of the complete live scenario."
-      }
+      },
+      "indirect_coverage": [
+        {
+          "option": "comparisonPAvailable",
+          "checkpoint": 1,
+          "kind": "derived",
+          "observation": "p_eligibility"
+        }
+      ]
     },
     {
       "id": "MM-09",
@@ -14020,7 +14473,9 @@
             "comparisonClusters": 3
           },
           "expected_status": "complete",
-          "expected_ui": {},
+          "expected_ui": {
+            "includeP.enabled": false
+          },
           "reference": {
             "formulas": [
               "mixed_y ~ z+binary+(1|id)",
@@ -14070,7 +14525,16 @@
             "comparisonPredictionType": "cluster",
             "comparisonClusters": 3
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "comparisonPAvailable": false
+          },
+          "required_observations": {
+            "p_eligibility": true
+          },
+          "observation_contracts": {
+            "p_eligibility": "Inspect native Include p-values enabled state and saved backend-derived comparisonPAvailable. Eligible nested fixed-effects comparisons permit the retained preference and independently checked ML p-value; random-boundary/nonnested comparisons hide the p column while retaining finite eligible LR/df and the saved preference. Never edit comparisonPAvailable as a control."
+          }
         }
       ],
       "verification": {
@@ -14157,7 +14621,15 @@
         "live_executed_current_build": false,
         "live_passed_current_build": false,
         "native_evidence": "See existing_coverage tests; not proof of the complete live scenario."
-      }
+      },
+      "indirect_coverage": [
+        {
+          "option": "comparisonPAvailable",
+          "checkpoint": 1,
+          "kind": "derived",
+          "observation": "p_eligibility"
+        }
+      ]
     },
     {
       "id": "MM-10",
@@ -16293,7 +16765,6 @@
           "x",
           "z"
         ],
-        "family": "Gamma",
         "modelTerms": [
           [
             "x"
@@ -16308,7 +16779,8 @@
             "x"
           ]
         ],
-        "comparisonX": "x"
+        "comparisonX": "x",
+        "familySelection": "Gamma"
       },
       "steps": [
         {
@@ -16332,7 +16804,6 @@
               "x",
               "z"
             ],
-            "family": "Gamma",
             "modelTerms": [
               [
                 "x"
@@ -16347,9 +16818,13 @@
                 "x"
               ]
             ],
-            "comparisonX": "x"
+            "comparisonX": "x",
+            "familySelection": "Gamma"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "Gamma"
+          }
         }
       ],
       "verification": {
@@ -16400,7 +16875,6 @@
             "x",
             "z"
           ],
-          "family": "Gamma",
           "modelTerms": [
             [
               "x"
@@ -16415,10 +16889,15 @@
               "x"
             ]
           ],
-          "comparisonX": "x"
+          "comparisonX": "x",
+          "familySelection": "Gamma"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "Gamma"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -16838,7 +17317,6 @@
           "z",
           "group"
         ],
-        "family": "binomial",
         "modelTerms": [
           [
             "x"
@@ -16863,7 +17341,8 @@
         "plotPanels": [
           "group"
         ],
-        "compare": false
+        "compare": false,
+        "familySelection": "binomial"
       },
       "steps": [
         {
@@ -16886,7 +17365,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -16912,12 +17390,14 @@
               "group"
             ],
             "compare": false,
-            "ghostLines": false
+            "ghostLines": false,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": false,
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         },
         {
@@ -16941,63 +17421,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
-            "modelTerms": [
-              [
-                "x"
-              ],
-              [
-                "z"
-              ],
-              [
-                "group"
-              ],
-              [
-                "x",
-                "group"
-              ]
-            ],
-            "quadratic": [
-              "x"
-            ],
-            "interactions": true,
-            "polynomials": true,
-            "plotX": "x",
-            "plotPanels": [
-              "group"
-            ],
-            "compare": false,
-            "ghostLines": true
-          },
-          "verify_visible_against_saved_options": true,
-          "expected_panel_ghosts": true,
-          "expected_ghost_scale": "probability",
-          "expected_derived_options": {
-            "interactionSpecVersion": 2
-          }
-        },
-        {
-          "action": "set_options_through_native_controls",
-          "description": "Transform ordinary and reference curves to logits",
-          "changes": {
-            "plotScale": "logit",
-            "interactions": true,
-            "polynomials": true
-          },
-          "expected_status": "complete",
-          "expected_ui": {
-            "ghostLines.enabled": true
-          },
-          "reference": null,
-          "expected_warnings_or_errors": [],
-          "expected_options": {
-            "out": "binary_y",
-            "preds": [
-              "x",
-              "z",
-              "group"
-            ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -17024,13 +17447,72 @@
             ],
             "compare": false,
             "ghostLines": true,
-            "plotScale": "logit"
+            "familySelection": "binomial"
+          },
+          "verify_visible_against_saved_options": true,
+          "expected_panel_ghosts": true,
+          "expected_ghost_scale": "probability",
+          "expected_derived_options": {
+            "interactionSpecVersion": 2,
+            "family": "binomial"
+          }
+        },
+        {
+          "action": "set_options_through_native_controls",
+          "description": "Transform ordinary and reference curves to logits",
+          "changes": {
+            "plotScale": "logit",
+            "interactions": true,
+            "polynomials": true
+          },
+          "expected_status": "complete",
+          "expected_ui": {
+            "ghostLines.enabled": true
+          },
+          "reference": null,
+          "expected_warnings_or_errors": [],
+          "expected_options": {
+            "out": "binary_y",
+            "preds": [
+              "x",
+              "z",
+              "group"
+            ],
+            "modelTerms": [
+              [
+                "x"
+              ],
+              [
+                "z"
+              ],
+              [
+                "group"
+              ],
+              [
+                "x",
+                "group"
+              ]
+            ],
+            "quadratic": [
+              "x"
+            ],
+            "interactions": true,
+            "polynomials": true,
+            "plotX": "x",
+            "plotPanels": [
+              "group"
+            ],
+            "compare": false,
+            "ghostLines": true,
+            "plotScale": "logit",
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": true,
           "expected_ghost_scale": "logit",
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         },
         {
@@ -17057,7 +17539,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -17085,13 +17566,15 @@
             ],
             "compare": false,
             "ghostLines": true,
-            "plotScale": "logit"
+            "plotScale": "logit",
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": true,
           "expected_ghost_scale": "logit",
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         },
         {
@@ -17121,7 +17604,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -17149,13 +17631,15 @@
             "compare": false,
             "ghostLines": true,
             "plotScale": "probability",
-            "plotGroup": "group"
+            "plotGroup": "group",
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": false,
           "expected_diagnostic_phase": "warning",
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         },
         {
@@ -17183,7 +17667,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -17211,13 +17694,15 @@
             "compare": false,
             "ghostLines": true,
             "plotScale": "probability",
-            "plotGroup": null
+            "plotGroup": null,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": true,
           "expected_ghost_scale": "probability",
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         },
         {
@@ -17241,7 +17726,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -17269,12 +17753,14 @@
             "compare": false,
             "ghostLines": false,
             "plotScale": "probability",
-            "plotGroup": null
+            "plotGroup": null,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": false,
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         },
         {
@@ -17298,7 +17784,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -17326,13 +17811,15 @@
             "compare": false,
             "ghostLines": true,
             "plotScale": "probability",
-            "plotGroup": null
+            "plotGroup": null,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": true,
           "expected_ghost_scale": "probability",
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         },
         {
@@ -17359,7 +17846,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -17388,13 +17874,15 @@
             "ghostLines": true,
             "plotScale": "probability",
             "plotGroup": null,
-            "plotStyle": "raw"
+            "plotStyle": "raw",
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": true,
           "expected_ghost_scale": "probability",
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         },
         {
@@ -17430,7 +17918,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -17471,13 +17958,15 @@
             "comparisonX": "x",
             "comparisonPanels": [
               "group"
-            ]
+            ],
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": true,
           "expected_ghost_scale": "probability",
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         },
         {
@@ -17504,7 +17993,6 @@
               "z",
               "group"
             ],
-            "family": "binomial",
             "modelTerms": [
               [
                 "x"
@@ -17543,13 +18031,15 @@
             "comparisonX": "x",
             "comparisonPanels": [
               "group"
-            ]
+            ],
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "expected_panel_ghosts": false,
           "expected_diagnostic_phase": "warning",
           "expected_derived_options": {
-            "interactionSpecVersion": 2
+            "interactionSpecVersion": 2,
+            "family": "binomial"
           }
         }
       ],
@@ -17602,7 +18092,6 @@
             "z",
             "group"
           ],
-          "family": "binomial",
           "modelTerms": [
             [
               "x"
@@ -17627,10 +18116,15 @@
           "plotPanels": [
             "group"
           ],
-          "compare": false
+          "compare": false,
+          "familySelection": "binomial"
         },
         "dataset": "primary",
-        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."
+        "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations. Set the outcome first, while predictors are unassigned; select family_choice_path in order through the visible concrete distribution dropdown, then assign predictors/terms. The different intermediate choice establishes manual provenance even if the requested family equals the initial automatic projection.",
+        "family_choice_path": [
+          "gaussian",
+          "binomial"
+        ]
       },
       "validation_status": {
         "defined": true,
@@ -18060,7 +18554,7 @@
       "steps": [
         {
           "action": "set_options_through_native_controls",
-          "description": "Initialize both plots with automatic labels",
+          "description": "Initialize both plots with automatic labels Use family_choice_path through the visible dropdown in order; verify hidden family only from its resulting saved projection, never by editing it directly. Complete the distribution choice before any simultaneous outcome change where a binary outcome is already selected.",
           "changes": {
             "out": "binary_y",
             "preds": [
@@ -18097,9 +18591,9 @@
               "group"
             ],
             "graphic": true,
-            "family": "binomial",
             "modifyPlotLabels": true,
-            "modifyComparisonPlotLabels": true
+            "modifyComparisonPlotLabels": true,
+            "familySelection": "binomial"
           },
           "expected_status": "complete",
           "expected_ui": {},
@@ -18141,11 +18635,18 @@
               "group"
             ],
             "graphic": true,
-            "family": "binomial",
             "modifyPlotLabels": true,
-            "modifyComparisonPlotLabels": true
+            "modifyComparisonPlotLabels": true,
+            "familySelection": "binomial"
           },
-          "verify_visible_against_saved_options": true
+          "verify_visible_against_saved_options": true,
+          "expected_derived_options": {
+            "family": "binomial"
+          },
+          "family_choice_path": [
+            "gaussian",
+            "binomial"
+          ]
         },
         {
           "action": "edit_generated_plot_label_rows",
@@ -18192,9 +18693,9 @@
               "group"
             ],
             "graphic": true,
-            "family": "binomial",
             "modifyPlotLabels": true,
-            "modifyComparisonPlotLabels": true
+            "modifyComparisonPlotLabels": true,
+            "familySelection": "binomial"
           },
           "expected_plot_labels": [
             "Primary custom title"
@@ -18212,6 +18713,9 @@
           "expected_result_visibility": {
             "plot": true,
             "comparisonplot": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         },
         {
@@ -18259,9 +18763,9 @@
               "group"
             ],
             "graphic": true,
-            "family": "binomial",
             "modifyPlotLabels": true,
-            "modifyComparisonPlotLabels": true
+            "modifyComparisonPlotLabels": true,
+            "familySelection": "binomial"
           },
           "expected_plot_labels": [
             "Comparison custom title"
@@ -18279,6 +18783,9 @@
           "expected_result_visibility": {
             "plot": true,
             "comparisonplot": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         },
         {
@@ -18328,9 +18835,9 @@
               "group"
             ],
             "graphic": true,
-            "family": "binomial",
             "modifyPlotLabels": false,
-            "modifyComparisonPlotLabels": false
+            "modifyComparisonPlotLabels": false,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "required_observations": {
@@ -18342,6 +18849,9 @@
           "expected_result_visibility": {
             "plot": true,
             "comparisonplot": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         },
         {
@@ -18391,9 +18901,9 @@
               "group"
             ],
             "graphic": true,
-            "family": "binomial",
             "modifyPlotLabels": true,
-            "modifyComparisonPlotLabels": true
+            "modifyComparisonPlotLabels": true,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "required_observations": {
@@ -18405,6 +18915,9 @@
           "expected_result_visibility": {
             "plot": true,
             "comparisonplot": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         },
         {
@@ -18457,14 +18970,14 @@
               "group"
             ],
             "graphic": true,
-            "family": "binomial",
             "modifyPlotLabels": true,
             "modifyComparisonPlotLabels": true,
             "comparisonSe": false,
             "comparisonPlotStyle": "auto",
             "comparisonPlotScale": "logit",
             "comparisonGraphic": true,
-            "comparisonStatistics": false
+            "comparisonStatistics": false,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "required_observations": {
@@ -18477,6 +18990,9 @@
             "comparisonplot": true,
             "comparison": false,
             "plot": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         },
         {
@@ -18526,14 +19042,14 @@
               "group"
             ],
             "graphic": true,
-            "family": "binomial",
             "modifyPlotLabels": true,
             "modifyComparisonPlotLabels": true,
             "comparisonSe": false,
             "comparisonPlotStyle": "auto",
             "comparisonPlotScale": "logit",
             "comparisonGraphic": false,
-            "comparisonStatistics": true
+            "comparisonStatistics": true,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "required_observations": {
@@ -18546,6 +19062,9 @@
             "comparisonplot": false,
             "comparison": true,
             "plot": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         },
         {
@@ -18597,14 +19116,14 @@
               "group"
             ],
             "graphic": true,
-            "family": "binomial",
             "modifyPlotLabels": true,
             "modifyComparisonPlotLabels": true,
             "comparisonSe": true,
             "comparisonPlotStyle": "raw",
             "comparisonPlotScale": "probability",
             "comparisonGraphic": true,
-            "comparisonStatistics": true
+            "comparisonStatistics": true,
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "required_observations": {
@@ -18616,6 +19135,9 @@
           "expected_result_visibility": {
             "plot": true,
             "comparisonplot": true
+          },
+          "expected_derived_options": {
+            "family": "binomial"
           }
         }
       ],
@@ -18703,8 +19225,7 @@
             "binary"
           ]
         ],
-        "plotX": "x",
-        "family": "auto"
+        "plotX": "x"
       },
       "steps": [
         {
@@ -18734,7 +19255,7 @@
               ]
             ],
             "plotX": "x",
-            "family": "auto"
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "required_observations": {
@@ -18742,12 +19263,13 @@
             "dataset_import": true
           },
           "observation_contracts": {
-            "automatic_binary": "Read saved inferred metadata after real outcome selection; observe Automatic control, binary outcome/event coding and binomial/logit fitted specification, independently fitted coefficients and intervals.",
+            "automatic_binary": "After real binary outcome selection in a fresh analysis, the visible concrete dropdown shows Binomial / Logistic; saved hidden family remains auto, automaticFamily is binomial and event coding, coefficients and intervals match an independent fit. There is no visible Automatic choice.",
             "dataset_import": "Import deterministic scenario CSV with schema factor levels, missing values and literal names. Host-saved data and visible variable metadata match the fixture; no fabricated editable data option."
           },
           "expected_derived_options": {
             "automaticFamily": "binomial",
-            "automaticFamilyOutcome": "binary_y"
+            "automaticFamilyOutcome": "binary_y",
+            "family": "auto"
           },
           "expected_result_visibility": {
             "plot": true,
@@ -18783,7 +19305,7 @@
               ]
             ],
             "plotX": "x",
-            "family": "auto"
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "outcome_sequence": [
@@ -18799,7 +19321,8 @@
           },
           "expected_derived_options": {
             "automaticFamily": "binomial",
-            "automaticFamilyOutcome": "binary_y"
+            "automaticFamilyOutcome": "binary_y",
+            "family": "auto"
           },
           "expected_result_visibility": {
             "plot": true,
@@ -18808,10 +19331,10 @@
         },
         {
           "action": "set_options_through_native_controls",
-          "description": "Select Gaussian explicitly for continuous outcome",
+          "description": "While binary_y is still selected, follow family_choice_path through visible concrete distributions, finishing Gaussian; then select y. This establishes a deliberate Gaussian choice before the continuous-outcome projection can coincide with it.",
           "changes": {
             "out": "y",
-            "family": "gaussian"
+            "familySelection": "gaussian"
           },
           "expected_status": "complete",
           "expected_ui": {},
@@ -18836,26 +19359,32 @@
               ]
             ],
             "plotX": "x",
-            "family": "gaussian"
+            "familySelection": "gaussian"
           },
           "verify_visible_against_saved_options": true,
           "required_observations": {
             "manual_gaussian": true
           },
           "observation_contracts": {
-            "manual_gaussian": "Control shows Gaussian and specification Gaussian/identity. Independent stats::glm(y~x+z+binary) coefficients and intervals match; Automatic is not silently reselected."
+            "manual_gaussian": "Native concrete dropdown path on binary_y followed by outcome y leaves visible Gaussian and hidden saved family=gaussian. Independent Gaussian coefficients/intervals match. The user-selected manual provenance survives unrelated edits."
           },
           "expected_result_visibility": {
             "plot": true,
             "comparisonplot": false
-          }
+          },
+          "expected_derived_options": {
+            "family": "gaussian"
+          },
+          "family_choice_path": [
+            "poisson",
+            "gaussian"
+          ]
         },
         {
-          "action": "set_options_through_native_controls",
+          "action": "restore_saved_options",
           "description": "Return to Automatic on two-level factor",
           "changes": {
-            "out": "factor_y",
-            "family": "auto"
+            "out": "factor_y"
           },
           "expected_status": "complete",
           "expected_ui": {},
@@ -18880,30 +19409,58 @@
               ]
             ],
             "plotX": "x",
-            "family": "auto"
+            "familySelection": "binomial"
           },
           "verify_visible_against_saved_options": true,
           "required_observations": {
             "automatic_factor": true
           },
           "observation_contracts": {
-            "automatic_factor": "Control stays Automatic; binomial/logit fit reports No/Yes coding and event Yes. Compare independent glm with the same factor levels; no continuous smoothing."
+            "automatic_factor": "Restore the actual saved options with hidden family=auto and factor_y, then open through the host. The visible concrete family is Binomial / Logistic, the retained selector stays auto, and No/Yes event coding and independent coefficients agree. Do not invent an Automatic native control."
           },
           "expected_derived_options": {
             "automaticFamily": "binomial",
-            "automaticFamilyOutcome": "factor_y"
+            "automaticFamilyOutcome": "factor_y",
+            "family": "auto"
           },
           "expected_result_visibility": {
             "plot": true,
             "comparisonplot": false
+          },
+          "restoration": {
+            "saved_options": {
+              "out": "factor_y",
+              "preds": [
+                "x",
+                "z",
+                "binary"
+              ],
+              "modelTerms": [
+                [
+                  "x"
+                ],
+                [
+                  "z"
+                ],
+                [
+                  "binary"
+                ]
+              ],
+              "plotX": "x",
+              "family": "auto",
+              "outputOptionsVersion": 2,
+              "plotLabelEditorVersion": 1,
+              "interactionSpecVersion": 2
+            },
+            "format": "jamovi AnalysisOptions protobuf",
+            "origin": "Explicit retained Automatic provenance, restored as a disposable saved-option fixture; Automatic is not a visible native dropdown choice."
           }
         },
         {
           "action": "restore_saved_options",
           "description": "Restore explicitly selected Gaussian from a legacy file",
           "changes": {
-            "out": "y",
-            "family": "gaussian"
+            "out": "y"
           },
           "expected_status": "complete",
           "expected_ui": {},
@@ -18928,7 +19485,7 @@
               ]
             ],
             "plotX": "x",
-            "family": "gaussian"
+            "familySelection": "gaussian"
           },
           "verify_visible_against_saved_options": true,
           "restoration": {
@@ -18968,14 +19525,16 @@
           "expected_result_visibility": {
             "plot": true,
             "comparisonplot": false
+          },
+          "expected_derived_options": {
+            "family": "gaussian"
           }
         },
         {
           "action": "restore_saved_options",
           "description": "Restore legacy omitted family as Gaussian",
           "changes": {
-            "out": "y",
-            "family": "gaussian"
+            "out": "y"
           },
           "expected_status": "complete",
           "expected_ui": {},
@@ -19000,7 +19559,7 @@
               ]
             ],
             "plotX": "x",
-            "family": "gaussian"
+            "familySelection": "gaussian"
           },
           "verify_visible_against_saved_options": true,
           "restoration": {
@@ -19038,6 +19597,9 @@
           "expected_result_visibility": {
             "plot": true,
             "comparisonplot": false
+          },
+          "expected_derived_options": {
+            "family": "gaussian"
           }
         }
       ],
@@ -19113,6 +19675,12 @@
           "checkpoint": 5,
           "kind": "restoration",
           "observation": "legacy_family"
+        },
+        {
+          "option": "family",
+          "checkpoint": 1,
+          "kind": "derived",
+          "observation": "automatic_binary"
         }
       ],
       "initialization": {
@@ -19135,8 +19703,7 @@
               "binary"
             ]
           ],
-          "plotX": "x",
-          "family": "auto"
+          "plotX": "x"
         },
         "dataset": "primary",
         "observe": "Import fixture with declared schema; enter each initial public option in the native UI. First checkpoint must capture controls and saved options, plus its declared plot/statistical observations."

@@ -4,7 +4,8 @@ test_that("CAS ghost notes follow actual directional lines and clear on option c
     modelTerms=list("x","z"),comparisonTerms=list("z"),casGhost=TRUE)
   expect_true(analysis$run())
   note = analysis$results$comparisonPlotNote
-  expected = flexplot:::jamovi_plot_note_paragraph("Note. Dashed line in Model 1 represents Model 2's fixed-effects predictions.")
+  guide = flexplot:::jamovi_plot_note_paragraph("Each panel removes that model's fitted random effects from the observations.")
+  expected = paste0(guide,flexplot:::jamovi_plot_note_paragraph("Dashed line in Model 1 represents Model 2's fixed-effects predictions."))
   expect_true(note$visible)
   expect_identical(note$content,expected)
   plot = analysis$results$comparisonplot$state$displayPlot
@@ -18,8 +19,11 @@ test_that("CAS ghost notes follow actual directional lines and clear on option c
   for (change in list(list(casGhost=FALSE),list(casGhost=TRUE,comparisonPredictionType="population"),
       list(comparisonPredictionType="cas",compare=FALSE),list(compare=TRUE,comparisonGraphic=FALSE))) {
     expect_true(jamovi_reporting_update(analysis,change))
-    expect_false(note$visible)
-    expect_identical(note$content,"")
+    adjustment = analysis$options$compare && analysis$options$comparisonGraphic &&
+      analysis$options$comparisonPredictionType == "cas"
+    expect_identical(note$visible,adjustment)
+    expect_identical(note$content,if(adjustment) guide else "")
+    expect_false(grepl("Dashed line",note$content,fixed=TRUE))
   }
   expect_true(jamovi_reporting_update(analysis,list(comparisonGraphic=TRUE)))
   expect_true(note$visible)
@@ -42,7 +46,10 @@ test_that("an enabled ghost option does not advertise a singleton prediction as 
   expect_true(analysis$run())
   expect_false(is.null(analysis$results$comparisonplot$state))
   expect_false(attr(analysis$results$comparisonplot$state$displayPlot,"jamovi_cas_ghost"))
-  expect_false(analysis$results$comparisonPlotNote$visible)
+  expect_true(analysis$results$comparisonPlotNote$visible)
+  expect_identical(analysis$results$comparisonPlotNote$content,
+    flexplot:::jamovi_plot_note_paragraph("Each panel removes that model's fitted random effects from the observations."))
+  expect_false(grepl("Dashed line",analysis$results$comparisonPlotNote$content,fixed=TRUE))
 })
 
 test_that("sample information shares the model specification without a separate output block", {
@@ -60,7 +67,7 @@ test_that("sample information shares the model specification without a separate 
     expect_false(results$explanation$visible)
     expect_identical(results$explanation$content,"")
     expect_match(results[[specification]]$content,
-      "</p><p>238 complete observations; 16 groups; 2 observations omitted.</p>",fixed=TRUE)
+      "</p><p>238 complete observations; 16 clusters; 2 observations omitted.</p>",fixed=TRUE)
     text = vapply(Filter(function(item)inherits(item,"Html"),results$items),function(item)item$content,character(1))
     expect_identical(sum(grepl("complete observations;",text,fixed=TRUE)),1L)
     expect_false(results$comparisonPlotNote$visible)

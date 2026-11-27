@@ -25,7 +25,7 @@ test_that("Mixed Model estimates preserve the requested random structure and est
     ci = suppressMessages(stats::confint(independent,method="Wald",parm="beta_"))
     expect_equal(table$lower,unname(ci[,1]),tolerance=1e-10)
     expect_equal(table$upper,unname(ci[,2]),tolerance=1e-10)
-    expect_match(analysis$results$fixed$notes$intervals$note,"normal-Wald")
+    expect_null(analysis$results$fixed$notes$intervals)
     expect_false("p" %in% names(table))
     random = analysis$results$random$asDF
     components = as.data.frame(lme4::VarCorr(independent))
@@ -402,10 +402,12 @@ test_that("Mixed Model categorical-axis labels keep automatic defaults and only 
   expect_true(analysis$run())
   original = analysis$results$plot$state$displayPlot
   catalog = analysis$options$plotLabels
-  expect_identical(vapply(catalog,`[[`,character(1),"role"),c("x","y"))
-  expect_true(nzchar(catalog[[2]]$variable))
+  roles = vapply(catalog,`[[`,character(1),"role")
+  expect_identical(roles,c("title","subtitle","x","y"))
+  x_row = match("x",roles);y_row = match("y",roles)
+  expect_true(nzchar(catalog[[y_row]]$variable))
   expect_identical(flexplot:::jamovi_mixed_apply_labels(original,catalog),original)
-  catalog[[1]]$label = "Treatment category"
+  catalog[[x_row]]$label = "Treatment category"
   option = analysis$options$option("plotLabels");option$value = catalog
   analysis$optionsChangedHandler("plotLabels")
   expect_true(analysis$run())
@@ -414,7 +416,7 @@ test_that("Mixed Model categorical-axis labels keep automatic defaults and only 
   set.seed(90); after = ggplot2::ggplot_build(labeled)$data
   expect_equal(after,before)
   expect_true("Treatment category" %in% jamovi_mixed_grob_text(ggplot2::ggplotGrob(labeled)))
-  catalog[[1]]$label = ""
+  catalog[[x_row]]$label = ""
   option$value = catalog
   analysis$optionsChangedHandler("plotLabels")
   expect_true(analysis$run())

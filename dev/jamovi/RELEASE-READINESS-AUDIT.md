@@ -1029,3 +1029,466 @@ statements that the work was uncommitted describe the pre-acceptance checkpoint.
 No new regression campaign, production correction, license/dependency change or
 external correspondence was performed. Stage 12D remains proposed, not executed;
 licensing and clean dependency/platform validation gates remain outstanding.
+
+## Stage 12D — technical validation and licensing options (2026-11-27)
+
+Candidate: clean accepted checkpoint `882d1c90d30981f20052ee2004205120d73eccfd`
+on `ggplot-objects`, version **0.27.0**. The complete package and native runs have
+now occurred after the manual-review and 12C corrections. Their **recorded result
+is not green**; earlier statements that this consolidated run was missing describe
+the historical 12C checkpoint. No production/test/dependency/license changes,
+reference updates, external correspondence, JASP campaign, commit, merge, push,
+tag, version increment or submission was made during 12D.
+
+### Separate readiness decisions
+
+- **Technical readiness: not yet cleared.** Clean module/R-package builds and
+  installation, all 140 approved visual comparisons, independent installed fits,
+  examples and integrity checks pass. The complete suites expose obsolete test
+  contracts and frozen E2E metadata that still require bounded reconciliation.
+  All unsuccessful expectations were reviewed; no new numerical/model-fitting
+  defect was established. A failed suite is not promoted to green on that basis.
+- **Licensing/distribution readiness: unresolved gate.** Existing grants and
+  substantive contribution rights are not yet reconciled. The investigation below
+  narrows permission questions and offers alternatives without implementing them.
+  Technical validation is not permission to distribute.
+
+### Full execution evidence
+
+Tests ran once each from a `git archive` source export, using the existing
+`devtools::test`, `testthat::test_dir`, native compiler/renderer/protobuf and exact
+SVG infrastructure. Failure collection was unlimited to report all results;
+assertions were not weakened and no new warning suppression was introduced.
+No candidate visual-output mode or automatic reference-update API was enabled.
+
+| Executed check | Passing assertions | Failed assertions | Errors | Test warnings | Skips | Cases / result |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Full package suite | 25,193 | 59 | 2 | 0 | 0 | 823 cases; 1,885.0013 seconds |
+| Full native suite | 5,011 | 15 | 5 | 1 | 0 | 106 cases; 377.4603 seconds |
+| Installed new Mixed title regressions | 46 | 0 | 0 | 0 | 0 | 2 cases |
+| Approved visual comparisons (included in package run) | 140 | 0 | 0 | 0 | 0 | All 140 observed and exactly matched; no missing reference |
+| All four definitions / citations / generated headers / UI bundles | — | — | — | — | — | Passed isolated compilation/validation |
+| Four installed documented configurations | — | — | — | — | — | All fitted and rendered; LM/GLM/lme4 coefficients independently agree at 1e-8; all 207/7,185 observations retained |
+| Installed party forest smoke | — | — | — | — | — | party 1.3-18 fit, estimates, standardized predictions and actual rendering passed |
+| Dataset read-only validator | — | — | — | — | — | Both exports retain exact values/rows/levels/missingness and expected native metadata |
+| Ordinary R source package | — | — | — | — | — | Build, fresh temporary-library install, load and four option constructors passed |
+
+The source/native regression environment was macOS **26.7.1**, ARM64, R **4.5.0**,
+ggplot2 **4.0.3**, vdiffr **1.0.8**, matching the approved visual environment.
+Source-library selections include lme4 **2.1-0**, party **1.3-23**, cowplot **1.2.0**,
+ggsci **5.2.0**, reformulas **0.4.4** and jmvcore **2.6.3**. The actual module
+runtime uses jmvcore **2.7.35**, ggplot2 **3.5.2**, lme4 **1.1-37**, cowplot **1.1.3**,
+reformulas **0.4.1**, party **1.3-18** and ggsci **3.2.0**. These environments are
+reported separately, not treated as identical. Installed integration probes used
+the actual module/app libraries before ordinary system libraries.
+
+Exact source-library, selected installed-library, all **45 bundled packages** and
+**76-package runtime declaration closure** versions/licenses/paths are preserved
+in the three dependency CSVs plus `runtime-closure.csv` in ignored evidence. The
+broader library lists include unused available packages; the closure CSV identifies
+the runtime declaration scope. No system package was upgraded by this validation.
+
+### Failure classification and proposed bounded corrections
+
+All **82 unsuccessful expectation records** (74 failed assertions, 7 errors and
+1 warning across the two suites) are retained, individually classified, in
+`failure-classification.json/.csv`; raw per-suite failures and RDS results remain.
+The following are proposed changes only, not implemented fixes:
+
+| Failure class | Actual evidence and current intended policy | Required bounded action / impact |
+| --- | --- | --- |
+| LM/GLM p-column assertions | Old tests read `asDF$p` with Include p-values off by default; invisible columns are omitted from that data frame. Underlying cell/state numerical checks and current enabled-policy tests pass. Mixed legacy tests expect p visible for random/nonnested comparisons where current eligibility deliberately hides it. | Explicitly enable p for visible eligible-value assertions; retain separate off/ineligible assertions and independent numeric comparisons. Do not change defaults, p eligibility or statistical procedures. |
+| Legacy note keys / marker titles | Old `$notes$bayes`, `$notes$test`, interval-note assumptions and plain `p` title conflict with current column-note keys, concise interval policy and alphabetic one-per-note header markers. Two package errors and one native error are NULL passed to old note expectations, not fitting exceptions. | Update tests to current note/marker contracts while preserving content, association, replacement and no-stale-marker checks. |
+| Bibliography collection | Several old tests expect direct getRefs() to return analysis bibliography. Accepted policy has no on-result refs; recursive/public response bibliography remains. The new ordinary citation test passes its response checks but retains one old final GLM expectation. | Assert full response/recursive bibliography and zero on-result refs; preserve both requirements. |
+| Mixed terminology and CAS notes | Tests demand “groups/grouping variable” instead of accepted “clusters/cluster variable”; ghost-only expectations omit the valid CAS adjustment explanation that remains when ghosts are disabled. | Reconcile wording/visibility assertions with actual applicable notes. Do not suppress the explanation to satisfy an old test. |
+| Mixed label catalog | One legacy assertion still requires exactly x/y rows, conflicting with the authorized 12C title/subtitle addition. The new focused, installed and native roundtrip regressions pass. | Update the legacy catalog contract to include titles while retaining old axis/legend keys and independence assertions. |
+| Native diagnostic renderer | Old fixture expected “place the grouping variable”; actual HTML contains current “cluster variable”. This causes two failed assertions and the suite's one subprocess warning. | A targeted probe using the same unchanged installed renderer/assertions and current expected wording passed, including its negative old-empty-HTML check. Correct the fixture wording; do not weaken renderer validation. |
+| E2E initialization / frozen metadata | Four native test cases error because 23 scenarios initialize hidden `diff`/`family` as native edits. Current inventory has 152 options versus frozen 150 and 192 test files versus frozen 181. Four coverage mappings are absent: flexplota.diff, glmgeneralized.family, glmgeneralized.familySelection, mixedmodel.comparisonPAvailable. | Reconcile native initialization with visible controls and explicit derived/restored contracts; regenerate metadata only after validation. Preserve all 156 numerical reference keys and original fixtures/visuals. Existing early errors prevent later metadata assertions, so a new complete metadata sign-off is not claimed. |
+
+These are confirmed validation-contract maintenance needs, not 82 discovered
+product defects. The numerical NULL p-column cases are display-policy mismatches,
+not evidence that the stored p-value calculation disappeared. No new statistical
+choice, production correction or reference change is proposed from this run.
+The suite gate remains open until authorized corrections are verified.
+
+### Clean dependency resolution, build and installation
+
+A second clean source export started with **no build directory/cache**. The same
+installed jmvtools **28.17** compiler ran its dependency-enabled build using its
+default 2025-05-25 jamovi/Posit snapshot configuration. It downloaded/installed
+45 binary packages for this platform and compiled/installed the Flexplot R source
+package. **jaspBase/jaspGraphs were unavailable at the configured repositories**;
+the warning was retained. They were omitted, there was no automatic GitHub fallback,
+and the module build nevertheless succeeded. This confirms the prior “optional
+packages need not cause a hard build failure” finding for this actual build.
+It is not a claim about an inaccessible private library worker or every platform.
+
+The successfully clean-resolved staging tree was then installed through the same
+compiler with skip-deps/skip-remotes, retaining its freshly resolved library;
+it did not reuse the repository's old cache. Build/install succeeded, four native
+definitions compiled, and archive-to-installed checks passed. The source fingerprint
+matches the 12C candidate. All dependency payload bytes also match the previous
+12C module: the only six changed payload files are the two module YAML build-time
+fields and Flexplot's rebuilt DESCRIPTION/Built, package metadata and lazyload DB.
+No dependency source/declaration/version was changed to achieve the result.
+
+The ordinary R source build used `R CMD build --no-build-vignettes --no-manual`,
+followed by fresh-library R CMD INSTALL. It retained `R/00jmv.R` and four `.h.R`
+installation sources, excluded the intended native `.omv` exports, loaded, and
+constructed all four analysis options. This is not a full R CMD check or vignette
+render campaign. No additional framework was introduced.
+
+### Warnings, GUI acceptance and cross-platform limits
+
+- Full package: zero test warnings. Full native: the single warning comes from
+  the failed stale-wording renderer subprocess above; its direct current-wording
+  diagnostic passes. The existing testthat-built-under-R-4.5.2 startup advisory
+  occurs outside the testthat counts and is retained in logs.
+- Installed README rendering emits the same **two accepted LM prediction-range
+  clipping warnings**, one main and one comparison; fits/numbers are unchanged.
+  No plotting behavior was modified and no warning was suppressed for a pass.
+- Native jamovi **2.7.41** opened both freshly installed Data Library examples:
+  Income training 207 rows/six columns, School mathematics 7,185 rows/six columns;
+  zero edited cells. All four analysis menu entries are present. Both owned windows
+  were closed; the user's manual-review/testing documents were not edited or saved.
+- The accepted 12C settled-save/export/reopen, scoped-label and Mixed title evidence
+  is retained for unchanged source and byte-identical dependency payloads; the
+  installed new title regressions and actual four-example renders were rerun.
+  No full 77-scenario campaign, full MM-19 eleven-step sequence or four-tutorial
+  click-by-click GUI reenactment is claimed. No verified defect was reopened.
+- Available cross-platform evidence was reviewed: repository GitHub Actions reports
+  zero runs, no current checkpoint statuses were observed, and no .github workflows
+  exist. Legacy .travis.yml configures R versions but is not evidence of executions.
+  This unpushed commit has no available current Windows/Linux/Intel-macOS build
+  results. Local ARM64 success must not be presented as cross-platform certification;
+  official library-builder evidence remains a limitation to record/resolve.
+
+### Final integrity and next authorization boundary
+
+Version remains **0.27.0** in DESCRIPTION, module and installed package. Source:
+`a700833d24f2e8c00f090351fa14d5a267c596193255e2a791a4522a6b57610d`.
+Final clean-installed archive:
+`316f140eae5b499700fccca38f725591fe38b152a82c720d028e6ffef84b1ec3`;
+payload `875985415f8ace8a0110f587958ccd0d6dc12bbb004307757d6955b6ddaf45ed`.
+The observed running GUI's read-only module endpoint matched version/source stamp;
+all 1,101 archived payload files matched installation. All 153 protected inventory
+files, including 140 approved SVGs, are unchanged. Original datasets, DESCRIPTION,
+NAMESPACE, generated R sources and production code remain untouched. Evidence is
+preserved under ignored `.jamovi-dev/stage12d/` and `.jamovi-dev/artifacts/`.
+
+Next authorization is a bounded test/metadata reconciliation against already
+accepted behavior, plus a choice among the licensing options below. Do not change
+production/statistics to satisfy obsolete assertions. Any actual implementation,
+license/dependency change or later validation of a different candidate requires
+its own authorization. This checkpoint does not authorize correspondence or release
+operations. Only the release audit and development handoff are changed in the
+working tree; validation/provenance artifacts remain outside tracked production.
+
+### Practical licensing options investigated in Stage 12D
+
+These are source/provenance findings and conditional recommendations, not a
+whole-distribution legal certification. No permission was requested, license or
+dependency changed, code replaced, or JASP compatibility test performed. Exact
+source copies/comparisons and executable-call inventories are preserved in the
+ignored `stage12d/provenance/` evidence directory. This section narrows the older
+clearance sheet's broad questions; it does not silently change any existing grant.
+
+#### cowplot: complete active-use inventory
+
+All 21 production calls are `cowplot::plot_grid()`. No direct cowplot call occurs
+in the four jamovi adapters, but jamovi LM **does call it indirectly** through
+`visualize(mod, plot="residuals")` in `R/glmbasic.b.R:247` (and shared LM visualization
+paths). Replacement therefore affects actual jamovi output as well as R/JASP.
+No additional unqualified cowplot imports or alias calls were found.
+
+| Active production locations | Calls / purpose | Existing replacement capability | Scope and rendering risk |
+| --- | --- | --- | --- |
+| `R/visualize.R:143,154` (`visualize.lm`) | 2; combine partial/model plots with relative widths .6/.4 | patchwork `wrap_plots(..., widths=...)` | Straightforward assembly; geometry, panel alignment and return-class behavior need checks. |
+| `R/visualize.glm.R:89` (`visualize.glm`) | 1; same model-view assembly | Same | Same; check GLM plot combinations. |
+| `R/visualize.R:391,392,393,395,401,402,405,406,413,417,421` (`arrange.plot`) | 11; residual/all-output grids, nested rows, centered plots with NULL spacers and relative row heights | `wrap_plots`, `plot_spacer`, widths/heights and nested layouts | Moderate validation scope: shared R plots and jamovi LM diagnostics, flexplot class/printing and existing `+ theme` operations. Functional layout is available; pixel equivalence is not established. |
+| `R/linmod_jasp.R:171`, `R/glinmod_jasp.R:116`, `R/mixedmod_jasp.R:233` | 3; variable-sized univariate plot lists with chosen columns | `wrap_plots(plot.list,ncol=nc)` | Call replacement is small; list length, dimensions and returned plot handling need component checks. No JASP host campaign was run. |
+| `R/jasp_common.R:431,433,434,435` (`arrange_jasp_plots`) | 4; diagnostic list/grid assembly and a centered lower plot | `wrap_plots` plus explicit spacers | Straightforward layout implementation; moderate visual validation for nested spacing and existing themes. |
+
+Five additional test-only calls to `get_plot_component(...,"guide-box",return_all=TRUE)`
+occur in `test-flexplot-categorical-object.R:261,264`,
+`test-flexplot-ghost-object.R:364`, `test-flexplot-magnet-grouping-object.R:424`, and
+`test-flexplot-bivariate-object.R:74`. Their purpose is inspecting visible/hidden
+legends; `ggplot2::ggplotGrob()` and its gtable layout can supply equivalent
+inspection without using cowplot. The assertion must still check all relevant
+legend boxes. Three commented-out plot_grid examples (one in visualize.glm and
+two in third.eye) are not executable uses.
+
+The actual jamovi-supplied **patchwork 1.3.0** is already an Import, declares
+`MIT + file LICENSE`, exports `plot_spacer`, and its `wrap_plots` accepts the
+necessary dimensions, widths and heights. Official references:
+[wrap_plots](https://patchwork.data-imaginist.com/reference/wrap_plots.html),
+[plot_spacer](https://patchwork.data-imaginist.com/reference/plot_spacer.html).
+Six executable documentation calls also occur in
+`vignettes/flexplot_psychmeth.Rmd:436–438,472–474`: the same nested grids,
+spacers and relative dimensions. They have the same patchwork alternative and
+need document-render checks if cowplot is removed entirely. JASP documentation
+also lists cowplot as a dependency; those lists and the bibliography are metadata,
+not additional production calls. Replacing production calls alone while retaining
+cowplot in Suggests for these examples would leave it in this compiler's targets.
+
+These capabilities establish a practical alternative, not a tested drop-in
+replacement. No unique cowplot production API prevents replacement. Expect small
+code work across the listed sites but moderate validation, especially return
+classes and layout. Budget roughly 1–2 development days plus existing regression/
+visual review; do not promise unchanged SVGs or approve replacements automatically.
+One applicable compatible grant from the necessary rights holders could avoid
+that work entirely. Present these as alternatives for authorization.
+
+#### party: functionality, installation and distribution are different questions
+
+The only explicit production `party::` call is `varimp()` in
+`R/estimates.R:474`. It belongs to `estimates.RandomForest()`, alongside dispatched
+out-of-bag predictions. The retained conditional-inference forest paths also
+include `generate_predictions.RandomForest()` (response/probability predictions,
+class/level preservation), `visualize.RandomForest()`, `get_terms.RandomForest()`,
+`get_fitted.RandomForest`, `get_cforest_variables()`, model-frame/formula/sample
+extraction and `sensitivity.table()`'s RandomForest branch. These inspect the
+party S4 forest or dispatch its predict method. Capitalized `RandomForest`
+is distinct from the separate randomForest package's lowercase class.
+
+`inst/datasets/small_dataset.R:15` constructs a cforest teaching model; stored
+`small_rf` and its documentation preserve that public example. Tests contain
+15 `cforest()` and 9 `cforest_unbiased()` calls across seven files (full locations
+in `dependency-call-sites.json`), covering prediction/classification, integer and
+factor metadata, marginal standardization, estimates/sample helpers and
+`testvisualize_othermods/cforest.svg`. No `ctree()` or non-forest party functionality,
+namespace import, startup hook, or direct JASP/jamovi adapter/QML use was found.
+The four documented lm/glm/lmer analyses do not fit party forests.
+
+**Optional installation is technically plausible, not yet established by a changed
+package:** the S3 methods can remain and their party-dependent entry points can
+require the package only for a forest operation. Preserve all methods, data and
+ordinary behavior when party is installed, add actionable missing-package messages,
+and test namespace loading plus non-forest analyses without it. Serialized S4
+example restoration and predict/varimp registration need explicit checks. Merely
+moving Imports to Suggests cannot demonstrate any of this and was not done.
+
+**Runtime optionality:** a user asking for forest functionality still needs party
+and its current methods; that combination's licensing question remains. **Bundling:**
+the current compiler installs direct Suggests too, so moving the declaration would
+still bundle party on this builder. Omitting it needs a supported builder/staging
+agreement. **Licensing:** absence from a particular binary and absence of an actual
+combined runtime may narrow distribution scope, but an optional declaration alone
+is not a legal cure. Preserve normal R/JASP declarations unless a specific future
+change is authorized; do not move support into flexrf or remove it.
+
+#### ggplot2-derived retained code: mapped grants and residual portions
+
+The official ggplot2 license transition is commit
+[`1edc33aa`](https://github.com/tidyverse/ggplot2/commit/1edc33aac743b27da2f1abc6fa112cc8d889fc18)
+(2020-12-14). Its DESCRIPTION, LICENSE and full LICENSE.md identify MIT and
+copyright ggplot2 authors. Exact source at that commit was compared with retained
+Flexplot code by parsed function bodies, ignoring whitespace and explicit local
+namespace/name changes where stated. Historical v3.3.0 utilities and three earlier orientation revisions were also inspected.
+The original geom_jitterd introduction is Flexplot `c89fcef3` (2019); later jitter-
+dodge/orientation/collision additions are retained, so the investigation is not
+limited to that original 179-line file.
+
+| Retained portion | Identified upstream source at MIT transition | Finding / permission disposition |
+| --- | --- | --- |
+| `geom_jitterd` wrapper; `position_jitterd` / `PositionJitterd` | `R/geom-jitter.r`, `R/position-jitter.r` | Substantial shared wrapper/setup/seed/transform structure is available under MIT; local density-specific functions/parameters differ. Preserve upstream notice and separate local modifications. No blanket extra permission needed for the demonstrably matching MIT portions. |
+| `position_jitterdodged` / `PositionJitterdodged` | `R/position-jitterdodge.R` | Substantial constructor/dodge/setup structure remains available under MIT. Local names/density transforms differ; equivalent upstream behavior is not a reason to replace code during investigation. |
+| `with_seed_null`, `collide_setup` | `R/utilities.r`, `R/position-collide.r` | Exact parsed function bodies match after whitespace normalization. Existing MIT grant supplies a concrete permission basis, subject to retaining its notices. |
+| `collide` | `R/position-collide.r` | Substantial shared code; retained older sorting, plyr calls, warning and return behavior differ. MIT covers matching upstream portions; review the specific residual older expressions before declaring the entire local function cleared. |
+| `has_flipped_aes` | historical `R/utilities.r` and MIT transition version | The complete parsed local body exactly matches upstream revisions `9b667b94` and `b122e2ae` (2019 GPL-2-era utilities). Initial orientation/group logic overlaps MIT source, but the retained numeric/integer/regular-spacing heuristic tail is absent from the MIT version. No applicable later grant was established for those residual historical portions. Narrow permission clarification or an independently specified replacement remains appropriate. |
+| `flip_data` | `R/utilities.r`; current Flexplot delegates actual flip to `ggplot2::flip_data` | Local short wrapper and older first-element default differ from MIT's `any()`/renaming implementation. No large copied flipping engine remains locally; do not characterize the wrapper as an uncleared entire ggplot2 subsystem. |
+| `create_layout_flex`, `scales_transform_df_flex` | `R/layout.R`, `R/scales-.r` | Exact bodies after the documented local-name/namespace normalization. Existing MIT source grant established for those matching portions. |
+| `empty_flex` | `empty()` in `R/utilities.r` | Retains a small subset of MIT-covered checks, omitting is.waive. Low additional rights concern; retain attribution with the other helpers. |
+| `new_data_frame_flex` | historical ggplot2 constructor introduced by `92d27779`; retained code in `R/marginal_plot.R` | Historical provenance located, but the constructor is absent from the inspected MIT transition tree and no identical later MIT grant was established. Keep this limited question open. A small base-R implementation from documented shape/recycling requirements is practical if authorized. |
+
+`mp.density`/`jitterd` are Flexplot's density-specific additions; similarity to a
+jitter wrapper does not establish that the density algorithm was copied from
+ggplot2. This mapping establishes permissions for identified matching upstream
+portions, not authority for every historical line or local contribution. The least
+disruptive next step is preserve the precise provenance/notice record and ask only
+about unresolved residual portions, or independently implement those small helpers
+if preferred. No notices or sources were changed. The older clearance sheet's
+blanket ggplot2 question can therefore be narrowed substantially.
+
+#### Stack Overflow helpers: bounded replacement feasibility
+
+| Helper | Current specification / size | Actual production caller and coverage | Independent implementation and risks |
+| --- | --- | --- | --- |
+| `extract_plot_method` | About 24 lines; builds second layer data/aesthetics/layout/scales, asks its stat for resolved smoothing parameters, converts mgcv gam function identity to the string `gam`, returns parameter list used for method/formula/se | Called only by public `marginal_plot()` at `R/marginal_plot.R:41`. Three approved marginal-plot SVG cases cover default, lm and quadratic paths; no comprehensive direct method-resolution unit matrix | Practical, medium scope (roughly half–one day plus tests): specify the observable method/formula/se contract and retrieve resolved parameters through an independently designed path. Risks: ggplot2 3.5/4 internals, automatic loess/gam resolution, layer order, facets/transforms, extra fitting/RNG/warnings. A cosmetic rewrite is insufficient. |
+| `keep_singles` | Five-line helper; converts inputs to column lists, identifies values occurring exactly once (all members of repeated-value classes excluded), returns selected column names from first argument | Called only by `get_same_columns(...,return_unique=FALSE)` in `R/partial_residual.R:185`; one direct test compares original/reduced model matrices and expects `health`. Default get_same_columns behavior is separately tested | Small independent implementation, a few hours including edge cases. Preserve value equality, duplicate multiplicities, original order, types/attributes, matrix/data-frame/list/name and NULL quirks. Do not substitute ordinary unique() or silently repair behavior. |
+| `fif` | About 40 lines including blanks (~22 nonblank executable lines); recursively selects filenames by regex, optionally filters text using system `file`, scans regex/case-insensitively, prints file/line/text matches or no-results message | No production caller found; unexported retained utility. Two tests check only negative/no-result searches | Small independent base-R implementation, a few hours plus fixtures. Preserve console format, regex/case/recursion defaults and behavior with binary files, unavailable file command, unreadable paths, encodings and paths containing spaces. Do not delete it just because callers were not found. |
+
+Those sizes and common operations make bounded independent implementations viable,
+not automatically noncopyrightable. Exact copied revisions, attribution and any
+independent grant remain unresolved. A properly independent implementation after
+approval may avoid three separate permission conversations; it must follow a
+written behavior specification and meaningful tests, not merely rename variables.
+
+#### Contributor rights: narrowed retained-source inventory
+
+Whitespace/move-aware blame and original `-w` commit diffs were reviewed across
+current R/JASP and four QML files. The retained-line inventory is a provenance aid,
+not an ownership or copyrightability ruling.
+
+- **TimKDJ / d969ae17** remains the principal substantial contribution to clear:
+  concrete examples include `theme_it` and `addGgplotThemeLayer` in
+  `R/jasp_common.R:440–464`, readiness/plot/table handling in JASP adapters, and
+  retained QML control structures across all four forms. About 180 nonempty lines
+  are still attributed to that commit in the reviewed files, including syntax;
+  the original 695 additions are not all retained substantive new work.
+- **Joris Goosen / 1c7235fd:** the current reviewed R files no longer attribute the
+  earlier readiness checks to this commit; five retained QML lines are imports,
+  Form/braces and a closing brace. This narrows the case substantially. Do not
+  automatically require individual relicensing consent for those structural edits;
+  ask JASP collectively whether a broader applicable grant/ownership record exists.
+- **Don van den Bergh / 6cff7b45:** mechanical jaspGraphs qualifications; no retained
+  lines attributed to that commit in the reviewed file after subsequent edits.
+  **Shun Wang / 5cfcd220:** small Unicode-string changes; **Tim Van Rillaer /
+  7fce8efa:** one missing argument. These are not established substantial retained
+  contributions requiring separate assignment requests. Preserve provenance.
+
+One focused conversation with the **JASP developers collectively** can reasonably
+ask about the applicable contribution terms, institutional rights, TimKDJ's retained
+work and the scope of the existing GPL >=2 JASP descriptor. A team answer must
+identify authority/applicable grants; membership or Git authorship is not authority
+to relicense everyone else's work. If they cannot establish authority for a
+substantial retained portion, contact that holder separately. JASP developers
+cannot supply missing cowplot/party, ggplot2 or Stack Overflow rights merely by
+endorsing Flexplot. No CLA/assignment was invented and no one was contacted.
+
+#### Prioritized choices (engineering estimates, excluding correspondence delays)
+
+| Priority / issue | Least disruptive practical route | Alternative and estimated implementation / validation scope |
+| --- | --- | --- |
+| 1. Flexplot own/contributor grant | Confirm intended GPL >=2 scope and retained substantial contribution authority, preferably one JASP-team clarification | Then harmonize notices only with approval; small metadata/notice work, followed by identity/build validation. Unknown rights cannot be fixed by editing DESCRIPTION. |
+| 1. cowplot combination | One precise request for an existing applicable compatible grant can avoid all rendering changes | If avoiding correspondence is preferred, authorize replacement using existing patchwork: roughly 1–2 days, 21 production + 5 test + 6 vignette call sites, affected diagnostics/JASP components and visual review. No automatic baseline changes. |
+| 2. party combination | Obtain compatible permission while preserving all forest functionality and standard distribution | Optional installation + approved jamovi staging is roughly half–one day of package/guard work plus absent/present-party, S4 example and forest validation; builder support and combined-runtime licensing still need clarification. Moving to Suggests alone is ineffective. |
+| 2. ggplot2 residual code | Use the identified existing MIT grants for matching portions and preserve their notices; clarify only residual historical helpers | Independently implement constructor/orientation residuals after approval: small-to-medium scope, potentially half–two days including density/dodge edge cases and visual validation. No broad ggplot2 relicensing request is justified for already matched MIT code. |
+| 2. Stack Overflow helpers | Independently implement the three specified helpers after approval to avoid multiple author conversations | Roughly 1–2 days combined with direct behavior tests and three marginal SVGs; asking relevant holders for compatible permission can instead preserve exact current behavior. |
+| 3. ggsci/reformulas | Use existing GPLv3 grants once Flexplot and GPL-2-only portions have a common permitted path | No blanket upstream permission request needed on that path. A retained GPL-2-only strategy would need additional relevant permissions and is more disruptive. |
+| 3. documentation/development packages | Retain standard bundling with applicable source/notice obligations unless jamovi supports narrower staging | Builder clarification only; no root Suggests purge, package split or architecture change. Their archive presence alone is not proof of a combined-work conflict. |
+
+Any production/dependency/license implementation changes the validated candidate
+and requires authorization plus proportionate subsequent regression. GPL >=2 is
+still the preferred conditional harmonization; it is not yet cleared. A valid
+GPLv3-compatible path does not itself establish a new JASP barrier, but no JASP
+functional or full-distribution compatibility certification is claimed.
+
+## Stage 12D.1 — regression contract reconciliation (2026-11-27)
+
+This checkpoint supersedes Stage 12D's stale-expectation/metadata technical gate;
+it does not supersede its licensing gate or platform limitations. Candidate HEAD
+remains `882d1c90` on `ggplot-objects`, version 0.27.0. Only tests, validation
+metadata and these development records changed. No commit or external action was
+performed.
+
+### Disposition and traceability
+
+The [complete reconciliation record](e2e/STAGE-12D1-RECONCILIATION.md) explains the
+original expectation, accepted behavior/implementation commit, revised expectation
+and retained regression protection for every related group. The original immutable
+failure inventory contains 82 records: package 59 failures/2 errors; native 15
+failures/5 errors/1 warning. The final per-record `failure-disposition.json` retains
+each original message and source expression, maps it to that rationale and verifies
+its exact file/test case now passes without failures, errors, warnings or skips.
+No genuine production defect or unresolved statistical decision was established
+by these records. Independent model fits, numerical expectations, reference
+specifications and original tolerances are preserved.
+
+Reconciled contracts are default-off/eligibility-dependent p display, column-note
+keys and one superscript at the first applicable visible header, recursive
+bibliography-only collection, cluster wording, CAS adjustment guidance independent
+of optional ghosts, omission of routine Wald notes and title/subtitle editor rows.
+The diagnostic subprocess warning resolves through the corrected cluster-text
+expectation; no unexpected warning is suppressed. The eight-structure/method Wald
+loop now completes beyond its formerly erroring note access.
+
+### Validation metadata
+
+The frozen/current inventory delta is exactly two added definitions and eighteen
+changed definitions, all from prior approved production commits. New definitions
+are visible `glmgeneralized.familySelection` and hidden
+`mixedmodel.comparisonPAvailable`; the reconciliation record lists every old/new
+change and authority, and ignored `option-definition-delta.json` retains exact JSON.
+All 152 current options have mappings; no production control is exposed or added.
+
+All 23 hidden-native initializations are corrected: 22 GLM cases use concrete
+public family selection or the fresh automatic path, and FP-13 restores its
+operational paired-differences saved option instead of clicking an absent control.
+Manual family paths deliberately select an alternative then the intended concrete
+value. Each choice must settle/publish before the next; predictors remain
+unassigned during initialization. Headless R6/document construction explicitly
+initializes the declared internal family and is not described as GUI interaction.
+GLM-24 restores an explicit Auto saved fixture for that checkpoint; it does not
+invent an Auto dropdown item. Hidden expected state is checked as derived saved
+state. Negative tests still reject hidden setters and now reject hidden visible
+expectations and invalid concrete paths.
+
+Four missing mappings now have explicit coverage: diff via FP-13's actual protobuf
+roundtrip and independent plotted pair differences; family via GLM-24 restoration/
+derived state; familySelection via concrete choices; comparisonPAvailable via
+MM-07/08/09 with independent ML/LR/df/p checks. MM-08 restores a retained preference
+rather than attempting to click a disabled checkbox. All 77 IDs, 267 checkpoints,
+156 reference specifications, original expected option values (visible or derived),
+original diagnostics/statuses and GUI verdicts are preserved. Only inventory,
+coverage and scenario-index artifacts regenerated, byte-for-byte reproducibly;
+13 numerical artifacts and 140 SVGs remain unchanged. Planned GUI checkpoints have
+not been retrospectively marked passed.
+
+### Verification
+
+| Suite | Passed | Failed | Errors | Warnings | Skips | Cases |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stage 12D package | 25,193 | 59 | 2 | 0 | 0 | 823 |
+| Stage 12D native | 5,011 | 15 | 5 | 1 | 0 | 106 |
+| Stage 12D.1 package | 25,680 | 0 | 0 | 0 | 0 | 823 |
+| Stage 12D.1 native | 5,318 | 0 | 0 | 0 | 0 | 109 |
+
+All **140/140 approved SVG comparisons pass exactly**. Package elapsed 1094.1422 s; native 310.1296 s. **Technical regression checkpoint: green.** Licensing readiness: unresolved.
+
+
+Affected files and metadata validators passed before the complete runs: package
+2,421 assertions/57 cases; native 1,135/23; linked native contracts 526/28, all with
+zero failures/errors/warnings/skips. Initial reconciliation probes found 42 new
+source assertion failures (overly broad superscript placement and R-object identity)
+and eight native oracle-setup failures (omitted declared internal families). These
+were corrected against the prior one-marker policy and independent numeric checks,
+not by changing production or frozen numbers. Raw iteration evidence is retained.
+The initial source/native runs had no errors, warnings or skips.
+
+The full runs used an isolated candidate export overlaid with the reviewed test/
+metadata changes and the existing Stage 12D runners, max-fails disabled, NOT_CRAN
+true and snapshot-update mode empty. All approved SVG comparisons used the approved
+ARM64 macOS / R 4.5.0 / ggplot2 4.0.3 / vdiffr 1.0.8 environment. No new framework,
+warning suppression, tolerance relaxation or visual reference update was introduced.
+
+### Build/integration reuse and limits
+
+All 300 production/build inputs match `882d1c90` byte-for-byte and retain source
+SHA256 `a700833d24f2e8c00f090351fa14d5a267c596193255e2a791a4522a6b57610d`.
+The existing module preflight passed: version 0.27.0, verified 1,101-file installed
+payload and archive SHA256
+`316f140eae5b499700fccca38f725591fe38b152a82c720d028e6ffef84b1ec3`,
+payload SHA256
+`875985415f8ace8a0110f587958ccd0d6dc12bbb004307757d6955b6ddaf45ed`.
+All 76 runtime package versions, selected libraries and license metadata match
+Stage 12D. All 153 protected-file hashes and 85 indexed Stage 12D evidence hashes
+match. Licensing-clearance/provenance files are untouched.
+
+These checks support reuse of Stage 12D's clean dependency-enabled build,
+installation, ordinary R install, installed four-analysis/independent-fit checks,
+forest smoke, Data Library and accepted title/save/export GUI evidence. No expensive
+installation, new GUI campaign or JASP campaign was repeated. Windows/Linux/Intel
+macOS evidence remains unavailable; ARM64 success does not establish those builds.
+The existing accepted LM clipping warnings outside these suites are unchanged.
+Licensing remains a separate unresolved distribution gate. No dependency alternative,
+license notice, production behavior, version, branch, tag or submission changed.
+
+Evidence: ignored `.jamovi-dev/stage12d1/` contains full and targeted summaries,
+per-case CSVs/results RDS, logs/sessions/runners, visual results, all-82 disposition,
+option delta, manifest preservation review, source/installed identity checks,
+runtime inventory and evidence index. Original `.jamovi-dev/stage12d/` evidence
+remains immutable. Reviewable changes are the test helper/affected test files,
+E2E manifest/generator/prepared-document helper and three generated metadata files,
+this audit, handoff and reconciliation record. No binary artifact is staged or
+tracked. Work stops here without committing.

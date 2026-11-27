@@ -52,10 +52,13 @@ test_that("jamovi comparison p-value cells are numeric or genuinely blank and Ba
     expect_null(table$notes$models)
     expect_match(analysis$results$specification$content, "<strong>Model 1:</strong>", fixed=TRUE)
     expect_match(analysis$results$specification$content, "</p><p><strong>Model 2:</strong>", fixed=TRUE)
-    notes = table$footnotes
-    bayes = notes[grepl("BIC Bayes factor", notes, fixed=TRUE)]
-    expect_length(bayes, 1L)
-    expect_identical(unname(bayes), "Approximate BIC Bayes factor favoring the row model over the other model.")
+    expect_length(table$footnotes,0L)
+    expect_jamovi_column_note(table,"bayes.factor",
+      "Approximate BIC Bayes factor favoring the row model over the other model.",
+      c(bayes.factor="BIC Bayes factor"))
+    expect_false(analysis$options$includeP)
+    expect_false(table$getColumn("p")$visible)
+    expect_false("p" %in% names(table$asDF))
   }
 })
 
@@ -70,7 +73,7 @@ test_that("jamovi compares nonnested interaction models on one complete-case pop
   eligible = data[complete.cases(data[c("y", "x", "a", "z")]), ]
   analysis = jamovi_comparison_analysis(data,
     modelTerms=list("x", "a", c("x", "a")),
-    comparisonTerms=list("x", "a", "z"), comparisonX="x", comparisonPanels="a")
+    comparisonTerms=list("x", "a", "z"), comparisonX="x", comparisonPanels="a", includeP=TRUE)
   expect_true(analysis$run())
   state = analysis$results$comparisonplot$state
   independent = list(lm(y ~ x*a, eligible), lm(y ~ x+a+z, eligible))
@@ -83,6 +86,7 @@ test_that("jamovi compares nonnested interaction models on one complete-case pop
   }
   # These specifications are nonnested despite sharing most main effects.
   table = analysis$results$comparison$asDF
+  expect_length(table$p,2L)
   expect_true(all(is.na(table$p)))
   expect_equal(table$n, rep(nrow(eligible), 2))
   expect_equal(table$aic, round(vapply(independent, AIC, numeric(1)), 3))
@@ -104,7 +108,7 @@ test_that("jamovi reports the existing nested F-test and fits numeric and catego
     list(full=list("x"), reduced=list(), formulas=list(y ~ x, y ~ 1)))
   for (case in cases) {
     analysis = jamovi_comparison_analysis(modelTerms=case$full,
-      comparisonTerms=case$reduced, comparisonX=all.vars(case$formulas[[1]])[2])
+      comparisonTerms=case$reduced, comparisonX=all.vars(case$formulas[[1]])[2], includeP=TRUE)
     expect_true(analysis$run())
     state = analysis$results$comparisonplot$state
     models = lapply(case$formulas, lm, data=small)
@@ -215,7 +219,7 @@ test_that("jamovi model-term options support formula input without interpreting 
   expect_error(flexplot:::jamovi_glm_terms(~x-1), "no-intercept formulas")
   expect_error(flexplot:::jamovi_glm_terms(~factor(x)), "predictor names and interactions")
   result = glmbasic(small, out="y", preds=c("x", "a"), graphic=FALSE,
-    compare=TRUE, modelTerms=~x*a, comparisonTerms=~x+a, comparisonX="x")
+    compare=TRUE, modelTerms=~x*a, comparisonTerms=~x+a, comparisonX="x", includeP=TRUE)
   expect_equal(result$comparison$asDF$p[1], anova(lm(y~x*a, small), lm(y~x+a, small))$`Pr(>F)`[2])
   data = small
   names(data)[names(data) == "x"] = "x + 1"

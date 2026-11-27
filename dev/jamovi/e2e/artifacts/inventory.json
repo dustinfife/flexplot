@@ -20,7 +20,7 @@
             "title": "Dependent variable",
             "type": "Variable"
           },
-          "scenarios": ["FP-01", "FP-02", "FP-03", "FP-04", "FP-05", "FP-06", "FP-07", "FP-08", "FP-09", "FP-10", "FP-11", "FP-12", "FP-13", "FP-14", "FP-15", "FP-16"],
+          "scenarios": ["FP-01", "FP-02", "FP-03", "FP-04", "FP-05", "FP-06", "FP-07", "FP-08", "FP-09", "FP-10", "FP-11", "FP-12", "FP-14", "FP-15", "FP-16"],
           "coverage": "planned GUI checkpoint; not yet GUI verified"
         },
         {
@@ -30,7 +30,7 @@
             "title": "Predictor variable",
             "type": "Variables"
           },
-          "scenarios": ["FP-01", "FP-02", "FP-03", "FP-04", "FP-05", "FP-06", "FP-07", "FP-08", "FP-09", "FP-10", "FP-11", "FP-12", "FP-13", "FP-14", "FP-15", "FP-16"],
+          "scenarios": ["FP-01", "FP-02", "FP-03", "FP-04", "FP-05", "FP-06", "FP-07", "FP-08", "FP-09", "FP-10", "FP-11", "FP-12", "FP-14", "FP-15", "FP-16"],
           "coverage": "planned GUI checkpoint; not yet GUI verified"
         },
         {
@@ -81,6 +81,7 @@
           "id": "flexplota.diff",
           "definition": {
             "name": "diff",
+            "hidden": true,
             "title": "Difference plot (related t)",
             "type": "Bool",
             "default": false
@@ -94,7 +95,14 @@
             "name": "plmethod",
             "title": "Plot method (categorical predictors)",
             "type": "List",
-            "options": ["Jittered-density plot", "Boxplot", "Violin plot"],
+            "options": [
+              {
+                "name": "Jittered-density plot",
+                "title": "Beeswarm plot"
+              },
+              "Boxplot",
+              "Violin plot"
+            ],
             "default": "Jittered-density plot"
           },
           "scenarios": "FP-09",
@@ -274,14 +282,6 @@
           "permitted": null
         },
         {
-          "name": "diff",
-          "type": "CheckBox",
-          "path": ["flexplota", "Plot type", "diff"],
-          "conditions": [],
-          "maxItemCount": null,
-          "permitted": null
-        },
-        {
           "name": null,
           "type": "CollapseBox",
           "path": ["flexplota", "Fit options"],
@@ -417,8 +417,8 @@
         }
       ],
       "sources": ["jamovi/flexplota.a.yaml", "jamovi/flexplota.u.yaml", "jamovi/flexplota.r.yaml", "jamovi/js/flexplota.events.js", "R/flexplota.b.R"],
-      "handler_inventory": ["    update: function(ui) {", "    onChange_preds: function(ui) {", "    onChange_given: function(ui) {", "    onRemoteDataChanged: function(ui, data) {", "const updateUI = function(ui, context) {"],
-      "existing_tests": ["test-jamovi-flexplot-conditioning.R", "test-flexplot-standard-error.R", "test-flexplot-categorical-object.R", "test-magnet_plot.R", "test-flexplot-association-object.R"]
+      "handler_inventory": ["    update: function(ui) {", "    onChange_preds: function(ui) {", "    onChange_given: function(ui) {", "    onChange_suppr: function(ui) {", "    onRemoteDataChanged: function(ui) {", "const updateUI = function(ui, context) {"],
+      "existing_tests": ["test-jamovi-flexplot-conditioning.R", "test-flexplot-standard-error.R", "test-flexplot-categorical-object.R", "test-magnet_plot.R", "test-flexplot-association-object.R", "test-jamovi-flexplot-suppression.R", "test-e2e-reconciliation.R"]
     },
     "glmbasic": {
       "title": "Linear Model",
@@ -456,7 +456,7 @@
           "id": "glmbasic.graphic",
           "definition": {
             "name": "graphic",
-            "title": "Model visualization",
+            "title": "Model Visualization",
             "type": "Bool",
             "default": true
           },
@@ -492,7 +492,7 @@
             "title": "Include p-values",
             "type": "Bool",
             "default": false,
-            "description": "Include coefficient t-test p-values in the estimates table."
+            "description": "Include coefficient t-test p-values and eligible model-comparison p-values."
           },
           "scenarios": "LM-11",
           "coverage": "planned GUI checkpoint; not yet GUI verified"
@@ -501,9 +501,9 @@
           "id": "glmbasic.se",
           "definition": {
             "name": "se",
-            "title": "95% confidence intervals (Model 1 plot)",
+            "title": "95% confidence intervals",
             "type": "Bool",
-            "description": "Show 95% confidence intervals in the Model 1 plot; comparison and diagnostic plots are unchanged.",
+            "description": "Show 95% confidence intervals in Model Visualization; comparison and diagnostic visualizations are unchanged.",
             "default": true
           },
           "scenarios": "LM-11",
@@ -922,7 +922,7 @@
           "id": "glmbasic.comparisonGraphic",
           "definition": {
             "name": "comparisonGraphic",
-            "title": "Model comparison plot",
+            "title": "Model Comparison Visualization",
             "type": "Bool",
             "default": true
           },
@@ -1501,7 +1501,7 @@
         },
         {
           "name": "plot",
-          "title": "Analysis plot",
+          "title": "Model Visualization",
           "type": "Image",
           "width": 600,
           "height": 400,
@@ -1661,7 +1661,7 @@
         },
         {
           "name": "comparisonplot",
-          "title": "Model comparison plot",
+          "title": "Model Comparison Visualization",
           "type": "Image",
           "width": 700,
           "height": 450,
@@ -1768,6 +1768,7 @@
           "definition": {
             "name": "family",
             "title": "Distribution and link",
+            "hidden": true,
             "type": "List",
             "options": [
               {
@@ -1800,6 +1801,43 @@
               }
             ],
             "default": "auto"
+          },
+          "scenarios": "GLM-24",
+          "coverage": "planned GUI checkpoint; not yet GUI verified"
+        },
+        {
+          "id": "glmgeneralized.familySelection",
+          "definition": {
+            "name": "familySelection",
+            "title": "Distribution and link",
+            "type": "List",
+            "options": [
+              {
+                "name": "gaussian",
+                "title": "Gaussian (identity)"
+              },
+              {
+                "name": "binomial",
+                "title": "Binomial / Logistic (logit)"
+              },
+              {
+                "name": "poisson",
+                "title": "Poisson (log)"
+              },
+              {
+                "name": "gammaLog",
+                "title": "Gamma (log)"
+              },
+              {
+                "name": "Gamma",
+                "title": "Gamma (inverse)"
+              },
+              {
+                "name": "negativebinomial",
+                "title": "Negative Binomial (log)"
+              }
+            ],
+            "default": "gaussian"
           },
           "scenarios": ["GLM-01", "GLM-02", "GLM-03", "GLM-04", "GLM-05", "GLM-06", "GLM-07", "GLM-08", "GLM-09", "GLM-10", "GLM-11", "GLM-12", "GLM-13", "GLM-14", "GLM-15", "GLM-16", "GLM-17", "GLM-18", "GLM-19", "GLM-20", "GLM-21", "GLM-22", "GLM-23", "GLM-24"],
           "coverage": "planned GUI checkpoint; not yet GUI verified"
@@ -1908,7 +1946,7 @@
           "id": "glmgeneralized.graphic",
           "definition": {
             "name": "graphic",
-            "title": "Model visualization",
+            "title": "Model Visualization",
             "type": "Bool",
             "default": true
           },
@@ -1984,7 +2022,7 @@
           "id": "glmgeneralized.se",
           "definition": {
             "name": "se",
-            "title": "Confidence intervals",
+            "title": "95% confidence intervals",
             "type": "Bool",
             "default": true
           },
@@ -2335,7 +2373,7 @@
           "id": "glmgeneralized.comparisonSe",
           "definition": {
             "name": "comparisonSe",
-            "title": "Confidence intervals",
+            "title": "95% confidence intervals",
             "type": "Bool",
             "default": true
           },
@@ -2461,17 +2499,9 @@
           "permitted": null
         },
         {
-          "name": "family",
+          "name": "familySelection",
           "type": "ComboBox",
-          "path": ["glmgeneralized", "family"],
-          "conditions": [],
-          "maxItemCount": null,
-          "permitted": null
-        },
-        {
-          "name": null,
-          "type": "Label",
-          "path": ["glmgeneralized", "Automatic selects Binomial / Logistic for binary outcomes, otherwise Gaussian."],
+          "path": ["glmgeneralized", "familySelection"],
           "conditions": [],
           "maxItemCount": null,
           "permitted": null
@@ -2938,7 +2968,7 @@
         },
         {
           "name": "plot",
-          "title": "Model visualization",
+          "title": "Model Visualization",
           "type": "Image",
           "width": 700,
           "height": 450,
@@ -3012,7 +3042,7 @@
         },
         {
           "name": "comparisonplot",
-          "title": "Model comparison plot",
+          "title": "Model Comparison Visualization",
           "type": "Image",
           "width": 700,
           "height": 450,
@@ -3076,7 +3106,7 @@
         }
       ],
       "sources": ["jamovi/glmgeneralized.a.yaml", "jamovi/glmgeneralized.u.yaml", "jamovi/glmgeneralized.r.yaml", "jamovi/js/glmgeneralized.js", "R/glmgeneralized.b.R"],
-      "handler_inventory": ["const synchronize = function(ui, context, added, changed = null) {", "const updatePlotControls = function(ui, context) {", "    interactions_changed: function(ui) { synchronize(ui, this, false, 'interactions'); },", "    comparisonInteractions_changed: function(ui) { synchronize(ui, this, false, 'comparisonInteractions'); },", "    comparisonMainEffects_changed: function(ui) { synchronize(ui, this, false, 'comparisonMainEffects'); },", "    comparisonMainSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    out_changed: function(ui) { updatePlotControls(ui, this); },", "    ghostLines_changed: function(ui) { updatePlotControls(ui, this); },", "    graphic_changed: function(ui) { updatePlotControls(ui, this); },", "    family_changed: function(ui) { updatePlotControls(ui, this); },", "    automaticFamily_changed: function(ui) { updatePlotControls(ui, this); },", "    automaticFamilyOutcome_changed: function(ui) { updatePlotControls(ui, this); },", "    comparisonPlotStyle_changed: function(ui) { updatePlotControls(ui, this); },", "    comparisonPlotScale_changed: function(ui) { updatePlotControls(ui, this); },", "    plotStyle_changed: function(ui) { updatePlotControls(ui, this); },", "    plotScale_changed: function(ui) { updatePlotControls(ui, this); },", "    compare_changed: function(ui) { synchronize(ui, this, false); },", "    view_loaded: function(ui) { synchronize(ui, this, false); },", "    view_updated: function(ui) { synchronize(ui, this, false); },", "    preds_changed: function(ui) { synchronize(ui, this, true); },", "    modelTerms_changed: function(ui) { synchronize(ui, this, false); },", "    polynomials_changed: function(ui) { synchronize(ui, this, false, 'polynomials'); },", "    comparisonPolynomials_changed: function(ui) { synchronize(ui, this, false, 'comparisonPolynomials'); },", "    quadratic_changed: function(ui) { synchronize(ui, this, false, 'quadratic'); },", "    quadraticSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    primarySupplier_updated: function(ui) { synchronize(ui, this, false); },", "    plotSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    plotX_changed: function(ui) { synchronize(ui, this, false); },", "    plotPanels_changed: function(ui) { synchronize(ui, this, false); },", "    comparisonTerms_changed: function(ui) { synchronize(ui, this, false); },", "    comparisonQuadratic_changed: function(ui) { synchronize(ui, this, false, 'comparisonQuadratic'); },", "    comparisonQuadraticSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    comparisonSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    comparisonPlotSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    comparisonX_changed: function(ui) { synchronize(ui, this, false); },", "    comparisonPanels_changed: function(ui) { synchronize(ui, this, false); },", "    plotGroup_changed: function(ui) { synchronize(ui, this, false); }"],
+      "handler_inventory": ["const synchronize = function(ui, context, added, changed = null) {", "const updatePlotControls = function(ui, context) {", "    interactions_changed: function(ui) { synchronize(ui, this, false, 'interactions'); },", "    comparisonInteractions_changed: function(ui) { synchronize(ui, this, false, 'comparisonInteractions'); },", "    comparisonMainEffects_changed: function(ui) { synchronize(ui, this, false, 'comparisonMainEffects'); },", "    comparisonMainSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    out_changed: function(ui) { updatePlotControls(ui, this); },", "    ghostLines_changed: function(ui) { updatePlotControls(ui, this); },", "    graphic_changed: function(ui) { updatePlotControls(ui, this); },", "    familySelection_changed: function(ui) {", "    family_changed: function(ui) { updatePlotControls(ui, this); },", "    automaticFamily_changed: function(ui) { updatePlotControls(ui, this); },", "    automaticFamilyOutcome_changed: function(ui) { updatePlotControls(ui, this); },", "    comparisonPlotStyle_changed: function(ui) { updatePlotControls(ui, this); },", "    comparisonPlotScale_changed: function(ui) { updatePlotControls(ui, this); },", "    plotStyle_changed: function(ui) { updatePlotControls(ui, this); },", "    plotScale_changed: function(ui) { updatePlotControls(ui, this); },", "    compare_changed: function(ui) { synchronize(ui, this, false); },", "    view_loaded: function(ui) { synchronize(ui, this, false); },", "    view_updated: function(ui) { synchronize(ui, this, false); },", "    preds_changed: function(ui) { synchronize(ui, this, true); },", "    modelTerms_changed: function(ui) { synchronize(ui, this, false); },", "    polynomials_changed: function(ui) { synchronize(ui, this, false, 'polynomials'); },", "    comparisonPolynomials_changed: function(ui) { synchronize(ui, this, false, 'comparisonPolynomials'); },", "    quadratic_changed: function(ui) { synchronize(ui, this, false, 'quadratic'); },", "    quadraticSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    primarySupplier_updated: function(ui) { synchronize(ui, this, false); },", "    plotSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    plotX_changed: function(ui) { synchronize(ui, this, false); },", "    plotPanels_changed: function(ui) { synchronize(ui, this, false); },", "    comparisonTerms_changed: function(ui) { synchronize(ui, this, false); },", "    comparisonQuadratic_changed: function(ui) { synchronize(ui, this, false, 'comparisonQuadratic'); },", "    comparisonQuadraticSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    comparisonSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    comparisonPlotSupplier_updated: function(ui) { synchronize(ui, this, false); },", "    comparisonX_changed: function(ui) { synchronize(ui, this, false); },", "    comparisonPanels_changed: function(ui) { synchronize(ui, this, false); },", "    plotGroup_changed: function(ui) { synchronize(ui, this, false); }"],
       "existing_tests": ["test-jamovi-generalized.R", "test-jamovi-glm-report-interface.R", "test-jamovi-glm-reporting.R", "test-jamovi-generalized-comparison.R", "test-jamovi-glm-restoration.R", "test-jamovi-expansion.R", "test-jamovi-glm-output-options.R", "test-jamovi-glm-panel-ghosts.R", "test-ghost-reference-regressions.R", "test-jamovi-plot-labels.R", "test-jamovi-glm-automatic-family.R"]
     },
     "mixedmodel": {
@@ -3201,7 +3231,7 @@
               },
               {
                 "name": "ML",
-                "title": "Maximum likelihood (ML)"
+                "title": "ML"
               }
             ],
             "default": "REML"
@@ -3310,7 +3340,7 @@
               },
               {
                 "name": "ML",
-                "title": "Maximum likelihood (ML)"
+                "title": "ML"
               }
             ],
             "default": "REML"
@@ -3322,11 +3352,22 @@
           "id": "mixedmodel.includeP",
           "definition": {
             "name": "includeP",
-            "title": "Include p-values (where available)",
+            "title": "Include p-values",
             "type": "Bool",
             "default": false
           },
           "scenarios": ["MM-04", "MM-07", "MM-08", "MM-13"],
+          "coverage": "planned GUI checkpoint; not yet GUI verified"
+        },
+        {
+          "id": "mixedmodel.comparisonPAvailable",
+          "definition": {
+            "name": "comparisonPAvailable",
+            "type": "Bool",
+            "default": false,
+            "hidden": true
+          },
+          "scenarios": ["MM-07", "MM-08", "MM-09"],
           "coverage": "planned GUI checkpoint; not yet GUI verified"
         },
         {
@@ -3344,7 +3385,7 @@
           "id": "mixedmodel.graphic",
           "definition": {
             "name": "graphic",
-            "title": "Model visualization",
+            "title": "Model Visualization",
             "type": "Bool",
             "default": true
           },
@@ -3360,20 +3401,20 @@
             "options": [
               {
                 "name": "population",
-                "title": "Population-level (exclude random effects)"
+                "title": "Population-level"
               },
               {
                 "name": "cas",
-                "title": "Cluster-adjusted scatterplot (remove estimated random effects)"
+                "title": "Cluster-adjusted scatterplot"
               },
               {
                 "name": "cluster",
-                "title": "Cluster-specific (include estimated random effects)"
+                "title": "Cluster-specific"
               }
             ],
-            "default": "cluster"
+            "default": "cas"
           },
-          "scenarios": ["MM-05", "MM-11", "MM-12", "MM-15", "MM-19", "MM-20"],
+          "scenarios": ["MM-05", "MM-08", "MM-11", "MM-12", "MM-15", "MM-19", "MM-20"],
           "coverage": "planned GUI checkpoint; not yet GUI verified"
         },
         {
@@ -3554,18 +3595,18 @@
             "options": [
               {
                 "name": "population",
-                "title": "Population-level (exclude random effects)"
+                "title": "Population-level"
               },
               {
                 "name": "cas",
-                "title": "Cluster-adjusted scatterplot (remove estimated random effects)"
+                "title": "Cluster-adjusted scatterplot"
               },
               {
                 "name": "cluster",
-                "title": "Cluster-specific (include estimated random effects)"
+                "title": "Cluster-specific"
               }
             ],
-            "default": "cluster"
+            "default": "cas"
           },
           "scenarios": ["MM-06", "MM-07", "MM-08", "MM-09", "MM-10", "MM-11", "MM-13", "MM-15", "MM-16", "MM-17", "MM-19", "MM-20"],
           "coverage": "planned GUI checkpoint; not yet GUI verified"
@@ -3681,7 +3722,7 @@
           "id": "mixedmodel.includeCI",
           "definition": {
             "name": "includeCI",
-            "title": "Confidence intervals",
+            "title": "95% confidence intervals",
             "hidden": true,
             "type": "Bool",
             "default": true
@@ -3704,7 +3745,7 @@
           "id": "mixedmodel.comparisonGraphic",
           "definition": {
             "name": "comparisonGraphic",
-            "title": "Model comparison plot",
+            "title": "Model Comparison Visualization",
             "type": "Bool",
             "default": true
           },
@@ -4161,7 +4202,7 @@
           "name": "includeP",
           "type": "CheckBox",
           "path": ["mixedmodel", "Output Options", "includeP"],
-          "conditions": "(compare)",
+          "conditions": "(compare && comparisonStatistics && comparisonPAvailable)",
           "maxItemCount": null,
           "permitted": null
         },
@@ -4192,7 +4233,7 @@
         {
           "name": "plotSupplier",
           "type": "Supplier",
-          "path": ["mixedmodel", "Model Visualization", "Model predictors and grouping variable"],
+          "path": ["mixedmodel", "Model Visualization", "Available variables"],
           "conditions": [],
           "maxItemCount": null,
           "permitted": null
@@ -4200,7 +4241,7 @@
         {
           "name": null,
           "type": "TargetLayoutBox",
-          "path": ["mixedmodel", "Model Visualization", "Model predictors and grouping variable", "Plot x variable"],
+          "path": ["mixedmodel", "Model Visualization", "Available variables", "Plot x variable"],
           "conditions": [],
           "maxItemCount": null,
           "permitted": null
@@ -4208,7 +4249,7 @@
         {
           "name": "plotX",
           "type": "VariablesListBox",
-          "path": ["mixedmodel", "Model Visualization", "Model predictors and grouping variable", "Plot x variable", "plotX"],
+          "path": ["mixedmodel", "Model Visualization", "Available variables", "Plot x variable", "plotX"],
           "conditions": [],
           "maxItemCount": 1,
           "permitted": null
@@ -4216,7 +4257,7 @@
         {
           "name": null,
           "type": "TargetLayoutBox",
-          "path": ["mixedmodel", "Model Visualization", "Model predictors and grouping variable", "Panel variables (up to two)"],
+          "path": ["mixedmodel", "Model Visualization", "Available variables", "Panel variables (up to two)"],
           "conditions": [],
           "maxItemCount": null,
           "permitted": null
@@ -4224,23 +4265,15 @@
         {
           "name": "plotPanels",
           "type": "VariablesListBox",
-          "path": ["mixedmodel", "Model Visualization", "Model predictors and grouping variable", "Panel variables (up to two)", "plotPanels"],
+          "path": ["mixedmodel", "Model Visualization", "Available variables", "Panel variables (up to two)", "plotPanels"],
           "conditions": [],
           "maxItemCount": 2,
           "permitted": null
         },
         {
           "name": "plotGroupingLayout",
-          "type": "Supplier",
-          "path": ["mixedmodel", "Model Visualization", "Predictors for grouping"],
-          "conditions": [],
-          "maxItemCount": null,
-          "permitted": null
-        },
-        {
-          "name": null,
           "type": "TargetLayoutBox",
-          "path": ["mixedmodel", "Model Visualization", "Predictors for grouping", "Color / symbol variable"],
+          "path": ["mixedmodel", "Model Visualization", "Available variables", "Color / symbol variable"],
           "conditions": [],
           "maxItemCount": null,
           "permitted": null
@@ -4248,7 +4281,7 @@
         {
           "name": "plotGroup",
           "type": "VariablesListBox",
-          "path": ["mixedmodel", "Model Visualization", "Predictors for grouping", "Color / symbol variable", "plotGroup"],
+          "path": ["mixedmodel", "Model Visualization", "Available variables", "Color / symbol variable", "plotGroup"],
           "conditions": [],
           "maxItemCount": 1,
           "permitted": null
@@ -4312,7 +4345,7 @@
         {
           "name": "comparisonPlotSupplier",
           "type": "Supplier",
-          "path": ["mixedmodel", "Model Comparison Visualization", "Model predictors and grouping variable"],
+          "path": ["mixedmodel", "Model Comparison Visualization", "Available variables"],
           "conditions": "(compare)",
           "maxItemCount": null,
           "permitted": null
@@ -4320,7 +4353,7 @@
         {
           "name": null,
           "type": "TargetLayoutBox",
-          "path": ["mixedmodel", "Model Comparison Visualization", "Model predictors and grouping variable", "Plot x variable"],
+          "path": ["mixedmodel", "Model Comparison Visualization", "Available variables", "Plot x variable"],
           "conditions": "(compare)",
           "maxItemCount": null,
           "permitted": null
@@ -4328,7 +4361,7 @@
         {
           "name": "comparisonX",
           "type": "VariablesListBox",
-          "path": ["mixedmodel", "Model Comparison Visualization", "Model predictors and grouping variable", "Plot x variable", "comparisonX"],
+          "path": ["mixedmodel", "Model Comparison Visualization", "Available variables", "Plot x variable", "comparisonX"],
           "conditions": "(compare)",
           "maxItemCount": 1,
           "permitted": null
@@ -4336,7 +4369,7 @@
         {
           "name": null,
           "type": "TargetLayoutBox",
-          "path": ["mixedmodel", "Model Comparison Visualization", "Model predictors and grouping variable", "Panel variables (up to two)"],
+          "path": ["mixedmodel", "Model Comparison Visualization", "Available variables", "Panel variables (up to two)"],
           "conditions": "(compare)",
           "maxItemCount": null,
           "permitted": null
@@ -4344,32 +4377,24 @@
         {
           "name": "comparisonPanels",
           "type": "VariablesListBox",
-          "path": ["mixedmodel", "Model Comparison Visualization", "Model predictors and grouping variable", "Panel variables (up to two)", "comparisonPanels"],
+          "path": ["mixedmodel", "Model Comparison Visualization", "Available variables", "Panel variables (up to two)", "comparisonPanels"],
           "conditions": "(compare)",
           "maxItemCount": 2,
           "permitted": null
         },
         {
           "name": "comparisonGroupingLayout",
-          "type": "Supplier",
-          "path": ["mixedmodel", "Model Comparison Visualization", "Predictors for grouping"],
-          "conditions": ["(compare)", "(comparisonPredictionType:cas)"],
-          "maxItemCount": null,
-          "permitted": null
-        },
-        {
-          "name": null,
           "type": "TargetLayoutBox",
-          "path": ["mixedmodel", "Model Comparison Visualization", "Predictors for grouping", "Color / symbol variable"],
-          "conditions": ["(compare)", "(comparisonPredictionType:cas)"],
+          "path": ["mixedmodel", "Model Comparison Visualization", "Available variables", "Color / symbol variable"],
+          "conditions": "(compare)",
           "maxItemCount": null,
           "permitted": null
         },
         {
           "name": "comparisonGroup",
           "type": "VariablesListBox",
-          "path": ["mixedmodel", "Model Comparison Visualization", "Predictors for grouping", "Color / symbol variable", "comparisonGroup"],
-          "conditions": ["(compare)", "(comparisonPredictionType:cas)", "(comparisonPredictionType:cas)"],
+          "path": ["mixedmodel", "Model Comparison Visualization", "Available variables", "Color / symbol variable", "comparisonGroup"],
+          "conditions": ["(compare)", "(comparisonPredictionType:cas)"],
           "maxItemCount": 1,
           "permitted": null
         },
@@ -4423,7 +4448,7 @@
         },
         {
           "name": "plot",
-          "title": "Model visualization",
+          "title": "Model Visualization",
           "type": "Image",
           "width": 700,
           "height": 450,
@@ -4497,7 +4522,7 @@
           "columns": [
             {
               "name": "group",
-              "title": "Grouping factor",
+              "title": "Cluster variable",
               "type": "text"
             },
             {
@@ -4591,7 +4616,7 @@
           "columns": [
             {
               "name": "group",
-              "title": "Grouping factor",
+              "title": "Cluster variable",
               "type": "text"
             },
             {
@@ -4632,7 +4657,7 @@
         },
         {
           "name": "comparisonplot",
-          "title": "Mixed-model comparison",
+          "title": "Model Comparison Visualization",
           "type": "Image",
           "width": 700,
           "height": 450,
@@ -4673,7 +4698,7 @@
             },
             {
               "name": "bayes.factor",
-              "title": "Approximate BIC Bayes factor",
+              "title": "BIC Bayes factor",
               "type": "number"
             },
             {
@@ -4691,15 +4716,15 @@
               "title": "p",
               "type": "number",
               "format": "zto,pvalue",
-              "visible": "(includeP)"
+              "visible": "(includeP && comparisonPAvailable)"
             }
           ]
         }
       ],
       "sources": ["jamovi/mixedmodel.a.yaml", "jamovi/mixedmodel.u.yaml", "jamovi/mixedmodel.r.yaml", "jamovi/js/mixedmodel.js", "R/mixedmodel.b.R"],
-      "handler_inventory": ["const synchronize = function(ui, context, added, quadraticChanged = null) {", "    graphic_changed: function(ui) { updateGhostControls(ui, this, 'mixedmodel'); },", "    ghostLines_changed: function(ui) { updateGhostControls(ui, this, 'mixedmodel'); },", "    plotGroupingLayout_updated: function(ui) { synchronize(ui,this,false); },", "    plotGroup_changing: function(ui, event) {", "    comparisonGroup_changing: function(ui,event) {", "    comparisonPlotSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    comparisonGroupingLayout_updated: function(ui) { synchronize(ui,this,false); },", "    comparisonX_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonPanels_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonGroup_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonPredictionType_changed: function(ui) { synchronize(ui,this,false); },", "    view_loaded: function() {},", "    view_updated: function(ui) { synchronize(ui,this,false); },", "    preds_changed: function(ui) { synchronize(ui,this,true); },", "    interactions_changed: function(ui) { synchronize(ui,this,false); },", "    polynomials_changed: function(ui) { synchronize(ui,this,false); },", "    modelTerms_changed: function(ui) { synchronize(ui,this,false); },", "    primarySupplier_updated: function(ui) { synchronize(ui,this,false); },", "    quadratic_changed: function(ui) { synchronize(ui,this,false,'quadratic'); },", "    quadraticSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    randomSlopes_changed: function(ui) { synchronize(ui,this,false); },", "    randomSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    compare_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonFixed_changed: function(ui) { synchronize(ui,this,false,'comparisonFixed'); },", "    comparisonFixedSupplier_updated: function() {},", "    comparisonTerms_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonInteractions_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonPolynomials_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonQuadratic_changed: function(ui) { synchronize(ui,this,false,'comparisonQuadratic'); },", "    comparisonRandomSlopes_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    comparisonQuadraticSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    comparisonRandomSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    cluster_changed: function(ui) { synchronize(ui,this,false); },", "    predictionType_changed: function(ui) { synchronize(ui,this,false); },", "    plotSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    plotX_changed: function(ui) { synchronize(ui,this,false); },", "    plotPanels_changed: function(ui) { synchronize(ui,this,false); },", "    plotGroup_changed: function(ui) { synchronize(ui,this,false); }"],
+      "handler_inventory": ["const synchronize = function(ui, context, added, quadraticChanged = null) {", "const updatePControl = function(ui, context) {", "    if (ui.includeP && typeof ui.includeP.setPropertyValue === 'function')", "const roleChanging = function(ui, event, comparison, x) {", "    randomIntercept_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonRandomIntercept_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonPAvailable_changed: function(ui) { updatePControl(ui,this); },", "    comparisonStatistics_changed: function(ui) { synchronize(ui,this,false); },", "    estimation_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonEstimation_changed: function(ui) { synchronize(ui,this,false); },", "    plotX_changing: function(ui,event) { roleChanging(ui,event,false,true); },", "    comparisonX_changing: function(ui,event) { roleChanging(ui,event,true,true); },", "    plotPanels_changing: function(ui,event) { roleChanging(ui,event,false,false); },", "    comparisonPanels_changing: function(ui,event) { roleChanging(ui,event,true,false); },", "    graphic_changed: function(ui) { updateGhostControls(ui, this, 'mixedmodel'); },", "    ghostLines_changed: function(ui) { updateGhostControls(ui, this, 'mixedmodel'); },", "    plotGroup_changing: function(ui, event) {", "    comparisonGroup_changing: function(ui,event) {", "    comparisonPlotSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    comparisonX_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonPanels_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonGroup_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonPredictionType_changed: function(ui) { synchronize(ui,this,false); },", "    view_loaded: function() {},", "    view_updated: function(ui) { synchronize(ui,this,false); },", "    preds_changed: function(ui) { synchronize(ui,this,true); },", "    interactions_changed: function(ui) { synchronize(ui,this,false); },", "    polynomials_changed: function(ui) { synchronize(ui,this,false); },", "    modelTerms_changed: function(ui) { synchronize(ui,this,false); },", "    primarySupplier_updated: function(ui) { synchronize(ui,this,false); },", "    quadratic_changed: function(ui) { synchronize(ui,this,false,'quadratic'); },", "    quadraticSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    randomSlopes_changed: function(ui) { synchronize(ui,this,false); },", "    randomSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    compare_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonFixed_changed: function(ui) { synchronize(ui,this,false,'comparisonFixed'); },", "    comparisonFixedSupplier_updated: function() {},", "    comparisonTerms_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonInteractions_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonPolynomials_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonQuadratic_changed: function(ui) { synchronize(ui,this,false,'comparisonQuadratic'); },", "    comparisonRandomSlopes_changed: function(ui) { synchronize(ui,this,false); },", "    comparisonSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    comparisonQuadraticSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    comparisonRandomSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    cluster_changed: function(ui) { synchronize(ui,this,false); },", "    predictionType_changed: function(ui) { synchronize(ui,this,false); },", "    plotSupplier_updated: function(ui) { synchronize(ui,this,false); },", "    plotX_changed: function(ui) { synchronize(ui,this,false); },", "    plotPanels_changed: function(ui) { synchronize(ui,this,false); },", "    plotGroup_changed: function(ui) { synchronize(ui,this,false); }"],
       "existing_tests": ["test-jamovi-mixed.R", "test-jamovi-mixed-comparison.R", "test-jamovi-mixed-sample.R", "test-jamovi-mixed-cas-comparison.R", "test-jamovi-mixed-tables.R", "test-jamovi-mixed-notes.R", "test-jamovi-mixed-independent.R", "test-jamovi-model-ghosts.R", "test-jamovi-label-editors.R", "test-jamovi-output-visibility.R"]
     }
   },
-  "test_files": ["dev/jamovi/tests/test-boundaries.R", "dev/jamovi/tests/test-development-failures.R", "dev/jamovi/tests/test-e2e-design.R", "dev/jamovi/tests/test-e2e-harness.R", "dev/jamovi/tests/test-e2e-reconciliation.R", "dev/jamovi/tests/test-flexplot-standard-error.R", "dev/jamovi/tests/test-jamovi-basic-lifecycle.R", "dev/jamovi/tests/test-jamovi-comparison-roles.R", "dev/jamovi/tests/test-jamovi-diagnostic-renderer.R", "dev/jamovi/tests/test-jamovi-error-isolation.R", "dev/jamovi/tests/test-jamovi-flexplot-conditioning.R", "dev/jamovi/tests/test-jamovi-generalized.R", "dev/jamovi/tests/test-jamovi-glm-automatic-family.R", "dev/jamovi/tests/test-jamovi-glm-comparison.R", "dev/jamovi/tests/test-jamovi-glm-independent-display.R", "dev/jamovi/tests/test-jamovi-glm-initialization.R", "dev/jamovi/tests/test-jamovi-glm-notes.R", "dev/jamovi/tests/test-jamovi-glm-output-options.R", "dev/jamovi/tests/test-jamovi-glm-panel-ghosts.R", "dev/jamovi/tests/test-jamovi-glm-polynomials.R", "dev/jamovi/tests/test-jamovi-glm-restoration.R", "dev/jamovi/tests/test-jamovi-glm-scale.R", "dev/jamovi/tests/test-jamovi-glm-usability.R", "dev/jamovi/tests/test-jamovi-interactions.R", "dev/jamovi/tests/test-jamovi-label-editors.R", "dev/jamovi/tests/test-jamovi-lm-graphics.R", "dev/jamovi/tests/test-jamovi-lm-quadratic.R", "dev/jamovi/tests/test-jamovi-mixed-cas.R", "dev/jamovi/tests/test-jamovi-mixed-comparison.R", "dev/jamovi/tests/test-jamovi-mixed-independent.R", "dev/jamovi/tests/test-jamovi-mixed-inference-ui.R", "dev/jamovi/tests/test-jamovi-mixed-tables.R", "dev/jamovi/tests/test-jamovi-mixed.R", "dev/jamovi/tests/test-jamovi-model-ghosts.R", "dev/jamovi/tests/test-jamovi-output-visibility.R", "dev/jamovi/tests/test-jamovi-plot-labels.R", "dev/jamovi/tests/test-jamovi-table-footnotes.R", "dev/jamovi/tests/test-presentation.R", "tests/testthat/test-cas-moderators.R", "tests/testthat/test-cas-regression.R", "tests/testthat/test-compare-fits-binned.R", "tests/testthat/test-compare-fits-binomial.R", "tests/testthat/test-compare-fits-lm-matrix.R", "tests/testthat/test-compare-fits-marginal.R", "tests/testthat/test-compare-fits-mixed-limits.R", "tests/testthat/test-compare-fits-mixed-population.R", "tests/testthat/test-compare-fits-object.R", "tests/testthat/test-estimates_lm.R", "tests/testthat/test-estimates_lmer.R", "tests/testthat/test-estimates-binomial.R", "tests/testthat/test-estimates-factor-contrasts.R", "tests/testthat/test-estimates-formula-factors.R", "tests/testthat/test-estimates-lm-names.R", "tests/testthat/test-fits.R", "tests/testthat/test-flexplot_glm.R", "tests/testthat/test-flexplot_helper.R", "tests/testthat/test-flexplot_subroutines.R", "tests/testthat/test-flexplot-association-object.R", "tests/testthat/test-flexplot-bivariate-object.R", "tests/testthat/test-flexplot-categorical-ghost-object.R", "tests/testthat/test-flexplot-categorical-line-object.R", "tests/testthat/test-flexplot-categorical-object.R", "tests/testthat/test-flexplot-comparison-methods-object.R", "tests/testthat/test-flexplot-distribution-object.R", "tests/testthat/test-flexplot-draws-object.R", "tests/testthat/test-flexplot-facets-object.R", "tests/testthat/test-flexplot-ghost-object.R", "tests/testthat/test-flexplot-grouped-distributions.R", "tests/testthat/test-flexplot-logistic-object.R", "tests/testthat/test-flexplot-magnet-comparison-object.R", "tests/testthat/test-flexplot-magnet-grouping-object.R", "tests/testthat/test-flexplot-magnet-local-fits.R", "tests/testthat/test-flexplot-magnet-object.R", "tests/testthat/test-flexplot-object-integration.R", "tests/testthat/test-flexplot-plot-type-object.R", "tests/testthat/test-flexplot-prediction-ghost-object.R", "tests/testthat/test-flexplot-prediction-object.R", "tests/testthat/test-flexplot-raw-line-object.R", "tests/testthat/test-flexplot-related-object.R", "tests/testthat/test-flexplot-response-validation-object.R", "tests/testthat/test-flexplot-reversal-object.R", "tests/testthat/test-flexplot-sampling-object.R", "tests/testthat/test-flexplot-standard-error.R", "tests/testthat/test-formula-security.R", "tests/testthat/test-ghost-reference-regressions.R", "tests/testthat/test-helper_binning_functions.R", "tests/testthat/test-helper_compare_fits.R", "tests/testthat/test-helper_estimates_glm.R", "tests/testthat/test-helper_estimates.R", "tests/testthat/test-helper_functions.R", "tests/testthat/test-helper_jamovi.R", "tests/testthat/test-helper_logistic_overlay.R", "tests/testthat/test-helper_model_comparisons.R", "tests/testthat/test-helper_plot_avp.R", "tests/testthat/test-helper-defect-regressions.R", "tests/testthat/test-helper-logistic-aligned.R", "tests/testthat/test-icc.R", "tests/testthat/test-jamovi-basic-lifecycle.R", "tests/testthat/test-jamovi-comparison-roles.R", "tests/testthat/test-jamovi-comparison-style.R", "tests/testthat/test-jamovi-diagnostics.R", "tests/testthat/test-jamovi-error-isolation.R", "tests/testthat/test-jamovi-expansion.R", "tests/testthat/test-jamovi-flexplot-conditioning.R", "tests/testthat/test-jamovi-generalized-comparison.R", "tests/testthat/test-jamovi-generalized.R", "tests/testthat/test-jamovi-ghost-notes.R", "tests/testthat/test-jamovi-glm-automatic-family.R", "tests/testthat/test-jamovi-glm-comparison-styling.R", "tests/testthat/test-jamovi-glm-comparison.R", "tests/testthat/test-jamovi-glm-independent-display.R", "tests/testthat/test-jamovi-glm-initialization.R", "tests/testthat/test-jamovi-glm-notes.R", "tests/testthat/test-jamovi-glm-output-options.R", "tests/testthat/test-jamovi-glm-panel-ghosts.R", "tests/testthat/test-jamovi-glm-plots.R", "tests/testthat/test-jamovi-glm-report-interface.R", "tests/testthat/test-jamovi-glm-reporting.R", "tests/testthat/test-jamovi-glm-scale.R", "tests/testthat/test-jamovi-glm-tables.R", "tests/testthat/test-jamovi-glm-usability.R", "tests/testthat/test-jamovi-interactions.R", "tests/testthat/test-jamovi-label-editors.R", "tests/testthat/test-jamovi-lm-automatic.R", "tests/testthat/test-jamovi-lm-coefficients.R", "tests/testthat/test-jamovi-lm-graphics.R", "tests/testthat/test-jamovi-lm-layout-recovery.R", "tests/testthat/test-jamovi-lm-quadratic.R", "tests/testthat/test-jamovi-mixed-cas-comparison.R", "tests/testthat/test-jamovi-mixed-cas.R", "tests/testthat/test-jamovi-mixed-comparison.R", "tests/testthat/test-jamovi-mixed-independent-plots.R", "tests/testthat/test-jamovi-mixed-inference-ui.R", "tests/testthat/test-jamovi-mixed-notes.R", "tests/testthat/test-jamovi-mixed-sample.R", "tests/testthat/test-jamovi-mixed-tables.R", "tests/testthat/test-jamovi-mixed.R", "tests/testthat/test-jamovi-model-ghosts.R", "tests/testthat/test-jamovi-model-presentation.R", "tests/testthat/test-jamovi-model-terms.R", "tests/testthat/test-jamovi-output-visibility.R", "tests/testthat/test-jamovi-plot-labels.R", "tests/testthat/test-jamovi-result-lifecycle.R", "tests/testthat/test-jamovi-results-presentation.R", "tests/testthat/test-jamovi-table-footnotes.R", "tests/testthat/test-jamovi-table-writer.R", "tests/testthat/test-jasp-errorbar-linewidth.R", "tests/testthat/test-jasp-glm-families.R", "tests/testthat/test-jasp-themes.R", "tests/testthat/test-magnet_plot.R", "tests/testthat/test-magnet-rendering.R", "tests/testthat/test-partial_residual_helper.R", "tests/testthat/test-partial.R", "tests/testthat/test-plot_avp.R", "tests/testthat/test-plot_cas.R", "tests/testthat/test-plot_jamovi_plots.R", "tests/testthat/test-plot_logistic_magnet.R", "tests/testthat/test-plot_logistic_plots.R", "tests/testthat/test-plot_mediate_plot.R", "tests/testthat/test-prepare-flexplot.R", "tests/testthat/test-semi-partial-r-squared.R", "tests/testthat/test-univariate_list.R", "tests/testthat/test-visual-snapshots.R", "tests/testthat/test-visualize-binomial-model.R", "tests/testthat/test-visualize-glmer-mappings.R", "tests/testthat/test-visualize-lmer-mappings.R", "tests/testthat/test-visualize-singleton-lines.R", "tests/testthat/testflexplot_bivariate.R", "tests/testthat/testflexplot_ghost.R", "tests/testthat/testflexplot_unconventional.R", "tests/testthat/testflexplot_univariate.R", "tests/testthat/testhidden_functions.R", "tests/testthat/testjasp_modelcomp_table.R", "tests/testthat/testjasp.R", "tests/testthat/testmargin_plot.R", "tests/testthat/testmixed_mod_functions.R", "tests/testthat/testmodel_comparisons.R", "tests/testthat/testother_functions.R", "tests/testthat/testvisualize_linearmodels.R", "tests/testthat/testvisualize_mixed.R", "tests/testthat/testvisualize_othermods.R"]
+  "test_files": ["dev/jamovi/tests/test-boundaries.R", "dev/jamovi/tests/test-development-failures.R", "dev/jamovi/tests/test-e2e-design.R", "dev/jamovi/tests/test-e2e-harness.R", "dev/jamovi/tests/test-e2e-reconciliation.R", "dev/jamovi/tests/test-flexplot-standard-error.R", "dev/jamovi/tests/test-jamovi-basic-lifecycle.R", "dev/jamovi/tests/test-jamovi-comparison-roles.R", "dev/jamovi/tests/test-jamovi-diagnostic-renderer.R", "dev/jamovi/tests/test-jamovi-error-isolation.R", "dev/jamovi/tests/test-jamovi-flexplot-citations.R", "dev/jamovi/tests/test-jamovi-flexplot-conditioning.R", "dev/jamovi/tests/test-jamovi-flexplot-controls.R", "dev/jamovi/tests/test-jamovi-generalized.R", "dev/jamovi/tests/test-jamovi-glm-automatic-family.R", "dev/jamovi/tests/test-jamovi-glm-comparison.R", "dev/jamovi/tests/test-jamovi-glm-independent-display.R", "dev/jamovi/tests/test-jamovi-glm-initialization.R", "dev/jamovi/tests/test-jamovi-glm-notes.R", "dev/jamovi/tests/test-jamovi-glm-output-options.R", "dev/jamovi/tests/test-jamovi-glm-panel-ghosts.R", "dev/jamovi/tests/test-jamovi-glm-polynomials.R", "dev/jamovi/tests/test-jamovi-glm-restoration.R", "dev/jamovi/tests/test-jamovi-glm-scale.R", "dev/jamovi/tests/test-jamovi-glm-usability.R", "dev/jamovi/tests/test-jamovi-interactions.R", "dev/jamovi/tests/test-jamovi-label-editors.R", "dev/jamovi/tests/test-jamovi-lm-graphics.R", "dev/jamovi/tests/test-jamovi-lm-manual.R", "dev/jamovi/tests/test-jamovi-lm-quadratic.R", "dev/jamovi/tests/test-jamovi-mixed-cas.R", "dev/jamovi/tests/test-jamovi-mixed-comparison.R", "dev/jamovi/tests/test-jamovi-mixed-independent.R", "dev/jamovi/tests/test-jamovi-mixed-inference-ui.R", "dev/jamovi/tests/test-jamovi-mixed-review.R", "dev/jamovi/tests/test-jamovi-mixed-tables.R", "dev/jamovi/tests/test-jamovi-mixed.R", "dev/jamovi/tests/test-jamovi-model-ghosts.R", "dev/jamovi/tests/test-jamovi-output-visibility.R", "dev/jamovi/tests/test-jamovi-plot-labels.R", "dev/jamovi/tests/test-jamovi-table-footnotes.R", "dev/jamovi/tests/test-presentation.R", "tests/testthat/test-cas-moderators.R", "tests/testthat/test-cas-regression.R", "tests/testthat/test-compare-fits-binned.R", "tests/testthat/test-compare-fits-binomial.R", "tests/testthat/test-compare-fits-lm-matrix.R", "tests/testthat/test-compare-fits-marginal.R", "tests/testthat/test-compare-fits-mixed-limits.R", "tests/testthat/test-compare-fits-mixed-population.R", "tests/testthat/test-compare-fits-object.R", "tests/testthat/test-estimates_lm.R", "tests/testthat/test-estimates_lmer.R", "tests/testthat/test-estimates-binomial.R", "tests/testthat/test-estimates-factor-contrasts.R", "tests/testthat/test-estimates-formula-factors.R", "tests/testthat/test-estimates-lm-names.R", "tests/testthat/test-fits.R", "tests/testthat/test-flexplot_glm.R", "tests/testthat/test-flexplot_helper.R", "tests/testthat/test-flexplot_subroutines.R", "tests/testthat/test-flexplot-association-object.R", "tests/testthat/test-flexplot-bivariate-object.R", "tests/testthat/test-flexplot-categorical-ghost-object.R", "tests/testthat/test-flexplot-categorical-line-object.R", "tests/testthat/test-flexplot-categorical-object.R", "tests/testthat/test-flexplot-comparison-methods-object.R", "tests/testthat/test-flexplot-distribution-object.R", "tests/testthat/test-flexplot-draws-object.R", "tests/testthat/test-flexplot-facets-object.R", "tests/testthat/test-flexplot-ghost-object.R", "tests/testthat/test-flexplot-grouped-distributions.R", "tests/testthat/test-flexplot-logistic-object.R", "tests/testthat/test-flexplot-magnet-comparison-object.R", "tests/testthat/test-flexplot-magnet-grouping-object.R", "tests/testthat/test-flexplot-magnet-local-fits.R", "tests/testthat/test-flexplot-magnet-object.R", "tests/testthat/test-flexplot-object-integration.R", "tests/testthat/test-flexplot-plot-type-object.R", "tests/testthat/test-flexplot-prediction-ghost-object.R", "tests/testthat/test-flexplot-prediction-object.R", "tests/testthat/test-flexplot-raw-line-object.R", "tests/testthat/test-flexplot-related-object.R", "tests/testthat/test-flexplot-response-validation-object.R", "tests/testthat/test-flexplot-reversal-object.R", "tests/testthat/test-flexplot-sampling-object.R", "tests/testthat/test-flexplot-standard-error.R", "tests/testthat/test-formula-security.R", "tests/testthat/test-ghost-reference-regressions.R", "tests/testthat/test-helper_binning_functions.R", "tests/testthat/test-helper_compare_fits.R", "tests/testthat/test-helper_estimates_glm.R", "tests/testthat/test-helper_estimates.R", "tests/testthat/test-helper_functions.R", "tests/testthat/test-helper_jamovi.R", "tests/testthat/test-helper_logistic_overlay.R", "tests/testthat/test-helper_model_comparisons.R", "tests/testthat/test-helper_plot_avp.R", "tests/testthat/test-helper-defect-regressions.R", "tests/testthat/test-helper-logistic-aligned.R", "tests/testthat/test-icc.R", "tests/testthat/test-jamovi-basic-lifecycle.R", "tests/testthat/test-jamovi-comparison-roles.R", "tests/testthat/test-jamovi-comparison-style.R", "tests/testthat/test-jamovi-diagnostics.R", "tests/testthat/test-jamovi-error-isolation.R", "tests/testthat/test-jamovi-expansion.R", "tests/testthat/test-jamovi-flexplot-citations.R", "tests/testthat/test-jamovi-flexplot-conditioning.R", "tests/testthat/test-jamovi-flexplot-suppression.R", "tests/testthat/test-jamovi-generalized-comparison.R", "tests/testthat/test-jamovi-generalized.R", "tests/testthat/test-jamovi-ghost-notes.R", "tests/testthat/test-jamovi-glm-automatic-family.R", "tests/testthat/test-jamovi-glm-comparison-styling.R", "tests/testthat/test-jamovi-glm-comparison.R", "tests/testthat/test-jamovi-glm-independent-display.R", "tests/testthat/test-jamovi-glm-initialization.R", "tests/testthat/test-jamovi-glm-notes.R", "tests/testthat/test-jamovi-glm-output-options.R", "tests/testthat/test-jamovi-glm-panel-ghosts.R", "tests/testthat/test-jamovi-glm-plots.R", "tests/testthat/test-jamovi-glm-report-interface.R", "tests/testthat/test-jamovi-glm-reporting.R", "tests/testthat/test-jamovi-glm-review.R", "tests/testthat/test-jamovi-glm-scale.R", "tests/testthat/test-jamovi-glm-tables.R", "tests/testthat/test-jamovi-glm-usability.R", "tests/testthat/test-jamovi-interactions.R", "tests/testthat/test-jamovi-label-editors.R", "tests/testthat/test-jamovi-lm-automatic.R", "tests/testthat/test-jamovi-lm-coefficients.R", "tests/testthat/test-jamovi-lm-graphics.R", "tests/testthat/test-jamovi-lm-layout-recovery.R", "tests/testthat/test-jamovi-lm-manual.R", "tests/testthat/test-jamovi-lm-quadratic.R", "tests/testthat/test-jamovi-mixed-cas-comparison.R", "tests/testthat/test-jamovi-mixed-cas.R", "tests/testthat/test-jamovi-mixed-citations.R", "tests/testthat/test-jamovi-mixed-comparison.R", "tests/testthat/test-jamovi-mixed-independent-plots.R", "tests/testthat/test-jamovi-mixed-inference-ui.R", "tests/testthat/test-jamovi-mixed-notes.R", "tests/testthat/test-jamovi-mixed-review.R", "tests/testthat/test-jamovi-mixed-sample.R", "tests/testthat/test-jamovi-mixed-tables.R", "tests/testthat/test-jamovi-mixed-title-controls.R", "tests/testthat/test-jamovi-mixed.R", "tests/testthat/test-jamovi-model-ghosts.R", "tests/testthat/test-jamovi-model-presentation.R", "tests/testthat/test-jamovi-model-terms.R", "tests/testthat/test-jamovi-output-visibility.R", "tests/testthat/test-jamovi-plot-labels.R", "tests/testthat/test-jamovi-result-lifecycle.R", "tests/testthat/test-jamovi-results-presentation.R", "tests/testthat/test-jamovi-table-footnotes.R", "tests/testthat/test-jamovi-table-writer.R", "tests/testthat/test-jasp-errorbar-linewidth.R", "tests/testthat/test-jasp-glm-families.R", "tests/testthat/test-jasp-themes.R", "tests/testthat/test-magnet_plot.R", "tests/testthat/test-magnet-rendering.R", "tests/testthat/test-partial_residual_helper.R", "tests/testthat/test-partial.R", "tests/testthat/test-plot_avp.R", "tests/testthat/test-plot_cas.R", "tests/testthat/test-plot_jamovi_plots.R", "tests/testthat/test-plot_logistic_magnet.R", "tests/testthat/test-plot_logistic_plots.R", "tests/testthat/test-plot_mediate_plot.R", "tests/testthat/test-prepare-flexplot.R", "tests/testthat/test-semi-partial-r-squared.R", "tests/testthat/test-univariate_list.R", "tests/testthat/test-visual-snapshots.R", "tests/testthat/test-visualize-binomial-model.R", "tests/testthat/test-visualize-glmer-mappings.R", "tests/testthat/test-visualize-lmer-mappings.R", "tests/testthat/test-visualize-singleton-lines.R", "tests/testthat/testflexplot_bivariate.R", "tests/testthat/testflexplot_ghost.R", "tests/testthat/testflexplot_unconventional.R", "tests/testthat/testflexplot_univariate.R", "tests/testthat/testhidden_functions.R", "tests/testthat/testjasp_modelcomp_table.R", "tests/testthat/testjasp.R", "tests/testthat/testmargin_plot.R", "tests/testthat/testmixed_mod_functions.R", "tests/testthat/testmodel_comparisons.R", "tests/testthat/testother_functions.R", "tests/testthat/testvisualize_linearmodels.R", "tests/testthat/testvisualize_mixed.R", "tests/testthat/testvisualize_othermods.R"]
 }

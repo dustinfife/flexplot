@@ -111,6 +111,9 @@ test_that("representative real R6 fits agree with new independent fixture checkp
     scenario = Filter(function(s)s$id==id,manifest$scenarios)[[1]]
     index = if(id=="MM-10") 2L else 1L
     values = scenario$steps[[index]]$expected_options
+    # Headless R6 setup includes the hidden result of the declared native path.
+    if(scenario$analysis=="glmgeneralized")
+      values$family = scenario$steps[[index]]$expected_derived_options$family
     for(name in intersect(c("preds","plotPanels","quadratic","randomSlopes","comparisonFixed",
         "comparisonQuadratic","comparisonRandomSlopes"),names(values))) values[name] = list(unlist(values[[name]],use.names=FALSE))
     for(name in intersect(c("modelTerms","comparisonTerms"),names(values))) values[name] = list(lapply(values[[name]],unlist,use.names=FALSE))
@@ -139,6 +142,7 @@ test_that("planned fitted checkpoint formulas match the actual current option se
     checkpoint = scenario$steps[[i]]
     if(is.null(checkpoint$reference) || scenario$analysis=="flexplota") next
     values = checkpoint$expected_options
+    if(scenario$analysis=="glmgeneralized") values$family = checkpoint$expected_derived_options$family
     for(name in intersect(c("preds","plotPanels","quadratic","randomSlopes","comparisonFixed",
         "comparisonQuadratic","comparisonRandomSlopes","comparisonPanels"),names(values))) values[name] = list(unlist(values[[name]],use.names=FALSE))
     for(name in intersect(c("modelTerms","comparisonTerms"),names(values))) values[name] = list(lapply(values[[name]],unlist,use.names=FALSE))

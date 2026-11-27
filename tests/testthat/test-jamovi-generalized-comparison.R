@@ -39,7 +39,7 @@ test_that("GLM comparisons fit common observations and use family likelihoods, n
     eligible = data[complete.cases(data[c("x", "y", "a", "z")]), ]
     analysis = jamovi_generalized_comparison_analysis(data, family,
       modelTerms=list("x", "a", "z", c("x", "a")),
-      comparisonTerms=list("x", "a"), graphic=FALSE)
+      comparisonTerms=list("x", "a"), graphic=FALSE, includeP=TRUE)
     expect_true(analysis$run())
     state = analysis$results$comparisonplot$state
     expect_false(is.null(state), info=family)
@@ -67,7 +67,10 @@ test_that("GLM comparisons fit common observations and use family likelihoods, n
     expect_false(any(c("rsq", "adj.rsq") %in% names(table)))
     note = "Likelihood-ratio test; asymptotic chi-square reference."
     if (family=="negativebinomial") note = paste(note,"Size estimated separately per model.")
-    expect_identical(analysis$results$comparison$notes$test$note,note)
+    expect_jamovi_column_note(analysis$results$comparison,"test",note,
+      c(lr="Likelihood ratio"))
+      expect_identical(analysis$results$comparison$getColumn("df")$title,"df")
+      expect_identical(analysis$results$comparison$getColumn("p")$title,"p")
     expect_equal(analysis$results$plot$state$data, state$data)
     expect_false(analysis$results$plot$visible)
     expect_true(analysis$results$comparisonplot$visible)
@@ -81,8 +84,21 @@ test_that("GLM comparisons fit common observations and use family likelihoods, n
       if (!visibility$comparisonGraphic) expect_false(analysis$results$comparisonPlotExplanation$visible)
       expect_equal(analysis$results$comparison$asDF,table,tolerance=0)
       expect_equal(analysis$results$coefficients$asDF,coefficients,tolerance=0)
-      expect_identical(analysis$results$comparison$notes$test$note,note)
+      expect_jamovi_column_note(analysis$results$comparison,"test",note,
+      c(lr="Likelihood ratio"))
+      expect_identical(analysis$results$comparison$getColumn("df")$title,"df")
+      expect_identical(analysis$results$comparison$getColumn("p")$title,"p")
     }
+    # Hiding p removes only its presentation and note, not the retained test.
+    model = list(coefficients=coef(state$model1),covariance=vcov(state$model1))
+    expect_true(jamovi_reporting_update(analysis,list(includeP=FALSE)))
+    expect_false(analysis$results$comparison$getColumn("p")$visible)
+    expect_false("p" %in% names(analysis$results$comparison$asDF))
+    expect_null(analysis$results$comparison$notes$column_test)
+    expect_equal(analysis$results$comparison$getCell("p",rowNo=1)$value,
+      pchisq(lr,df,lower.tail=FALSE),tolerance=1e-12)
+    expect_equal(coef(analysis$results$comparisonplot$state$model1),model$coefficients,tolerance=0)
+    expect_equal(vcov(analysis$results$comparisonplot$state$model1),model$covariance,tolerance=0)
   }
 })
 

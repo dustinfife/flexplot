@@ -32,7 +32,7 @@ test_that("common-sample tables preserve all four requested estimation combinati
     expect_equal(unname(as.matrix(analysis$results$correlations$asDF[-1])),
       unname(attr(lme4::VarCorr(models[[1]])[[1]],"correlation")),tolerance=1e-10)
     specification = analysis$results$comparisonSpecification$content
-    expect_match(specification,"</p><p>180 complete observations; 12 groups; 60 observations omitted.</p>",fixed=TRUE)
+    expect_match(specification,"</p><p>180 complete observations; 12 clusters; 60 observations omitted.</p>",fixed=TRUE)
     expect_identical(lengths(regmatches(specification,gregexpr("complete observations",specification,fixed=TRUE))),1L)
     expect_identical(analysis$results$specification$content,"")
     ml = lapply(models,function(model) if(lme4::isREML(model)) lme4::refitML(model) else model)

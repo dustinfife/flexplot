@@ -164,7 +164,7 @@ test_that("Mixed overlays reserve model identity but standalone and CAS grouping
   # Saved cluster-as-group layouts need an explicit panel choice, never an implicit move.
   expect_true(jamovi_reporting_update(analysis,list(comparisonPredictionType="cluster",comparisonGroup="id",comparisonPanels=NULL)))
   expect_null(analysis$results$comparisonplot$state)
-  expect_match(analysis$results$comparisonPlotNote$content,"place the shared grouping variable in panels",fixed=TRUE)
+  expect_match(analysis$results$comparisonPlotNote$content,"place the shared cluster variable in panels",fixed=TRUE)
   expect_null(analysis$options$comparisonPanels)
   expect_identical(analysis$options$comparisonGroup,"id")
   expect_equal(analysis$results$comparison$asDF,statistics)

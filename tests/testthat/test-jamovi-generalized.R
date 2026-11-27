@@ -28,7 +28,8 @@ test_that("jamovi generalized models reproduce glm coefficients, uncertainty and
     expect_equal(unname(fit[c("N", "Residual df", "Deviance", "Null deviance", "Log likelihood", "AIC", "BIC", "Dispersion")]), values, tolerance=1e-12)
     expect_identical(state$model$family$link, switch(family, gaussian="identity", binomial="logit", poisson="log"))
     expect_length(analysis$results$coefficients$getRefs(), 0L)
-    expect_setequal(analysis$results$getRefs(), c("flexplot", "graphicalAnalysis"))
+    expect_length(analysis$results$getRefs(),0L)
+    expect_setequal(analysis$results$getRefs(recurse=TRUE), c("flexplot", "graphicalAnalysis"))
   }
 })
 
@@ -143,10 +144,11 @@ test_that("categorical interactions preserve ordered contrasts and supplied-mode
 
 test_that("analysis-specific published references are attached to both existing analyses", {
   skip_if_not_installed("jmvcore")
-  general = flexplot:::glmbasicResults$new(flexplot:::glmbasicOptions$new())
-  descriptive = flexplot:::flexplotaResults$new(flexplot:::flexplotaOptions$new())
+  general = flexplot:::glmbasicClass$new(options=flexplot:::glmbasicOptions$new(),data=NULL)$results
+  descriptive = flexplot:::flexplotaClass$new(options=flexplot:::flexplotaOptions$new(),data=NULL)$results
   for (results in list(general, descriptive)) {
-    expect_setequal(results$getRefs(), c("flexplot", "graphicalAnalysis"))
+    expect_length(results$getRefs(),0L)
+    expect_setequal(results$getRefs(recurse=TRUE), c("flexplot", "graphicalAnalysis"))
   }
   refs = flexplot:::.jmvrefs
   expect_equal(refs$flexplot$year, 2022)

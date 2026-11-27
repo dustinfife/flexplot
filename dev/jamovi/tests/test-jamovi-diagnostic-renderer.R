@@ -17,7 +17,7 @@ test_that("actual R6 diagnostics render through the installed jamovi HTML method
     predictionType="cluster",plotX="x",plotPanels="a"),data=jamovi_mixed_test_data())
   expect_true(main_error$run())
   fixtures[[length(fixtures)+1L]] = list(name="mixed-main-image-guide",content=main_error$results$plotExplanation$content,
-    error=main_error$results$plotExplanation$.__enclos_env__$private$.error,expected="place the grouping variable")
+    error=main_error$results$plotExplanation$.__enclos_env__$private$.error,expected="place the cluster variable")
   flexplot:::jamovi_result_clear(mixed$results$explanation)
   expect_identical(mixed$results$explanation$content,"")
   expect_identical(mixed$results$explanation$status,"complete")

@@ -18,7 +18,7 @@ test_that("both model tables use requested-method common-sample fits without ext
     models = list(lme4::lmer(y~x+(1+x|id),common,REML=first=="REML"),
       lme4::lmer(y~x+z+(1|id),common,REML=second=="REML"))
     for(i in 1:2) expect_mixed_tables(analysis$results,models[[i]],second=i==2)
-    expect_match(analysis$results$comparisonSpecification$content,"180 complete observations; 12 groups; 60 observations omitted.",fixed=TRUE)
+    expect_match(analysis$results$comparisonSpecification$content,"180 complete observations; 12 clusters; 60 observations omitted.",fixed=TRUE)
     for(name in c("model1Heading","model2Heading","comparisonHeading")) expect_true(analysis$results[[name]]$visible)
     expect_identical(analysis$results$model2Heading$content,"<h3>Model 2</h3>")
     expect_length(analysis$results$fixed2$notes,0)

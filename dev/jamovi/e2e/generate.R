@@ -71,6 +71,18 @@ e2e_validate_manifest = function(manifest, fixtures, root) {
     stopifnot(identical(scenario$initialization$action,"enter_initial_options_through_native_controls"),
       identical(scenario$initialization$options,scenario$initial_options),
       !any(names(scenario$initial_options) %in% hidden))
+    check_family_path = function(action, values) {
+      path = unlist(action$family_choice_path,use.names=FALSE)
+      if (!length(path)) {
+        stopifnot(is.null(values$familySelection))
+        return(invisible(NULL))
+      }
+      choices = vapply(Filter(function(d)d$name=="familySelection",definitions)[[1]]$options,`[[`,character(1),"name")
+      stopifnot(scenario$analysis=="glmgeneralized",length(path)>=2L,
+        all(path %in% choices),length(unique(path))>=2L,
+        identical(tail(path,1L),values$familySelection))
+    }
+    check_family_path(scenario$initialization,scenario$initialization$options)
     for(contract in scenario$indirect_coverage) {
       stopifnot(contract$option %in% allowed,contract$kind %in%
         c("derived","restoration","retained_store","dataset_import"),
@@ -84,9 +96,11 @@ e2e_validate_manifest = function(manifest, fixtures, root) {
       if(contract$kind == "derived") stopifnot(contract$option %in% names(checkpoint$expected_derived_options))
     }
     for (step in scenario$steps) {
+      if (step$action!="restore_saved_options") check_family_path(step,step$changes)
       stopifnot(step$action %in% c("set_options_through_native_controls","edit_generated_plot_label_rows",
         "restore_saved_options","rapid_outcome_changes"),
         !any(names(step$changes) %in% hidden),
+        !any(names(step$expected_options) %in% hidden),
         all(names(step$expected_derived_options) %in% hidden),
         all(names(step$required_observations) %in% names(step$observation_contracts)))
       if(step$action == "restore_saved_options") stopifnot(

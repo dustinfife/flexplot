@@ -1727,3 +1727,134 @@ statements that the work was uncommitted describe the pre-acceptance checkpoint.
 No new regression campaign, production correction, license/dependency change or
 external correspondence was performed. Stage 12D remains proposed, not executed;
 licensing and clean dependency/platform validation gates remain outstanding.
+
+
+## Stage 12D validation checkpoint — 2026-11-27
+
+Validated accepted commit `882d1c90d30981f20052ee2004205120d73eccfd` on
+`ggplot-objects`, 0.27.0. **Full package/native validation is now complete after
+manual corrections, but is not green.** Do not repeat the old statement that no
+consolidated run has occurred; that was true at the 12C checkpoint.
+
+| Run | Pass | Failed assertions | Errors | Test warnings | Skips | Cases |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full package | 25,193 | 59 | 2 | 0 | 0 | 823 |
+| Full native | 5,011 | 15 | 5 | 1 | 0 | 106 |
+| Installed new title tests | 46 | 0 | 0 | 0 | 0 | 2 |
+
+All **140/140 approved visual comparisons pass exactly** in the approved ARM64 /
+R 4.5.0 / ggplot2 4.0.3 / vdiffr 1.0.8 environment. No reference was regenerated.
+All 153 protected inventory files remain unchanged. Package elapsed 1,885.0013 s;
+native elapsed 377.4603 s. Full per-case/results/failure files are retained.
+
+**Technical gate:** 82 unsuccessful expectation records were reviewed/classified.
+Old tests expect visible p columns with IncludeP off, old note keys/plain titles,
+on-result bibliography refs, groups/grouping terminology and ghost-only notes;
+one catalog assertion omits the authorized new title rows. Four native cases fail
+stale hidden-option initialization. Current inventory is 152 options / 192 test
+files versus frozen 150 / 181; four option coverage mappings are missing. A
+current-wording probe passed the unchanged installed diagnostic HTML renderer,
+confirming the old wording causes its failures and one subprocess warning. No
+new numerical/model-fitting defect was established. Do not mark the suites green
+or modify production behavior to satisfy old assertions. Bounded test/metadata
+reconciliation requires authorization; original numerical reference keys and
+fixtures must remain protected.
+
+**Build/integration:** empty-cache isolated dependency-enabled jmvtools 28.17 build
+resolved 45 packages from its default 2025-05-25 mirrors, warned and omitted
+unavailable optional jaspBase/jaspGraphs, then built successfully. Installation,
+1,101-file archive/payload verification and running-GUI preflight passed. All
+four documented installed fits/renderers and independent coefficients passed;
+actual installed party 1.3-18 forest fit/estimates/prediction/render smoke passed.
+Both native Data Library examples opened with correct rows/columns and zero edited
+cells; owned windows closed and user documents unchanged. Source-identical accepted
+12C title/save/export evidence is retained, not an invented full GUI rerun.
+Ordinary R source build, fresh-library install/load and all four option constructors
+passed; five generated R installation sources retained. Two accepted LM clipping
+warnings recur outside tests, plus the existing testthat startup advisory. No
+other warning was suppressed to obtain a pass.
+
+Source remains
+`a700833d24f2e8c00f090351fa14d5a267c596193255e2a791a4522a6b57610d`;
+final archive `316f140eae5b499700fccca38f725591fe38b152a82c720d028e6ffef84b1ec3`;
+payload `875985415f8ace8a0110f587958ccd0d6dc12bbb004307757d6955b6ddaf45ed`.
+All dependency payload bytes match 12C; six Flexplot build/time/metadata files
+changed on rebuild. Exact source, selected installed, bundled and runtime-closure
+versions are in ignored `.jamovi-dev/stage12d/` CSVs. No current cross-platform CI
+results were available: GitHub Actions has zero runs, no current checkpoint
+statuses were observed, and legacy Travis configuration is not execution evidence.
+ARM64 macOS validation does not establish Windows/Linux/Intel macOS compatibility.
+
+**Licensing remains a separate unresolved distribution gate.** The new audit
+contains complete use/provenance inventories and prioritized options: cowplot has
+21 production plot_grid calls, 5 test legend inspections and 6 vignette calls;
+existing patchwork is a practical but visually nonidentical alternative. party use
+is confined to conditional-inference forests; optional installation is plausible
+with guards/validation, but Suggests is still bundled by this compiler and runtime
+combination questions remain. Several copied ggplot2 portions match explicit MIT
+source; residual historical orientation/constructor portions remain open. The
+orientation function exactly matches two 2019 upstream bodies. Three Stack Overflow
+helpers have bounded independent-replacement options; none was rewritten. Retained
+substantial TimKDJ JASP work is the primary contributor-rights question; start with
+one focused JASP-team clarification, without assuming team ownership or consent.
+No correspondence, license/dependency/code changes or JASP campaign occurred.
+
+See the [Stage 12D audit](RELEASE-READINESS-AUDIT.md#stage-12d--technical-validation-and-licensing-options-2026-11-27)
+and ignored `.jamovi-dev/stage12d/STAGE-12D-REPORT.md`, summaries, raw failures,
+classification, visual results, build/install logs, receipts, dependency CSVs,
+provenance comparisons and evidence index. Only this handoff and the audit are
+changed in the working tree. No 12D commit/push/merge/tag/submission. Stop here for
+technical-contract and licensing decisions; do not implement proposed corrections.
+
+## Stage 12D.1 — reconciled technical checkpoint (2026-11-27)
+
+This supersedes Stage 12D's stale-test/metadata gate. HEAD remains `882d1c90` on
+`ggplot-objects`, version 0.27.0, with uncommitted test/metadata/documentation changes.
+No production/dependency/license/reference changes, commits or external actions.
+
+| Suite | Passed | Failed | Errors | Warnings | Skips | Cases |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stage 12D package | 25,193 | 59 | 2 | 0 | 0 | 823 |
+| Stage 12D native | 5,011 | 15 | 5 | 1 | 0 | 106 |
+| Stage 12D.1 package | 25,680 | 0 | 0 | 0 | 0 | 823 |
+| Stage 12D.1 native | 5,318 | 0 | 0 | 0 | 0 | 109 |
+
+All **140/140 approved SVG comparisons pass exactly**. Package elapsed 1094.1422 s; native 310.1296 s. **Technical regression checkpoint: green.** Licensing readiness: unresolved.
+
+All 82 original unsuccessful records (including the native subprocess warning) map
+to now-passing exact test cases. The [traceability record](e2e/STAGE-12D1-RECONCILIATION.md)
+lists original contracts, prior approved commits, revisions and preserved protection;
+the [Stage 12D.1 audit](RELEASE-READINESS-AUDIT.md#stage-12d1--regression-contract-reconciliation-2026-11-27)
+contains targeted/iteration counts and full limits. Independent numerical fits,
+original tolerances, 156 reference specifications and all 140 SVGs remain intact.
+No new genuine production defect or unresolved statistical decision was established.
+
+Metadata now matches 152 options: two additions and eighteen prior-approved changes
+are individually documented. All 23 hidden native initializations use public GLM
+concrete-choice paths/fresh Auto or explicit legacy paired restoration. Four missing
+mappings have focused coverage. Public/hidden-derived/saved-state interactions stay
+separate; native manual family choices must settle/publish individually. MM-08
+restores its retained preference rather than clicking a disabled checkbox. All 77
+scenarios/267 checkpoints/original expected values remain; GUI verdicts stay planned.
+Only the three metadata artifacts regenerate, exactly; numerical evidence is frozen.
+
+Affected source tests passed 2,421 assertions/57 cases, native 1,135/23, linked native
+526/28, each with zero failures/errors/warnings/skips before the full runs. Initial
+reconciliation iterations (42 source and eight native assertion failures) and their
+evidence-based corrections remain documented; neither frozen numbers nor production
+were adjusted to obtain green results.
+
+Reuse Stage 12D's clean build/install, installed fits/renderers, Data Library, forest
+smoke and accepted title/save/export GUI evidence: all 300 production/build inputs
+retain source SHA256 a700833d24f2e8c00f090351fa14d5a267c596193255e2a791a4522a6b57610d,
+all 76 runtime package versions/library selections match, installed archive/payload
+preflight passes (1,101 files), and all 153 protected/85 original evidence hashes
+match. No installation or GUI/JASP campaign was repeated. Windows/Linux/Intel macOS
+validation remains unavailable; accepted existing LM clipping warnings are unchanged.
+
+Licensing remains an independent unresolved distribution gate. Preserve the clearance
+action sheet and provenance; do not implement alternatives without approval. The
+checkpoint does not authorize a commit, push, merge, version change, tag or submission.
+Evidence is retained in ignored `.jamovi-dev/stage12d1/` with full summaries, cases,
+RDS/logs/sessions, 140 visual results, all-82 disposition, exact inventory delta,
+manifest review, identity/preflight/runtime checks and evidence index. Stop here.

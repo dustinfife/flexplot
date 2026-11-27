@@ -11,7 +11,7 @@
 "FP-10","flexplota","Two facets, numeric binning and ghost transition","primary","P0","medium",6,0,"fresh;saved_reopen","not_run"
 "FP-11","flexplota","Magnet predictions, grouped lines and ghost","primary","P1","medium",3,0,"fresh;saved_reopen","not_run"
 "FP-12","flexplota","Association deviations with two facets","primary","P1","medium",1,0,"fresh;saved_reopen","not_run"
-"FP-13","flexplota","Paired difference option","paired","P1","medium",1,0,"fresh;saved_reopen","not_run"
+"FP-13","flexplota","Legacy paired-difference restoration without a native checkbox","paired","P1","medium",1,0,"fresh;saved_reopen","not_run"
 "FP-14","flexplota","Added-variable path and visibility","primary","P1","medium",3,0,"fresh;saved_reopen","not_run"
 "FP-15","flexplota","Sparse cells, singleton groups and unused levels","sparse","P1","medium",1,0,"fresh;saved_reopen","not_run"
 "FP-16","flexplota","Numeric-binned second axis and missing binary outcomes","primary","P1","medium",1,0,"fresh;saved_reopen","not_run"

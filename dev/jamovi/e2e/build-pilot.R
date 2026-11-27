@@ -29,6 +29,10 @@ for(dataset in c("primary","common_sample")) local({
   for(i in seq_along(cases)) {
     scenario = cases[[i]]
     values = scenario$initial_options
+    # Headless prepared documents need the internal named selector explicitly.
+    # The GUI initialization instead uses the validated concrete choice path.
+    if(scenario$analysis=="glmgeneralized" && !is.null(values$familySelection))
+      values$family = values$familySelection
     for(name in intersect(c("preds","plotPanels","quadratic","randomSlopes","comparisonFixed",
       "comparisonQuadratic","comparisonRandomSlopes","comparisonPanels","given"),names(values))) values[name] = list(unlist(values[[name]],use.names=FALSE))
     for(name in intersect(c("modelTerms","comparisonTerms"),names(values))) values[name] = list(lapply(values[[name]],unlist,use.names=FALSE))

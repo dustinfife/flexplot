@@ -21,7 +21,9 @@ test_that("jamovi comparison legends distinguish models without changing predict
     notes = analysis$results$comparison$notes
     expect_null(notes$models)
     expect_match(analysis$results$specification$content, "<strong>Model 2:</strong>", fixed=TRUE)
-    expect_match(notes$bayes$note, "BIC")
+    expect_jamovi_column_note(analysis$results$comparison,"bayes",
+      "Approximate BIC Bayes factor favoring the row model over the other model.",
+      c(bayes.factor="BIC Bayes factor"))
   }
   options = flexplot:::glmbasicOptions$new(out="y",preds=c("x","a"),compare=TRUE,
     modelTerms=list("x","a"),comparisonTerms=list("x"),comparisonX="x",graphic=FALSE)
