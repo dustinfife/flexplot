@@ -1,8 +1,15 @@
 # Stage 11A release-readiness audit
 
-**Latest checkpoint:** [Stage 12D.6 technical freeze](STAGE-12D6-VALIDATION.md)
-passes technical validation on the tested platform; licensing clearance still
-blocks submission. Earlier sections below are historical evidence.
+**Latest checkpoint:** [Stage 12E.4 publication preparation](STAGE-12E4-PUBLICATION.md).
+The accepted technical candidate 12da7e66 is integrated into local master.
+Stage 12E.4 authorizes committing/publishing documentation and scoped third-party
+notices while retaining the existing package-wide GPL-2 declaration. The proposed
+GPL (>= 2) DESCRIPTION change is saved separately and excluded from publication;
+Dustin Fife's own-code authorization remains recorded. Existing unresolved rights
+and distribution questions are preserved without claiming clearance. Technical
+regression evidence remains applicable; final packaging/metadata checks and remote
+publication status are recorded in the linked checkpoint. Earlier records are
+historical and do not override the Stage 12E.4 publication authorization.
 
 Audited Stage 10 (`96a2152bdd2be40dbd36e74dd0d2cbe3a4579445`) on `ggplot-objects`, 2026-11-24, with desktop completion against the laptop handoff commit `9e14c0326d258085635cdd7b4dd6c2344187b68e`. The [development handoff](DEVELOPMENT-HANDOFF.md) records the historical test and live-GUI evidence.
 

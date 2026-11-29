@@ -1,5 +1,152 @@
 # Licensing clearance actions for Flexplot 0.27.0
 
+## Stage 12E.4 — authorized repository publication; broader proposal separate
+
+The maintainer accepted development/validation/integration and expressly authorized
+normal publication of master, including preparation documentation and third-party
+notices, without another licensing investigation or correspondence. The root
+DESCRIPTION published at this checkpoint retains its existing **GPL-2** declaration.
+The proposed `GPL (>= 2)` DESCRIPTION edit is saved separately in a local recovery
+stash and is excluded from the commit/push. The explicit authorization for Dustin
+Fife's own code remains preserved below; it is not a new package-wide grant for
+retained third-party contributions. No third-party terms or notices are changed.
+
+The existing specific permission gaps and combined-distribution concerns recorded
+in Stage 12E.2 remain unresolved. Repository publication under this authorization
+is not a finding of legal clearance or that retaining GPL-2 resolves those issues.
+No external correspondence is planned or sent, and old drafts remain historical.
+See [Stage 12E.4](STAGE-12E4-PUBLICATION.md) for packaging, commit, remote verification
+and manual submission information. Earlier statements that all publication is held
+describe the previous authorization boundary; the broader package-wide license
+proposal remains held. No claim that jamovi's licensing requirement is satisfied
+is made by proceeding with the authorized repository push.
+
+## Stage 12E.2 — publication held; existing permissions narrowed
+
+On 2026-11-29 the maintainer declined external licensing correspondence with JASP
+or jamovi. No contact is planned or authorized. Older unsent drafts below are
+preserved as historical evidence, not current action instructions.
+
+The own-code GPL (>= 2) authorization above/below remains explicit and valid for
+Dustin Fife's copyright. The proposed package-wide DESCRIPTION remains
+**uncommitted and not cleared for publication**. Local master was fast-forwarded
+from 69613312 to frozen candidate 12da7e66, retaining all 175 intervening commits;
+the pending metadata proposal was restored without alteration before this update.
+
+The completed Stage 12D provenance mapping, rather than the broader shorthand in
+Stage 12E.1 below, establishes existing MIT permission for the matching ggplot2
+wrappers/helpers. `inst/LICENSES/ggplot2-MIT.txt` now preserves the exact previously
+examined upstream copyright/permission/disclaimer, with its limited mapping in
+`inst/THIRD-PARTY-NOTICES.md`. These are notice/documentation additions only; no
+third-party notice or production code was replaced. Extra blanket permission for
+those demonstrably MIT-covered portions is unnecessary subject to its conditions.
+
+Material unresolved evidence concerns retained TimKDJ contributions (d969ae17),
+the historical has_flipped_aes heuristic tail, differing older collide expressions,
+new_data_frame_flex, and nontrivial Stack Overflow-derived extract_plot_method/fif.
+keep_singles has the same provenance gap but is small; copyrightability is not
+established. These are gaps in the permission basis, not findings that a holder
+refused permission or that infringement occurred. Simple structural/mechanical
+edits by other catalogued contributors are not established independent blockers.
+
+The party 1.3-18 / GPLv3-required ggsci 3.2.0 and host reformulas 0.4.1 common-license
+question remains material to the combined distribution under the prior analysis.
+Existing GPLv3 permissions are not themselves missing; Dustin's grant does not
+broaden party's or historical third-party terms. Bookdown's documentation/tool
+role and independent host copies must not be equated automatically with a linked
+runtime work. Module precedent is not legal clearance. Existing source attribution
+and dataset notices remain intact; complete Stack Overflow attribution/license
+compliance and overall redistribution clearance have not been established.
+
+See [Stage 12E.2 publication review](STAGE-12E2-PUBLICATION-REVIEW.md) for specific
+code/evidence, source-identity checks, applicable prior technical evidence and the
+held publication checklist/commands. The old GPL-2 build is not a build of the new
+metadata/notices: refresh packaging and installed-payload identity after clearance
+and approval. No full regression or JASP campaign was repeated. No new commit,
+remote push, tag, submission, license replacement or dependency change was made
+at this checkpoint. The following Stage 12E.1 and older records are preserved.
+
+## Stage 12E.1 — explicit own-code grant; package-wide declaration proposed
+
+**Review checkpoint: uncommitted.** Version remains 0.27.0. On 2026-11-29,
+Dustin Fife explicitly stated:
+
+> My intention is to license the Flexplot code for which I hold copyright under
+> GPL version 2 or later, consistent with the existing JASP descriptor.
+
+This establishes the maintainer's authorization for **code whose copyright he
+holds**. It is not authorization on behalf of other contributors, their employers,
+upstream projects or copied-code authors. No assignment or consent is inferred.
+The earlier uncertainty about Dustin's own intended GPL-2-only restriction is
+resolved; the scope/permissions for retained third-party material are not.
+
+Root DESCRIPTION is proposed to change from `License: GPL-2` to
+`License: GPL (>= 2)`. Because DESCRIPTION describes the package as a whole, this
+is a **pending package-wide declaration**, left uncommitted until any necessary
+contributor permissions are confirmed. It is not a finding that every retained
+portion is already available under that broader grant. No dependency or
+third-party license has been changed, and no correspondence has been sent.
+
+### Active declaration check
+
+| Location | Finding / action | Scope |
+| --- | --- | --- |
+| Root DESCRIPTION | Propose `GPL (>= 2)` in place of `GPL-2`; no other field changes. | Intended own-code harmonization; package-wide use remains pending third-party clearance. |
+| inst/DESCRIPTION.qml | Already declares `GPL (>= 2)`; unchanged. | Consistent wording, but this existing descriptor alone is not proof of authority over other contributors. No JASP version or behavior changes. |
+| data/EXAMPLES.md, Income training paragraph | Make the old GPL-2 package/export record explicitly historical and remove the stale claim that the package declaration is unchanged. | Preserve dataset provenance and existing terms; the code authorization is not silently extended to a separate dataset grant. |
+| data/EXAMPLES.md, School mathematics paragraph | Existing nlme GPL (>= 2) statement and attribution unchanged. | Third-party dataset terms are not relicensed. |
+| Other tracked active package/source/QML/YAML/README declarations | No other conflicting own-code declaration found in the bounded text check. No standalone root LICENSE/LICENCE/COPYING file was found to harmonize. | No new generic notice was placed over third-party material. |
+| LICENSING-INVENTORY.csv and Stage 12B–12D.6 records / unsent drafts | Preserve as historical evidence. The inventory describes the validated D6 installation, whose Flexplot declaration is GPL-2. | The frozen archive is not relabeled as GPL (>= 2). Earlier “confirm own intent” actions below are superseded only for Dustin's own copyright. |
+
+### Retained third-party material: broader permission not established
+
+This list reuses the accepted provenance investigation, with a bounded check of
+the previously identified paths/commits. Git attribution is evidence of history,
+not proof of copyright ownership, originality, an assignment or an applicable grant.
+No comprehensive contributor/licensing audit was repeated.
+
+| Material / contributor | Retained locations and evidence | Remaining permission question |
+| --- | --- | --- |
+| TimKDJ, d969ae17 | Retained R/JASP/QML contributions in R/jasp_common.R, R/flexplot_jasp2.R, R/glinmod_jasp.R, R/linmod_jasp.R, R/mixedmod_jasp.R, R/make.formula.R and inst/qml/{Flexplot,glinmod,linmod,mixedmod}.qml. Current whitespace-insensitive blame still attributes portions to that commit; examples include theme selection/validation and addGgplotThemeLayer. | A broader grant or other applicable authority for retained copyrightable portions has not been established. Dustin's authorization does not supply it. |
+| Joris Goosen, 1c7235fd | Previously catalogued R/QML edits; current blame retains six structural lines in inst/qml/Flexplot.qml (Form/VariablesForm scaffolding). Do not infer that all original R edits remain separately attributable. | No broader grant is recorded. Determine whether any retained copyrightable contribution needs permission; simple scaffolding/formatting is not automatically a blocker. |
+| Don van den Bergh, 6cff7b45 | Eight jaspGraphs namespace qualifications in themeJasp in R/flexplot_jasp2.R are still present. Later edits are credited by current blame, so no line is currently attributed directly to this original commit. | Preserve the prior contribution history; later attribution is not proof of assignment or independent authorship. The changes may be mechanical, so no automatic copyright/permission conclusion is asserted. |
+| Shun Wang, 5cfcd220; Tim Van Rillaer, 7fce8efa | Previously catalogued small Unicode correction in R/linmod_jasp.R and missing sd argument in R/estimates.R. Preserve existing provenance; no new ownership claim. | No broader grant is established by this authorization. Their small corrections are not by themselves proof of copyrightable material requiring individual consent. |
+| ggplot2-derived code / helpers | R/geom_jitterd.R and related retained helpers, already identified in the prior investigation. | Applicable grant for the actual copied revisions remains unresolved; current upstream licensing is not automatically a grant for an older copy. Copyright and source notices remain unchanged. |
+| Stack Overflow-derived helpers | extract_plot_method in R/marginal_plot.R; keep_singles in R/partial_residual.R; fif in R/hidden_functions.R. Existing links/attribution preserved. | Answer revisions, applicable license and any independent compatible permission remain as previously recorded. Dustin cannot broaden another author's grant. |
+
+The separately distributed dependency questions are unchanged: party 1.3-18,
+ggsci 3.2.0, host reformulas 0.4.1 and bookdown 0.43 retain their existing notices
+and the previously identified combination/tool-distribution questions. This
+own-code authorization does not relicense those packages or establish that every
+package combination is cleared. Cowplot/removed assertthat/clipr conclusions remain
+limited to the validated Flexplot archive/closure, as already recorded.
+
+### Validation and checkpoint boundary
+
+The proposed field is parsed with R's DCF/DESCRIPTION reader and checked with the
+installed R tools license analyzer and package-license/description validators.
+`GPL (>= 2)` is a canonical recognized expression; this is **syntax validation,
+not verification of third-party permissions**. DESCRIPTION/module version remains
+0.27.0, and every other DESCRIPTION field/dependency is unchanged. The complete
+three-file diff and `git diff --check` are reviewed; no production R, QML,
+third-party notice, attribution, dataset value or dependency changed.
+
+The frozen technical candidate remains 12da7e66, including its historical GPL-2
+archive and integrity receipts. This metadata-only proposal changes the working
+source identity; existing D6 artifacts must not be represented as builds of the
+proposed declaration. Numerical/visual regression evidence is preserved, not
+rerun. Once permission questions are resolved and this declaration is confirmed,
+refresh packaging/source/archive/payload identity records before distributing a
+harmonized candidate. No build, install, full regression campaign, commit, push,
+merge, tag, submission or external correspondence occurs in this checkpoint.
+
+## Historical actions and unsent correspondence — through Stage 12D.6
+
+The following record is preserved verbatim. Its earlier own-intent uncertainty and
+“no license changed” status describe that checkpoint; the scoped authorization
+and uncommitted proposal above are the current status. Unsent drafts below remain
+historical text, not correspondence newly authorized or sent.
+
 Prepared 2026-11-27 from the [Stage 12B investigation](RELEASE-READINESS-AUDIT.md#stage-12b--licensing-and-distribution-investigation-2026-11-27).
 No license has been changed. Stage 12D.2 removes the direct cowplot dependency
 and its active calls, under the maintainer's explicit authorization. The drafts

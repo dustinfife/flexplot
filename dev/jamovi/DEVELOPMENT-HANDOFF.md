@@ -1,12 +1,20 @@
 # jamovi modeling development handoff
 
-**Latest checkpoint:** [Stage 12D.6 technical freeze](STAGE-12D6-VALIDATION.md)
-passes technical validation on the tested platform; licensing clearance still
-blocks submission. Earlier sections below are historical evidence.
+**Latest checkpoint:** [Stage 12E.4 publication preparation](STAGE-12E4-PUBLICATION.md).
+The accepted technical candidate 12da7e66 is integrated into local master.
+Stage 12E.4 authorizes committing/publishing documentation and scoped third-party
+notices while retaining the existing package-wide GPL-2 declaration. The proposed
+GPL (>= 2) DESCRIPTION change is saved separately and excluded from publication;
+Dustin Fife's own-code authorization remains recorded. Existing unresolved rights
+and distribution questions are preserved without claiming clearance. Technical
+regression evidence remains applicable; final packaging/metadata checks and remote
+publication status are recorded in the linked checkpoint. Earlier records are
+historical and do not override the Stage 12E.4 publication authorization.
 
-Development branch: `ggplot-objects` in <https://github.com/dustinfife/flexplot>.
-Continue on this branch; do not force-push or merge it into another branch as part
-of a focused consistency stage. Ordinary Flexplot passed the user's recent manual
+Current local integration branch: `master`; retained development branch:
+`ggplot-objects`, both at 12da7e66 in <https://github.com/dustinfife/flexplot>.
+Stage 12E.2 expressly authorized this local integration; it does not authorize
+remote publication or further branch integration. Ordinary Flexplot passed the user's recent manual
 inspection. Keep stages small and preserve statistical behavior.
 
 ## Roadmap and completed work

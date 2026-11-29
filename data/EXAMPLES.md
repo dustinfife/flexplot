@@ -14,9 +14,11 @@ Data Library and follow the four walkthroughs in the repository README.
 
 **Income training** is simulated teaching data documented in `R/data_documentation.R`
 and distributed in Flexplot by Dustin Fife. Attribute it to Dustin Fife, Flexplot.
-It is distributed as part of the GPL-2 Flexplot package; no separate data restriction
-or external source was found. The existing package declaration is retained; this
-export does not resolve the separate package-wide licensing clearance questions.
+When these exports were prepared, Flexplot's package declaration was GPL-2; no
+separate data restriction or external source was found. That export/licensing
+record is preserved. The proposed GPL (>= 2) code declaration does not assert a
+new dataset grant or resolve the separate third-party permission questions; see
+[the current licensing clearance record](../dev/jamovi/LICENSING-CLEARANCE.md).
 These are not records of real people or evidence of real training benefits.
 The existing implausible negative `hours` value is retained and described in its
 column metadata; `hours` is not used in the walkthroughs. No observations are
