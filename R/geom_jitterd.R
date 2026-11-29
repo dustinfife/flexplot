@@ -155,7 +155,7 @@ PositionJitterd<- ggplot2::ggproto("PositionJitterd",ggplot2::Position,
        }
 )
 
-#' @import withr
+
 with_seed_null<-function(seed,code) {
 if(is.null(seed)) {
 code

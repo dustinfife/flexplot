@@ -11,7 +11,7 @@
 #' so that the Box–Cox transformation is valid.
 #'
 #' @param mod A fitted model object, typically from \code{\link{lm}} or
-#'   another model compatible with \code{MASS::boxcox}.
+#'   another model providing a formula and model frame.
 #' @param return.lambda Logical. If \code{TRUE}, the function returns the
 #'   estimated Box–Cox lambda rather than the updated model. Default is \code{FALSE}.
 #'
@@ -21,7 +21,7 @@
 #'   \item Extracts the dependent variable from the model.
 #'   \item Checks whether the variable contains zero or negative values; if so,
 #'     it shifts the entire variable upward to make all values positive.
-#'   \item Uses \code{MASS::boxcox} to estimate the optimal lambda.
+#'   \item Searches a Box-Cox profile log-likelihood grid to estimate lambda.
 #'   \item Applies either the log transform (if lambda = 0) or the general
 #'     Box–Cox power transform.
 #'   \item Refits the model with the transformed outcome.
@@ -43,7 +43,7 @@
 #'   lambda = boxcox_my_mod(m, return.lambda = TRUE)
 #' }
 #'
-#' @importFrom MASS boxcox
+
 #' @export
 boxcox_my_mod = function(mod, return.lambda = FALSE) {
   

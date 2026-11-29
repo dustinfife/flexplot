@@ -15,6 +15,7 @@ vignettes/archive
 R/scratch
 ..Rcheck/
 *.svg
+!/flexplot.svg
 !tests/testthat/_snaps/**/*.svg
 tests/testthat/_snaps/**/*.new.svg
 *.jmo

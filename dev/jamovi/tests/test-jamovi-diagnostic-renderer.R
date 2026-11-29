@@ -83,3 +83,33 @@ test_that("invalid restored GLM settings produce visible diagnostics and recover
     expect_false(analysis$results$explanation$visible)
   }
 })
+
+
+test_that("LM assumptions renderer prints patchwork diagnostics without hiding child labels", {
+  original=ggplot2::theme_get();on.exit(ggplot2::theme_set(original),add=TRUE)
+  analysis=flexplot:::glmbasicClass$new(options=flexplot:::glmbasicOptions$new(out="mpg",preds="wt",graphic=FALSE),data=mtcars)
+  image=analysis$results$assumpplot
+  # Render the actual adapter with its normal formula/data state.
+  image$setState(list(formula=mpg~wt,data=mtcars))
+  file=tempfile(fileext=".pdf");on.exit(unlink(file),add=TRUE)
+  grDevices::pdf(file,width=8,height=6)
+  rendered=analysis$.__enclos_env__$private$.assumpplot(image)
+  grDevices::dev.off()
+  expect_true(rendered);expect_gt(file.info(file)$size,1000)
+  expect_false(is.null(image$state))
+})
+
+
+test_that("fresh installed R session resolves fitting methods without attaching MASS", {
+  library_dir=tempfile("method-lib-");dir.create(library_dir)
+  on.exit(unlink(library_dir,recursive=TRUE),add=TRUE)
+  install_log=tempfile();on.exit(unlink(install_log),add=TRUE)
+  status=system2(file.path(R.home("bin"),"R"),shQuote(c("CMD","INSTALL","--no-test-load",
+    paste0("--library=",library_dir),root)),stdout=install_log,stderr=install_log)
+  expect_equal(status,0L,info=paste(readLines(install_log,warn=FALSE),collapse="\n"))
+  if(status!=0L)return(invisible(NULL))
+  probe=file.path(root,"dev/jamovi/tests/fixtures/fitting-method-session.R")
+  log=system2(file.path(R.home("bin"),"Rscript"),shQuote(c("--vanilla",probe,library_dir)),stdout=TRUE,stderr=TRUE)
+  expect_null(attr(log,"status"),info=paste(log,collapse="\n"))
+  expect_true(any(grepl("PASS: fresh installed fitting methods",log,fixed=TRUE)))
+})

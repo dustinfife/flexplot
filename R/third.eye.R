@@ -48,8 +48,6 @@ third.eye = function(formula, data, fixed.positions=NULL, which.perms=NULL, plot
 	# 
 	# #### return the plot(s)
 	# if (!is.null(plot)){
-	# 	suppressMessages(cowplot::plot_grid(plotlist=mget(paste0("f", 1:num.plots))))	
 	# } else {
-	# 	suppressMessages(cowplot::plot_grid(plotlist=c(plot, (mget(paste0("f", 1:num.plots))))))	
 	# }
 }

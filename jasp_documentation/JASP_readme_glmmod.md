@@ -54,7 +54,7 @@ Generalized linear models (GLMs) relax the standard assumptions of normality, li
 ---
 - ggplot2
 - flexplot
-- cowplot
+- patchwork
 - ggplot2 
 - MASS 
 - tibble

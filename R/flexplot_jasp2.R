@@ -9,7 +9,7 @@
 #'
 #' @return a flexplot graphic.
 #' @export
-#' @importFrom ggsci scale_color_npg scale_color_aaas scale_color_lancet scale_color_tron
+
 flexplot_jasp2 = function(jaspResults, dataset, options) {
 
   ### check if they've entered anything

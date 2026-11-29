@@ -71,7 +71,7 @@ visualize.glm = function(object, plot=c("all", "residuals", "model"), formula = 
       #   } else {
       #     step3b = added.plot(f, data=d, ...)+ labs(title="Added Variable Plot")
       #   }
-      #   step3 = cowplot::plot_grid(step3, step3b, rel_widths=c(.6, .4))
+      #   step3 = patchwork::wrap_plots(step3, step3b, ncol=2, widths=c(.6, .4))
       # }
     }
     
@@ -86,7 +86,7 @@ visualize.glm = function(object, plot=c("all", "residuals", "model"), formula = 
     ### if they have more than two variables, also include a added variable plot
     if (length(predictors)>1){
       step3b = added.plot(formula, data=d, ...)+ labs(title="Added Variable Plot")
-      step3 = cowplot::plot_grid(step3, step3b, rel_widths=c(.6, .4))			
+      step3 = patchwork::wrap_plots(step3, step3b, ncol=2, widths=c(.6, .4))
     }		
   }
   

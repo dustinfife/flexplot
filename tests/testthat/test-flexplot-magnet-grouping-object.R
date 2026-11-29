@@ -421,7 +421,7 @@ test_that("grouped magnet comparisons retain colors and use model facets for two
     expect_equal(p$layers[[magnet_count_layer(p)]]$data, base$layers[[magnet_count_layer(base)]]$data)
     expect_identical(levels(p$layers[[4]]$data$a), levels(d$a))
     expect_identical(levels(p$layers[[4]]$data$b), levels(d$b))
-    legends = cowplot::get_plot_component(p, "guide-box", return_all = TRUE)
+    legends = flexplot_test_legend_boxes(p)
     if (inherits(legends, "gtable")) legends = list(legends)
     
     guides = 0L

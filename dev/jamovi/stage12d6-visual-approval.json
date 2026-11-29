@@ -1,0 +1,70 @@
+{
+  "stage": "12D.6",
+  "date": "2026-11-29",
+  "authorization": "I have personally reviewed and approved all 12 patchwork visual comparisons presented in Stage 12D.5.",
+  "source": "User Stage 12D.6 instructions",
+  "reference_origin": "Reviewed Stage 12D.2 candidates, presented in Stage 12D.5; identical to Stage 12D.4 candidates",
+  "references": [
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/ttest.svg",
+      "old_sha256": "7f9e0296823517ac61a9d4646c3f018f2184ad63ab902edb6305a355571d855c",
+      "approved_sha256": "22a1e2262d433778c52c0f56000702c13ee9d78c008176e46061e3d359ab5f75"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/regression.svg",
+      "old_sha256": "71b19c5d48db543d0024fe9e109a210127fb78f01a2408b8a83dbf1ba5f7fa01",
+      "approved_sha256": "7e9c506ab173f69007fb849b611ea1540e20a9e55076a149879d3620dbb8300e"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/regression-residuals-only.svg",
+      "old_sha256": "6e6bd780ad210c2fe47816020cc93c34e54c1e8b3b266f0b38ac054cc0dcf3c2",
+      "approved_sha256": "cd347daa531847e09ed09ed0b2d24db6472b112061de497a07b595b2aa33f3d4"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/ancova.svg",
+      "old_sha256": "a9331d878f719b4f3596380c652a7672491156956c5a15042bf4d381c3776fb3",
+      "approved_sha256": "fb0b88bbf85b952a1792dc956a0caa6bbd82a90d581401294839cec301ffac2e"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/ancova-resids.svg",
+      "old_sha256": "c9e90449a13637b33ebeea6a564ca1b3c6dc696aeb14213097703a669d352cdd",
+      "approved_sha256": "d065f34d7e713e33eacaa640fd91cd6f03a320e1b0c693af58345e017e59082b"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/factorial-anova.svg",
+      "old_sha256": "390cc7ecab38588ce2979ae72d21f47c5ddf921b6b537cfd499a5b2ebf0963b3",
+      "approved_sha256": "a73044f71a490d2c81d886034ebceff3df2045abb58ad1b2d5c169f9b80b0017"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/multiple-regression.svg",
+      "old_sha256": "4eb03e0bb16a25a05153a5ca724243dd7e294b724dc20e0f9398b7e78820350c",
+      "approved_sha256": "8a1c66b9d72db433a3ab399283098b6ddd2b4a5cc6838e7870ab0fa2ee5ffd28"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/visualize-with-formula.svg",
+      "old_sha256": "e8d2150b91e317b3e32df64c25eb7d8ec5f33c93d2973934ae3f9e86d547e3db",
+      "approved_sha256": "b5c21d08855714434600bfaf442d73c382d4c7c173d710c526b5fa7d8dfee9cd"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/four-variables.svg",
+      "old_sha256": "d86a3f947e36fb69335b99b734d4a9ee9f3e39a4c7f2c175d15815f6a8ce88eb",
+      "approved_sha256": "3de46d81333b77706109b3b8412ff3ece51b366d7cf10031e9a92d11e9e63aa2"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_linearmodels/related-t-test.svg",
+      "old_sha256": "e5457b9f70deb6b1e580c414e8688dbf59c288f6ba8987adbe15d2fc9314d865",
+      "approved_sha256": "1a5395c9f9d7e9757b020be954b0a454cadf7469ddd5560608855180e1a25264"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_mixed/mixed-diff-lines.svg",
+      "old_sha256": "a6c9438137e5da670fcf2eab5e5c677ace8a2ec5bc66c0cec993dc87f321dd62",
+      "approved_sha256": "a4e34f863b0c57aff1bf97d824f72116d603a6b98734836675a7d5085e6a8fb0"
+    },
+    {
+      "file": "tests/testthat/_snaps/testvisualize_mixed/visualize-scaled-variable-with-mixed-model.svg",
+      "old_sha256": "a23e1298c5d5824dd099380d50905adbe5b248595cf9152c45cba7ece3288f6e",
+      "approved_sha256": "2f49128409cb35eca5ac3c42f1a2bb86ce2ea6cdbb19d786e7d412cebe6eacec"
+    }
+  ],
+  "old_reference_commit": "69d29c24"
+}

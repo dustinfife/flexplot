@@ -1,5 +1,9 @@
 # Stage 11A release-readiness audit
 
+**Latest checkpoint:** [Stage 12D.6 technical freeze](STAGE-12D6-VALIDATION.md)
+passes technical validation on the tested platform; licensing clearance still
+blocks submission. Earlier sections below are historical evidence.
+
 Audited Stage 10 (`96a2152bdd2be40dbd36e74dd0d2cbe3a4579445`) on `ggplot-objects`, 2026-11-24, with desktop completion against the laptop handoff commit `9e14c0326d258085635cdd7b4dd6c2344187b68e`. The [development handoff](DEVELOPMENT-HANDOFF.md) records the historical test and live-GUI evidence.
 
 **Stage 11A complete.** The desktop completed the interrupted full-package investigation from a clean source export, verified the existing development environment and installed payload, and classified the remaining failures. The full suite was not green and this was not release approval. The two confirmed implementation defects were assigned to Stage 11B; see the Stage 11B.1 continuation below for their corrections. At audit completion, stale validation gates, repository artifacts, comprehensive GUI coverage and JASP compatibility remained open. Stage 11A changed no production source, tests or visual baselines. Stage 11B.2 records artifact retirement; the latest green package/native baseline and reconciled E2E definitions are recorded in Stage 11C below. Live host-level release gates remain open.
@@ -1492,3 +1496,193 @@ remains immutable. Reviewable changes are the test helper/affected test files,
 E2E manifest/generator/prepared-document helper and three generated metadata files,
 this audit, handoff and reconciliation record. No binary artifact is staged or
 tracked. Work stops here without committing.
+
+## Stage 12D.2 — cowplot replacement review checkpoint (2026-11-27)
+
+Accepted Stage 12D/12D.1 records and tests were reviewed and committed as
+`69d29c24` on `ggplot-objects`, without pushing. Before that commit, all 300
+production/build inputs matched `882d1c90`; all 153 protected files and original
+85 indexed Stage 12D evidence files matched their hashes. The migration below is
+uncommitted and version 0.27.0 remains synchronized.
+
+The [complete migration record](STAGE-12D2-MIGRATION.md) lists all 21 original/current
+production sites, six vignette calls, five test legend inspections, downstream
+class/annotation handling, bounded JASP tests, full evidence and every changed
+visual pair. No production compatibility wrapper was introduced. The shared helper
+is test-only, replacing repeated all-guide-box inspection. NAMESPACE already had
+no cowplot directive; DESCRIPTION removes only the cowplot Import. The LM diagnostic
+canvas uses plot_annotation to retain child labels; JASP plot-list initialization
+avoids the pre-existing ggplot2 4 rep(object) failure. No statistical logic, option
+definition, public signature, unrelated dependency or license changed.
+
+| Suite | Passed | Failed | Errors | Warnings | Skips | Cases |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stage 12D.1 package | 25,680 | 0 | 0 | 0 | 0 | 823 |
+| Stage 12D.2 package | 25,827 | 12 | 0 | 0 | 0 | 829 |
+| Stage 12D.1 native | 5,318 | 0 | 0 | 0 | 0 | 109 |
+| Stage 12D.2 native | 5,321 | 0 | 0 | 0 | 0 | 110 |
+
+Visuals: **128/140 exact matches; 12 changed references**, all observed. Every package failure is an unchanged visual-reference comparison. No nonvisual regression failure, error or unexpected test warning remains. Package elapsed 1120.5584 s; native 567.5682 s. References remain protected, with no waiver or automatic update.
+
+The remaining failures are visual acceptance gates, not waived tests. Side-by-side
+review finds layout/alignment/spacing changes with retained semantic content; the
+maintainer must review them before any explicit baseline update or migration commit.
+All 153 protected files, numerical oracles and original evidence remain unchanged.
+The existing framework/runners and approved SVG environment were reused; full
+visual candidates are outside _snaps. No new framework, increased tolerance or
+unexpected-warning suppression was introduced. See the migration record for honest
+focused-test iterations, raw state/startup advisories and existing vignette warnings.
+
+Clean dependency-enabled build/install passes. The installed closure is 75 versus
+76 before: only cowplot removed, all other versions unchanged. Bundled packages
+remain the same 45 because cowplot was already supplied by jamovi; neither archive
+contains it. All 1,101 final installed payload files verify, all four documented
+installed fits/renderers pass, and 46 installed title assertions pass. The actual
+LM assumptions renderer has a before/after PNG. Updated NEWS and the targeted wide-legend vignette correction are included in the
+final archive. The vignette alone changed after the full suites; production R/
+dependency/test inputs match, and actual affected chunks were rerendered. No full GUI/Data Library campaign was repeated: their source/data
+are unchanged. No cross-platform certification is added.
+
+The updated [licensing action sheet](LICENSING-CLEARANCE.md) closes the removed
+direct cowplot path for the tested distribution. Independent host presence and
+unavailable optional/legacy JASP closures are distinguished from active coupling.
+Own/contributor grants, party, residual incorporated code and Stack Overflow rights
+remain unresolved. No overall licensing clearance, external correspondence or JASP
+campaign occurred. Current upstream patchwork decoding support is source evidence,
+not certification of a legacy host.
+
+Evidence is in ignored `.jamovi-dev/stage12d2/`: summaries/cases/RDS/logs/sessions,
+source/build/installed identity and dependencies, visual candidates/review gallery,
+focused probes, vignette warning comparison, roundtrip and immutable evidence index.
+Only the earlier checkpoint was committed. Stop for migration/visual review.
+
+
+## Stage 12D.4 — bounded dependency cleanup review checkpoint (2026-11-28)
+
+See [STAGE-12D4-CLEANUP.md](STAGE-12D4-CLEANUP.md) for the implemented dependency
+ledger, exact closures/package lists, source/archive identities, incremental diff,
+rendering capabilities/limitations, diagnostic iterations and verification.
+Version 0.27.0 and HEAD 69d29c24 remain unchanged; all work remains uncommitted.
+
+Tidyverse, papaja and the now-unused classic-engine markdown Suggests are removed;
+bookdown/rmarkdown become explicit documentation Suggests, with no newly resolved
+or bundled package. The active article renders with preserved substantive content,
+figures, equations, citations and linked navigation. Legacy APA front matter is
+preserved, but automatic APA6 tooling is no longer provisioned. Low-risk namespace
+imports are narrowed via roxygen. Explicit fitter lookup fixes fresh-session rlm;
+caller-local/functions work, documented glm no longer silently means loess, and
+unknown fitter names now error clearly. Runtime dependencies/statistical oracles
+are preserved; the exact behavior changes are explicit review items.
+
+Actual isolated empty-cache module build succeeds: 45 → 14 bundled R trees,
+51 fewer resolved builder nodes, no new bundled package and unchanged retained
+versions. Final archive is 10,359,140 bytes versus 20,360,084 post-cowplot, a
+10,000,944-byte (49.12%) reduction. Runtime hard closure remains 75 including
+Flexplot. JASP Suggests remain; their known unavailable CRAN warning is recorded.
+No app/module installation or root receipt was changed. The extracted built
+library runs all four documented analyses with independent-fit checks and LM
+assumptions; its focused installed-title tests pass 46 assertions across 2 cases.
+
+Focused package: 3,144 pass / 59 cases; native: 64 pass / 4 cases; zero failures,
+errors, structured warnings or skips in either. Existing visual selection:
+830 pass, 12 reference failures / 106 cases; zero errors/warnings/skips. All 140
+candidates are byte-identical to Stage 12D.2: 128 approved matches, the same
+12 patchwork comparisons pending review. Protected 153-file inventory and all
+269 D2 + 69 D3 indexed evidence files remain unchanged. No full regression
+campaign was run. git diff --check and test-boundary checks pass.
+
+Documentation limitations are explicit: the unchanged README logo is missing;
+the ancillary Hulk scratch script has a reproduced pre-existing four-coefficient/
+six-column matrix error, retained pending an intended-model decision. The active
+article/README and four module walkthroughs pass. Do not claim every ancillary
+script is executable or a complete GUI/cross-platform/JASP campaign is green.
+
+Licensing remains a separate unresolved distribution gate: bundled assertthat/clipr
+are absent in the new archive, but bookdown/ggsci/reformulas/party clearance is not
+resolved. Licensing action sheet and correspondence remain unchanged. Await review
+of the patchwork differences and cleanup before the next consolidated package/
+native/visual campaign; then perform final installation/acceptance as authorized.
+No commit, push, merge, tag, license change or submission occurred.
+
+
+## Stage 12D.5 — provisional cleanup acceptance and visual review (2026-11-29)
+
+The maintainer provisionally accepted Stage 12D.4; no further general dependency
+optimization is requested. [STAGE-12D5-REVIEW.md](STAGE-12D5-REVIEW.md) records exact
+before/current fitting contracts, narrow tests, logo provenance, all 12 per-case
+visual recommendations, deferred Hulk status and current licensing inventory.
+
+Automatic plotting and native family selection remain unchanged. Explicit
+method="glm" now honors Gaussian/identity on the numeric smoothing path (including
+numeric binary/count requests), instead of its former silent loess fallback;
+this does not alter automatic logistic or named Poisson/binomial/Gamma model fits.
+Rlm works without attaching MASS; local/function-valued fitters now work. Unknown
+names now error deliberately: that input-validation API change is distinguished
+from the bug fixes. Fresh before/current installed probes and focused package
+325/16 + native 214/2 pass with zero failed/error/warning/skipped expectations.
+No production code was changed during D5.
+
+The original README SVG is restored byte-for-byte from 819d47a0^ and a narrow
+root-logo ignore exception is added. Both READMEs already use that path; no
+redesign. Pandoc's existing README preview now embeds it without a missing-resource
+warning. The production/build fingerprint is unchanged from D4.
+
+[Local visual review page](../../.jamovi-dev/stage12d5/VISUAL-REVIEW.html) reuses all
+12 saved pairs with individual SVG links, test/function details and specific
+layout/content assessments. Engineering recommendation: accept all 12; the absent
+outer vdiffr test-name tags are disclosed, while child/user labels, legends and
+statistical content remain. This is not maintainer approval and no reference has
+been changed. All 153 protected files and prior D2/D3/D4 indexed evidence remain
+unchanged. The Hulk scratch script is deferred: it is not called by supported
+APIs or public executable walkthroughs; its model coefficients were not guessed.
+No other cleanup-introduced defect requiring implementation was identified in
+this bounded review; broad regression/cross-platform/JASP certification is not
+claimed. LICENSING-INVENTORY.csv/action inventory now reflect 117 resolved builder
+nodes including Flexplot, only 14 bundled. Assertthat/clipr are absent; bookdown
+and the prior package-wide licensing/rights questions remain. Historical unsent
+drafts remain preserved and explicitly superseded where distribution facts changed.
+
+Version 0.27.0, ggplot-objects and HEAD 69d29c24 remain. git diff --check passes.
+No full suite, new visual generation, further optimization, license change, host
+installation, commit, push, merge, tag, correspondence or submission. Stop for
+explicit visual/API acceptance before the next consolidated validation campaign.
+
+
+## Stage 12D.6 — frozen technical release candidate (2026-11-29)
+
+The maintainer approved all 12 patchwork comparisons and accepted D4/D5. Exactly
+12 references now match those reviewed candidates; the other 128 SVGs and 13
+protected numerical/provenance files remain unchanged. See
+[STAGE-12D6-VALIDATION.md](STAGE-12D6-VALIDATION.md) and the tracked
+[approval/hash ledger](stage12d6-visual-approval.json) for exact provenance.
+
+Final package: **25,855 pass / 831 cases**; native:
+**5,324 pass / 111 cases**; installed titles: **46 pass / 2 cases**.
+All have zero failures, errors, test warnings and skips. **140/140 approved visuals
+pass** in the complete package run. Frozen metadata/coverage (152 options), native
+validators, compilation/UI citations and source boundaries pass. One stale
+representation assertion now requires stats::glm rather than its former string;
+two test setup calls explicitly name MASS::rlm and withr::local_options;
+independent binomial numerical expectations and tolerances remain unchanged. The
+initial incomplete diagnostic is distinguished from the final complete rerun.
+No production change was needed.
+
+Ordinary R source build includes the rendered vignette and installs into fresh
+libraries. Clean dependency-enabled module build and running-app installation pass:
+**14 bundled packages**, unchanged versions; **10,359,141 bytes**, saving
+**10,000,943 bytes** versus the 45-package post-cowplot archive.
+Selected runtime/build closures are 75/117 including Flexplot. Both installed Data
+Library files and all four documented analyses pass independent-fit/render checks;
+LM diagnostics and fresh-session fitting methods pass. All 334 installed files
+match the archive, with no extras. Source/archive/payload and the descriptor from
+the observed running GUI server agree. Source fingerprint remains
+`5ba454555299daacb661bfc85537da0a76db04fdba291b9481cc95b68728281b`. Known two LM clipping warnings and platform/JASP/Hulk
+limitations remain documented, not reopened.
+
+**Technical readiness passes for the tested platform. Licensing/distribution
+readiness remains uncleared and submission is blocked.** Final inventory/action
+status is updated without a new licensing investigation or correspondence.
+Version 0.27.0 is retained. The commit containing this validation record is the
+frozen technical candidate, normally pushed to origin/ggplot-objects; its resulting
+ID/local-remote match and clean-tree check are recorded in the final execution
+report/local freeze receipt. No master merge, force push, release tag or submission.

@@ -71,7 +71,7 @@ test_that("grouped numeric point shapes match legacy categories and bins", {
     expect_true(all(built$data[[3]]$colour == "gray"))
     expect_false(p$layers[[3]]$show.legend)
 
-    legends = cowplot::get_plot_component(p, "guide-box", return_all=TRUE)
+    legends = flexplot_test_legend_boxes(p)
     if (inherits(legends, "gtable")) legends = list(legends)
     guides = 0L
     for (legend in legends) {
@@ -134,4 +134,47 @@ test_that("numeric group shape encoding does not omit points above six groups", 
     expect_equal(length(unique(built$data[[1]]$shape)), 1)
   }
   expect_null(categorical$mapping$linetype)
+})
+
+
+test_that("fitting functions and lexical method names reach the smoother unchanged", {
+  withr::local_seed(123)
+  d=data.frame(x=seq(-2,2,length.out=60));d$y=1+2*d$x+sin(d$x)/8
+  calls=0L
+  local_fit=function(formula,data,...) {
+    calls<<-calls+1L
+    stats::lm(formula,data=data)
+  }
+  for(method in list(local_fit,"local_fit")) {
+    p=flexplot(y~x,data=d,method=method,se=FALSE)
+    expect_identical(p$layers[[2]]$stat_params$method,local_fit)
+    b=ggplot2::ggplot_build(p)$data[[2]]
+    expected=stats::predict(stats::lm(y~x,d),newdata=data.frame(x=b$x))
+    expect_equal(b$y,unname(expected),tolerance=1e-12)
+  }
+  expect_equal(calls,2L)
+  expect_error(flexplot(y~x,d,method="not_a_fitting_function"),"Unknown fitting method",fixed=TRUE)
+})
+
+test_that("supported smoothing aliases retain independently fitted predictions", {
+  withr::local_seed(123)
+  d=data.frame(x=seq(.1,4,length.out=80));d$y=2+1.5*d$x+sin(d$x)/5
+  fits=list(lm=function(d)stats::lm(y~x,d),glm=function(d)stats::glm(y~x,data=d),
+    rlm=function(d)MASS::rlm(y~x,d),loess=function(d)stats::loess(y~x,d),
+    polynomial=function(d)stats::lm(y~poly(x,2,raw=TRUE),d),
+    quadratic=function(d)stats::lm(y~poly(x,2,raw=TRUE),d),
+    cubic=function(d)stats::lm(y~poly(x,3,raw=TRUE),d),
+    poisson=function(d)stats::glm(y~x,data=d,family=stats::poisson()),
+    Gamma=function(d)stats::glm(y~x,data=d,family=stats::Gamma()),
+    logistic=function(d)stats::glm(y~x,data=d,family=stats::binomial()))
+  for(name in names(fits)) {
+    data=d
+    if(name=="poisson")data$y=seq_len(nrow(data))
+    if(name=="logistic")data$y=as.integer(seq_len(nrow(data))%%3L!=0L)
+    p=flexplot(y~x,data,method=name,se=FALSE)
+    b=ggplot2::ggplot_build(p)$data[[2]]
+    fit=fits[[name]](data)
+    expected=stats::predict(fit,newdata=data.frame(x=b$x),type="response")
+    expect_equal(b$y,unname(expected),tolerance=1e-10,info=name)
+  }
 })

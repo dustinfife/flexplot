@@ -1,5 +1,5 @@
 test_that("JASP intercept-only error bars match lm confidence intervals without size deprecation", {
-  local_options(lifecycle_verbosity="warning")
+  withr::local_options(lifecycle_verbosity="warning")
   model = lm(y ~ 1, data=small)
   results = list(linmod_results=list(object=list(model=model)))
   output = new.env(parent=emptyenv())

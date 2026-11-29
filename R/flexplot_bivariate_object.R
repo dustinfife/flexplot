@@ -75,14 +75,14 @@ flexplot_logistic_layer = function(data, outcome, se) {
   }
   
   return(ggplot2::geom_smooth(
-    method="glm",
+    method=stats::glm,
     method.args=list(family=stats::binomial()),
     formula=y~x,
     se=se
   ))
 }
 
-#' @importFrom MASS rlm
+
 flexplot_smooth_layer = function(data, outcome, method, se) {
   
   if (identical(method, "logistic")) {
@@ -93,14 +93,14 @@ flexplot_smooth_layer = function(data, outcome, method, se) {
     return(return(flexplot_logistic_layer(data, outcome, se)))
   }
   
-  if (method %in% c("poisson", "Gamma")) {
+  if (is.character(method) && method %in% c("poisson", "Gamma")) {
     return(ggplot2::geom_smooth(
-      method="glm", method.args=list(family=method),
+      method=stats::glm, method.args=list(family=if (method=="poisson") stats::poisson() else stats::Gamma()),
       se=se, formula=y~x
     ))
   }
   
-  if (method %in% c("polynomial", "quadratic", "cubic")) {
+  if (is.character(method) && method %in% c("polynomial", "quadratic", "cubic")) {
     degree = if (identical(method, "cubic")) 3 else 2
     smooth_formula = if (degree == 3) {
       y ~ poly(x, 3, raw=TRUE)
@@ -109,13 +109,34 @@ flexplot_smooth_layer = function(data, outcome, method, se) {
     }
     
     return(ggplot2::stat_smooth(
-      method="lm", se=se, formula=smooth_formula
+      method=stats::lm, se=se, formula=smooth_formula
     ))
   }
   
-  smooth_method = if (method %in% c("lm", "rlm")) method else "loess"
+  smooth_method = flexplot_smoothing_function(method, parent.frame())
   
   ggplot2::geom_smooth(
     method=smooth_method, se=se, formula=y~x
   )
+}
+
+
+# Resolve caller-supplied names while their lexical environment is available.
+# Keep semantic aliases as strings for outcome coding and polynomial formula choice.
+flexplot_method_specification = function(method, envir) {
+  if (is.null(method) || is.function(method)) return(method)
+  if (!is.character(method) || length(method)!=1L || is.na(method) || !nzchar(method))
+    stop("method must be a fitting function or a single fitting-method name.",call.=FALSE)
+  if (method %in% c("loess","lm","rlm","glm","logistic","poisson","Gamma",
+                    "polynomial","quadratic","cubic")) return(method)
+  fitter = get0(method,envir=envir,mode="function",inherits=TRUE)
+  if (is.null(fitter)) stop("Unknown fitting method: ",method,call.=FALSE)
+  fitter
+}
+
+# Passing a function prevents ggplot2's later lookup from depending on attached packages.
+flexplot_smoothing_function = function(method, envir) {
+  if (is.function(method)) return(method)
+  switch(method,loess=stats::loess,lm=stats::lm,rlm=MASS::rlm,glm=stats::glm,
+    flexplot_method_specification(method,envir))
 }

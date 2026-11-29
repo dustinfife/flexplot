@@ -26,7 +26,7 @@
 ##' @author Dustin Fife
 ##' @export
 ##' @aliases added.plot added_plot avp
-##' @import tibble
+
 ##' @return An added variable plot
 ##' @examples
 ##' data(exercise_data)
@@ -49,7 +49,7 @@ added.plot = added_plot = avp = function(formula, data, lm_formula=NULL, method=
 	formulae = make_avp_formula(formula, lm_formula, x)
 	
   #### if they ask for logistic
-	if (method == "logistic"){
+	if (identical(method, "logistic")){
 	    fitted = fitted(glm(formulae[[1]], data=data, family=binomial))
 	    data$residuals = factor.to.logistic(data=data, outcome=variables[[1]], method="logistic")[,variables[1]] - fitted
 	    method = "loess"
@@ -87,7 +87,7 @@ added.plot = added_plot = avp = function(formula, data, lm_formula=NULL, method=
 ##' @author Dustin Fife
 ##' @export
 ##' @aliases logistic_added_plot
-##' @import tibble
+
 ##' @return An added variable plot with binned residuals
 ##' @examples
 ##' # Assuming you have a binary outcome

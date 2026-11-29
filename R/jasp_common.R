@@ -428,11 +428,11 @@ arrange_jasp_plots = function(plot_list, theme, bw=FALSE){
   if (bw) plot_list =lapply(plot_list, convert_to_grayscale)
   if (is.null(plot_list[["res.dep"]])){
     plot_list[["res.dep"]] = NULL
-    plot = cowplot::plot_grid(plotlist = plot_list)
+    plot = patchwork::wrap_plots(plot_list, ncol=ceiling(sqrt(length(plot_list))))
   } else {
-    top.row =suppressMessages(cowplot::plot_grid(plot_list$histo, plot_list$res.dep,ncol=2))
-    bottom.row =suppressMessages(cowplot::plot_grid(NULL, plot_list$sl, NULL, ncol=3, rel_widths=c(.25, .5, .25)))
-    plot = suppressMessages(cowplot::plot_grid(top.row, bottom.row, nrow=2))
+    top.row =suppressMessages(patchwork::wrap_plots(plot_list$histo, plot_list$res.dep,ncol=2))
+    bottom.row =suppressMessages(patchwork::wrap_plots(patchwork::plot_spacer(), plot_list$sl, patchwork::plot_spacer(), ncol=3, widths=c(.25, .5, .25)))
+    plot = suppressMessages(patchwork::wrap_plots(top.row, bottom.row, nrow=2))
   }
   return(plot)
 }

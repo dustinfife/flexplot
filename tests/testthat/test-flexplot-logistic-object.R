@@ -30,7 +30,7 @@ test_that("native numeric binary outcomes use binomial fitted probabilities", {
   expect_length(p$layers, 2)
   expect_s3_class(p$layers[[1]]$geom, "GeomPoint")
   expect_s3_class(p$layers[[2]]$stat, "StatSmooth")
-  expect_identical(p$layers[[2]]$stat_params$method, "glm")
+  expect_identical(p$layers[[2]]$stat_params$method, stats::glm)
   expect_equal(p$layers[[2]]$stat_params$method.args$family$family, "binomial")
   expect_equal(built$data[[1]]$x, small_logistic$x)
   expect_equal(built$data[[1]]$y, small_logistic$y_numb)

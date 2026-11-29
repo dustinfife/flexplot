@@ -1,5 +1,33 @@
 # flexplot 0.27.0
 
+## Dependency and fitting-method cleanup
+
+* Replace the documentation tidyverse attachment with the packages actually used.
+  Render the article with bookdown HTML, retaining figures, equations, citations
+  and linked navigation; papaja and the former classic-engine markdown dependency
+  are no longer required. Legacy APA front matter remains as an archival source.
+* Narrow unused namespace imports through their roxygen declarations. Runtime
+  dependencies and public signatures remain intact.
+* Resolve supported smoothers explicitly, including MASS::rlm without attaching
+  MASS. Preserve function-valued and caller-local fitting functions. The documented
+  glm method now fits a Gaussian GLM instead of falling back to loess; unknown
+  fitter names produce an explicit error. Existing family and polynomial aliases
+  retain their formulas and statistical defaults.
+
+## Plot composition
+
+* Replace the cowplot dependency with the already imported patchwork for model,
+  diagnostic and JASP plot composition. Preserve panel order, declared relative
+  sizes, spacers and child labels; panel alignment and spacing follow patchwork.
+* Composed results now inherit from `patchwork` as well as ggplot (and retain the
+  existing `flexplot` class where applicable). Printing and `ggsave()` render the
+  composition. Use `patchwork::plot_annotation()` for composition titles, `&` for
+  shared themes and `[[i]]` for child edits; use `patchworkGrob()` for the complete
+  layout rather than treating `ggplot_build()` as a composite inspection API.
+* Keep the jamovi LM diagnostic background styling on the composition so child
+  titles and axis labels remain visible. JASP univariate plot-list initialization
+  also handles ggplot2 4 objects without attempting to replicate an S7 object.
+
 ## jamovi module
 
 * All four analyses now pair their output with clearer controls and descriptions:

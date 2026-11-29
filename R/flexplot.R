@@ -57,7 +57,7 @@
 ##' @param return_data Should flexplot return the dataset? Defaults to No. This is useful if you want to recycle the bin assigments from flexplot. 
 ##' @param ... Other arguments passed to \code{\link[ggplot2]{aes}}
 ##' @author Dustin Fife
-##' @import tibble ggplot2 R6
+##' @import ggplot2
 ##' @export
 ##' @return a ggplot2 object
 ##' @examples
@@ -121,6 +121,8 @@ flexplot = function(formula, data=NULL, related=F,
 		plot.type = c("histogram", "qq", "density", "boxplot", "violin", "line"), 
 		return_data = F, ..., prediction.draw=NULL, prediction.alpha=1){
 
+  method = flexplot_method_specification(method, parent.frame())
+
   if (isTRUE(plot.string)) {
     stop("String-based plotting has been retired; plot.string=TRUE is no longer supported. ",
          "Modify the returned ggplot object directly instead.", call.=FALSE)
@@ -162,7 +164,7 @@ flexplot = function(formula, data=NULL, related=F,
   # Determine whether a magnet plot is appropriate
   use_magnet = is_binary(data[[outcome]]) &&
     check.non.number(data[[axis[1]]]) &&
-    (is.null(method) || method == "logistic")
+    (is.null(method) || identical(method, "logistic"))
 
   # Native categorical dispatch is determined by the observed outcome levels.
   if (!is.numeric(data[[outcome]]) && is_binary(data[[outcome]]) &&

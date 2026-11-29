@@ -118,6 +118,7 @@ test_that("numeric second axes use binned groups within facets", {
 })
 
 test_that("grouped categorical points respect suppression and sampling", {
+  withr::local_seed(123)
 
   p = flexplot(y ~ a + b, data=small, suppress_smooth=TRUE,
                sample=8, raw.data=FALSE, jitter=FALSE)
@@ -258,10 +259,10 @@ test_that("high-cardinality categorical groups preserve order and suppress legen
     expect_equal(nrow(built$data[[1]]), nrow(d))
     expect_false(anyNA(built$data[[1]]$shape))
     expect_no_warning(ggplot2::ggplotGrob(p))
-    legends = cowplot::get_plot_component(p, "guide-box", return_all=TRUE)
+    legends = flexplot_test_legend_boxes(p)
     expect_false(any(vapply(legends, inherits, logical(1), "gtable")))
     hidden = p + ggplot2::theme(legend.position="none")
-    hidden_legends = cowplot::get_plot_component(hidden, "guide-box", return_all=TRUE)
+    hidden_legends = flexplot_test_legend_boxes(hidden)
     expect_false(any(vapply(hidden_legends, inherits, logical(1), "gtable")))
     expect_no_warning(ggplot2::ggplotGrob(hidden))
   }

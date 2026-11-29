@@ -48,7 +48,7 @@ Linear Modeling allows users to both statistically and visually model relationsh
 ---
 - ggplot2
 - flexplot
-- cowplot
+- patchwork
 - ggplot2 
 - MASS 
 - tibble

@@ -48,7 +48,7 @@ Flexplot allows the user to create graphical displays of data, using barcharts a
 ---
 - ggplot2
 - flexplot
-- cowplot
+- patchwork
 - ggplot2 
 - MASS 
 - tibble

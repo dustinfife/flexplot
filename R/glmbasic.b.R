@@ -244,12 +244,9 @@ glmbasicClass = if (requireNamespace('jmvcore')) R6::R6Class(
 			# TRUE			
             mod = lm(formula, data=data)
             theme_set(theme_bw(base_size = 16))            
-            plot = visualize(mod, plot="residuals") + 
-            	theme(panel.background = element_rect(fill = "transparent",colour = NA), 
-					plot.background = element_rect(fill = "white",colour = NA),             	
-            		line = element_blank(), 
-            		text = element_blank(), 
-            		panel.border = element_blank())
+            plot = visualize(mod, plot="residuals") +
+                patchwork::plot_annotation(theme=theme(
+                    plot.background=element_rect(fill="white",colour=NA)))
             print(plot)
             TRUE
             },error=function(error) {

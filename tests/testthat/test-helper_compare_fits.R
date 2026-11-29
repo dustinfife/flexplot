@@ -55,7 +55,7 @@ test_that("get_re works", {
 
 test_that("get_model_n works", {
   expect_equal(get_model_n(lm(weight.loss~therapy.type, data=exercise_data)), 200)
-  expect_equal(get_model_n(rlm(weight.loss~therapy.type, data=exercise_data)), 200)
+  expect_equal(get_model_n(MASS::rlm(weight.loss~therapy.type, data=exercise_data)), 200)
   suppressWarnings(expect_equal(get_model_n(party::cforest(weight.loss~therapy.type, data=exercise_data)), 200))
   expect_equal(get_model_n(randomForest::randomForest(weight.loss~therapy.type, data=exercise_data)), 200)
   expect_equal(get_model_n(rpart::rpart(weight.loss~motivation, data=exercise_data)), 200)

@@ -6,7 +6,7 @@ factor.to.logistic = function(data, outcome, method=NULL, labels=F){
   if (levels_dv != 2) return(data)
   if (labels) return(unique(data[,outcome]))
   if (is.numeric(data[,outcome])) return(data)
-  if (method != "logistic") return(data)
+  if (!identical(method, "logistic")) return(data)
   if (is.factor(data[[outcome]])) data[[outcome]] = droplevels(data[[outcome]])
   # at this point it's categorical, has two levels, but doesn't necessarily have "logistic" as a method  
   
@@ -56,7 +56,7 @@ factor.to.logistic = function(data, outcome, method=NULL, labels=F){
 # }
 
 return_labels_for_logistic_regression = function(data, outcome, method) {
-  if (method != "logistic")                  return(NULL)
+  if (!identical(method, "logistic"))                  return(NULL)
   if (length(unique(data[,outcome]))!=2)     return(NULL)
   if (class(data[,outcome])[1] == "ordered") return(levels(data[,outcome]))
   if (is.numeric(data[,outcome]))            return(sort(unique(data[,outcome])))

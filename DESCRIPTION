@@ -11,8 +11,7 @@ LazyData: true
 Depends:
     stats,
     R (>= 4.1.0)
-Imports: cowplot,
-	MASS,
+Imports: MASS,
 	tibble,
 	withr,
 	dplyr,
@@ -45,8 +44,7 @@ Suggests: jmvcore (>= 0.8.5),
 	jsonlite,
 	yaml,
 	randomForest,
-	markdown,
-	papaja,
-	tidyverse
+	bookdown,
+	rmarkdown
 RoxygenNote: 7.3.2
 VignetteBuilder: knitr

@@ -8,10 +8,12 @@ cor.mat = matrix(c(
   -.1, -.15, .1, 0, 1, 0,
   -.6, -.4, -.3, .3, 0, 1
 ), nrow=6)
-require(tidyverse)
+library(flexplot)
+library(dplyr)
+library(magrittr)
   # set up main effects 
 d = data.frame(MASS::mvrnorm(2667, cor.mat, mu=c(0,0,0,0,0, 0))) %>% 
-  set_names(c("bp_mean", "length_transformation", "sleep", "meditation", "cloudy", "location"))
+  stats::setNames(c("bp_mean", "length_transformation", "sleep", "meditation", "cloudy", "location"))
 d$deaths = exp(1.1*d$bp_mean + 1.1*d$length_transformation - 1.05*d$sleep - 1.2*d$meditation -1.8*d$location) 
 
 # convert variables

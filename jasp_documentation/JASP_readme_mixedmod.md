@@ -53,7 +53,7 @@ Mixed Modeling allows users to both statistically and visually model relationshi
 ---
 - ggplot2
 - flexplot
-- cowplot
+- patchwork
 - ggplot2 
 - MASS 
 - tibble

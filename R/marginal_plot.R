@@ -12,7 +12,7 @@
 #'
 #' @return A graphic with marginal plots
 #' @export
-#' @import patchwork
+#' @importFrom patchwork plot_spacer plot_layout
 #'
 #' @examples
 #' p = flexplot(weight.loss~motivation | gender + rewards, data=exercise_data)
@@ -120,7 +120,7 @@ return_panel_vars = function(formula) {
 #plot = flexplot(weight.loss~health | motivation + muscle.gain, data=exercise_data, method="lm")
 #extract_plot_method(plot)
 # thanks to https://stackoverflow.com/questions/40854225/how-to-identify-the-function-used-by-geom-smooth
-#' @importFrom mgcv gam
+
 extract_plot_method = function(plot) {
   layer.data <- plot$layers[[2]]$layer_data(plot$data)
   layout <- create_layout_flex(plot$facet, plot$coordinates)

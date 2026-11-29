@@ -361,7 +361,7 @@ test_that("primary and ghost curves share categorical and binned line-type encod
     expect_false(p$layers[[3]]$show.legend)
     expect_equal(built$plot$labels$colour, display_group)
     expect_equal(built$plot$labels$linetype, display_group)
-    legends = cowplot::get_plot_component(p, "guide-box", return_all = TRUE)
+    legends = flexplot_test_legend_boxes(p)
     if (inherits(legends, "gtable")) legends = list(legends)
     
     guides = 0L

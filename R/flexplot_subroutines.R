@@ -317,7 +317,7 @@ flexplot_errors = function(variables, data, axis){
 check_error_for_logistic = function(variables, data, method, axis,
                                     use_magnet=FALSE) {
   
-  if (method != "logistic" || length(variables) < 2) {
+  if (!identical(method, "logistic") || length(variables) < 2) {
     return(NULL)
   }
   

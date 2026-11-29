@@ -214,7 +214,7 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
   
   a = theme_it(flexplot(make.formula(encodeColNames(options$dependent), "1"), dataset), options$theme)
   a = a + labs(y="Count", x=options$dependent)
-  plot.list = list(rep(a, times=length(all.variables)))
+  plot.list = list(a)
   plot.list[[1]] = a
   for (i in 2:length(all.variables)){
     p = theme_it(flexplot(make.formula(all.variables[i], "1"), dataset), options$theme)
@@ -230,7 +230,7 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
   } else {
     nc = 3
   }
-  uniplot$plotObject <- cowplot::plot_grid(plotlist= plot.list, ncol=nc)
+  uniplot$plotObject <- patchwork::wrap_plots(plot.list, ncol=nc)
   
   return()
 }

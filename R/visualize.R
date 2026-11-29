@@ -140,7 +140,7 @@ visualize.lm = function(object, plot=c("all", "residuals", "model"), formula = N
       ### if they have more than two variables, also include a added variable plot
       if (length(terms)>1){
         step3b = added.plot(f, data=d,...)+ labs(title="Added Variable Plot")
-        step3 = cowplot::plot_grid(step3, step3b, rel_widths=c(.6, .4))
+        step3 = patchwork::wrap_plots(step3, step3b, ncol=2, widths=c(.6, .4))
         #class(step3) <- c("flexplot", class(step3))
         #return(step3)				
       }
@@ -151,7 +151,7 @@ visualize.lm = function(object, plot=c("all", "residuals", "model"), formula = N
     ### if they have more than two variables, also include a added variable plot
     if (length(terms)>1){
       step3b = added.plot(f, data=d,...)+ labs(title="Added Variable Plot")
-      step3 = cowplot::plot_grid(step3, step3b, rel_widths=c(.6, .4))			
+      step3 = patchwork::wrap_plots(step3, step3b, ncol=2, widths=c(.6, .4))
     }		
     
   }
@@ -388,37 +388,37 @@ arrange.plot  = function(histo, res.dep, sl, step3, plot, terms, numbers){
     plot = step3
   } else if (plot=="residuals"){
     if (length(numbers)>0){
-      top.row =suppressMessages(cowplot::plot_grid(histo, res.dep,ncol=2))
-      bottom.row =suppressMessages(cowplot::plot_grid(NULL, sl, NULL, ncol=3, rel_widths=c(.25, .5, .25)))
-      plot = suppressMessages(cowplot::plot_grid(top.row, bottom.row, nrow=2))			
+      top.row =suppressMessages(patchwork::wrap_plots(histo, res.dep,ncol=2))
+      bottom.row =suppressMessages(patchwork::wrap_plots(patchwork::plot_spacer(), sl, patchwork::plot_spacer(), ncol=3, widths=c(.25, .5, .25)))
+      plot = suppressMessages(patchwork::wrap_plots(top.row, bottom.row, nrow=2))
     } else {
-      plot = suppressMessages(cowplot::plot_grid(histo, sl, ncol=1))
+      plot = suppressMessages(patchwork::wrap_plots(histo, sl, ncol=1))
       class(plot) <- c("flexplot", class(plot))			
     }
   } else {
     if (length(terms)==1){
       if (length(numbers)>0){
-        top.row = suppressMessages(cowplot::plot_grid(step3, histo))
-        bottom.row = suppressMessages(cowplot::plot_grid(res.dep, sl, ncol=2))
+        top.row = suppressMessages(patchwork::wrap_plots(step3, histo, ncol=2))
+        bottom.row = suppressMessages(patchwork::wrap_plots(res.dep, sl, ncol=2))
         heights = c(.5, .5)
       } else {
-        top.row = suppressMessages(cowplot::plot_grid(NULL, step3, NULL, ncol=3, rel_widths=c(.25, .5, .25)))
-        bottom.row = suppressMessages(cowplot::plot_grid(histo, sl, ncol=2))
+        top.row = suppressMessages(patchwork::wrap_plots(patchwork::plot_spacer(), step3, patchwork::plot_spacer(), ncol=3, widths=c(.25, .5, .25)))
+        bottom.row = suppressMessages(patchwork::wrap_plots(histo, sl, ncol=2))
         heights = c(.6, .4)
       }
       
     } else {
       if (length(numbers)>0){
         top.row = step3
-        bottom.row = suppressMessages(cowplot::plot_grid(histo, res.dep, sl, ncol=3))
+        bottom.row = suppressMessages(patchwork::wrap_plots(histo, res.dep, sl, ncol=3))
         heights = c(.7, .3)				
       } else {
         top.row = step3
-        bottom.row = suppressMessages(cowplot::plot_grid(histo, sl, ncol=2))
+        bottom.row = suppressMessages(patchwork::wrap_plots(histo, sl, ncol=2))
         heights = c(.7, .3)								
       }
     }	
-    plot = suppressMessages(cowplot::plot_grid(top.row, bottom.row, nrow=2, rel_heights=heights))
+    plot = suppressMessages(patchwork::wrap_plots(top.row, bottom.row, nrow=2, heights=heights))
   }	
   
   class(plot) <- c("flexplot", class(plot))
