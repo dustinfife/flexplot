@@ -202,7 +202,7 @@ generate_predictions.randomForest = function(model, re, pred.values, pred.type, 
   if (model$type == "classification") {
     prediction = predict(model, newdata=pred.values, type="prob")
     if (ncol(prediction) != 2) {
-      stop("Multicategory forest probabilities are not supported by compare_fits().", call.=FALSE)
+      stop(gettext("Multicategory forest probabilities are not supported by compare_fits()."), call.=FALSE, domain=NA)
     }
     prediction = prediction[, 2]
   } else {
@@ -232,7 +232,7 @@ generate_predictions.rpart = function(model, re, pred.values, pred.type, report.
   prediction = predict(model, newdata=pred.values, type=type)
   if (is.matrix(prediction)) {
     if (ncol(prediction) != 2) {
-      stop("Multicategory tree probabilities are not supported by compare_fits().", call.=FALSE)
+      stop(gettext("Multicategory tree probabilities are not supported by compare_fits()."), call.=FALSE, domain=NA)
     }
     prediction = prediction[, 2]
   }
@@ -534,7 +534,7 @@ compare_fits_marginal = function(models, data, formula, re, pred.type, model_lab
                                  single_model, report.se, num_points=50, reference_data=data, ...) {
   if (length(num_points) != 1 || !is.finite(num_points) || num_points < 2 ||
       num_points != as.integer(num_points)) {
-    stop("num_points must be an integer >= 2.", call.=FALSE)
+    stop(gettext("num_points must be an integer >= 2."), call.=FALSE, domain=NA)
   }
   displayed = all.vars(formula)[-1]
   # No displayed predictors means one marginal estimate, with no axis columns.
@@ -543,7 +543,7 @@ compare_fits_marginal = function(models, data, formula, re, pred.type, model_lab
     # Existing grid generator establishes conditioning/moderator values and levels.
     grid = generate_predictors(data, formula, models[[1]], ...)
     if (!all(displayed %in% names(grid))) {
-      stop("Prediction grid is missing displayed variables.", call.=FALSE)
+      stop(gettext("Prediction grid is missing displayed variables."), call.=FALSE, domain=NA)
     }
     grid = unique(grid[displayed])
   }
@@ -570,7 +570,7 @@ compare_fits_marginal = function(models, data, formula, re, pred.type, model_lab
   for (i in seq_along(models)) {
     model = models[[i]]
     if (report.se && (!inherits(model, "lm") || inherits(model, "rlm"))) {
-      stop("Marginal report.se=TRUE currently supports lm/glm only.", call.=FALSE)
+      stop(gettext("Marginal report.se=TRUE currently supports lm/glm only."), call.=FALSE, domain=NA)
     }
     for (j in seq_len(nrow(grid))) {
       newdata = reference

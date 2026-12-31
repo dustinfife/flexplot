@@ -124,16 +124,15 @@ flexplot = function(formula, data=NULL, related=F,
   method = flexplot_method_specification(method, parent.frame())
 
   if (isTRUE(plot.string)) {
-    stop("String-based plotting has been retired; plot.string=TRUE is no longer supported. ",
-         "Modify the returned ggplot object directly instead.", call.=FALSE)
+    stop(gettext("String-based plotting has been retired; plot.string=TRUE is no longer supported. Modify the returned ggplot object directly instead."), call.=FALSE, domain=NA)
   }
   draw_predictions = !is.null(prediction.draw)
   if (draw_predictions) {
     prediction = flexplot_validate_prediction_draws(prediction,prediction.draw,prediction.alpha,formula)
     draw_outcome = all.vars(formula)[1]
     if (!is.null(data) && !is.numeric(data[[draw_outcome]]) && !is_binary(data[[draw_outcome]]))
-      stop("Prediction draws support numeric or binary outcomes, not association plots.",call.=FALSE)
-    if (related || !is.null(ghost.line)) stop("Prediction draws do not support paired-difference or ghost overlays.",call.=FALSE)
+      stop(gettext("Prediction draws support numeric or binary outcomes, not association plots."), call.=FALSE, domain=NA)
+    if (related || !is.null(ghost.line)) stop(gettext("Prediction draws do not support paired-difference or ghost overlays."), call.=FALSE, domain=NA)
     suppress_smooth = TRUE
   }
   comparison_predictions = isTRUE(attr(prediction, "flexplot_comparison"))
@@ -214,8 +213,7 @@ flexplot = function(formula, data=NULL, related=F,
           break.me=break.me, breaks=breaks, bins=bins, spread=spread, method=method, use_magnet = use_magnet)
   if (plot.type %in% c("boxplot", "violin") && !related &&
       !identical(axis[1], "1") && is.numeric(data[[axis[1]]])) {
-    stop("plot.type='", plot.type, "' requires a categorical x variable; '",
-         axis[1], "' is continuous numeric.", call.=FALSE)
+    stop(gettextf("plot.type='%1$s' requires a categorical x variable; '%2$s' is continuous numeric.", plot.type, axis[1]), call.=FALSE, domain=NA)
   }
   if (!is.null(magnet_x)) {
     # Shared summary preprocessing may sort x by the outcome; native magnets
@@ -270,9 +268,7 @@ flexplot = function(formula, data=NULL, related=F,
       comparison_call = quote(compare_fits(formula=NULL, data=d, model1=model1, model2=model2))
     }
     comparison_call$formula = call("~", formula[[2]], call("|", as.name(axis[1]), panel_formula))
-    stop("Sorry, two-model comparisons don't currently support a second-axis variable ",
-         "(in this case, ", axis[2], "). Try placing it in panels instead:\n\n",
-         paste(deparse(comparison_call, width.cutoff=100L), collapse="\n"), call.=FALSE)
+    stop(gettextf("Sorry, two-model comparisons don't currently support a second-axis variable (in this case, %1$s). Try placing it in panels instead:\n\n%2$s", axis[2], paste(deparse(comparison_call, width.cutoff=100L), collapse="\n")), call.=FALSE, domain=NA)
   }
   if (!comparison_predictions && !draw_predictions && !is.null(prediction) && !use_magnet) {
     num.models = levels(prediction$model)
@@ -293,12 +289,10 @@ flexplot = function(formula, data=NULL, related=F,
 
   if (!is.null(ghost.line) && !is.null(prediction)) {
     if (length(axis) > 1) {
-      stop("Prediction ghost lines with a second-axis grouping variable are not yet supported. ",
-           "Use one primary predictor without a second axis.", call.=FALSE)
+      stop(gettext("Prediction ghost lines with a second-axis grouping variable are not yet supported. Use one primary predictor without a second axis."), call.=FALSE, domain=NA)
     }
     if (is.na(given[1])) {
-      stop("Prediction ghost lines require a conditioning variable to identify reference and destination panels.",
-           call.=FALSE)
+      stop(gettext("Prediction ghost lines require a conditioning variable to identify reference and destination panels."), call.=FALSE, domain=NA)
     }
   }
 

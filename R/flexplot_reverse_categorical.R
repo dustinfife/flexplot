@@ -23,22 +23,17 @@ flexplot_reverse_categorical = function(formula, data, prediction=NULL,
   }
 
   if (!allow_reverse || !is.null(prediction)) {
-    stop("Multinomial probability plots are not yet supported for categorical outcomes ",
-         "with numeric predictors. Axis reversal is only available for descriptive plots, ",
-         "without model predictions or compare_fits().", call.=FALSE)
+    stop(gettext("Multinomial probability plots are not yet supported for categorical outcomes with numeric predictors. Axis reversal is only available for descriptive plots, without model predictions or compare_fits()."), call.=FALSE, domain=NA)
   }
   if (related) {
-    stop("Automatic axis reversal is not supported with related=TRUE.", call.=FALSE)
+    stop(gettext("Automatic axis reversal is not supported with related=TRUE."), call.=FALSE, domain=NA)
   }
   if (!is.symbol(formula[[2]]) || !is.symbol(axis_expr)) {
-    stop("Automatic axis reversal requires a single categorical outcome and a single numeric predictor. ",
-         "Second-axis variables, interactions, and unresolved transformations are not supported.",
-         call.=FALSE)
+    stop(gettext("Automatic axis reversal requires a single categorical outcome and a single numeric predictor. Second-axis variables, interactions, and unresolved transformations are not supported."), call.=FALSE, domain=NA)
   }
   if (conditioned && (!flexplot_additive_conditioning(rhs[[3]]) ||
                       length(all.vars(rhs[[3]])) > 2)) {
-    stop("Automatic axis reversal supports at most two additive conditioning variables.",
-         call.=FALSE)
+    stop(gettext("Automatic axis reversal supports at most two additive conditioning variables."), call.=FALSE, domain=NA)
   }
 
   original_outcome = formula[[2]]
@@ -50,7 +45,6 @@ flexplot_reverse_categorical = function(formula, data, prediction=NULL,
     formula[[3]] = original_outcome
   }
 
-  message("Multinomial probability plots are not yet supported. The axes were reversed ",
-          "to display the numeric predictor's distribution across outcome categories.")
+  message(gettext("Multinomial probability plots are not yet supported. The axes were reversed to display the numeric predictor's distribution across outcome categories."), domain=NA)
   formula
 }

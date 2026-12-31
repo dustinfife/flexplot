@@ -40,7 +40,7 @@ create_logistic_summary = function(data = NULL, group_vars = NULL, outcome_var =
   
   # Validate we have what we need
   if (is.null(data) || is.null(outcome_var)) {
-    stop("Must provide either 'plot' or 'data' + 'outcome_var'")
+    stop(gettext("Must provide either 'plot' or 'data' + 'outcome_var'"), domain=NA)
   }
   
   data %>%
@@ -196,13 +196,7 @@ convert_formula_to_logistic_bins = function(formula, data, x_vals = NULL, n_bins
   if (!is.numeric(x_vals) ||
       is.factor(x_vals) ||
       length(unique(x_vals[!is.na(x_vals)])) < n_bins) {
-    stop(
-      paste0(
-        "logistic_overlay() requires a continuous numeric x-axis variable ",
-        "with at least ", n_bins, " distinct nonmissing values."
-      ),
-      call. = FALSE
-    )
+    stop(gettextf("logistic_overlay() requires a continuous numeric x-axis variable with at least %s distinct nonmissing values.", n_bins), call.=FALSE, domain=NA)
   }
   
   variables_to_group_by = c(axis[2], given)[!is.na(c(axis[2], given))] %>%

@@ -9,7 +9,7 @@ flexplot_distribution_object = function(data, outcome,
       p +
         ggplot2::geom_bar(ggplot2::aes(x=.data[[outcome]])) +
         ggplot2::theme_bw() +
-        ggplot2::labs(x=outcome)
+        ggplot2::labs(x=outcome, y=gettext("count"))
     )
   }
   
@@ -19,7 +19,7 @@ flexplot_distribution_object = function(data, outcome,
         ggplot2::stat_qq(ggplot2::aes(sample=.data[[outcome]])) +
         ggplot2::stat_qq_line(ggplot2::aes(sample=.data[[outcome]])) +
         ggplot2::theme_bw() +
-        ggplot2::labs(x=outcome)
+        ggplot2::labs(x=gettext("Theoretical Quantiles"), y=gettextf("Sample Quantiles of %s", outcome))
     )
   }
   
@@ -28,7 +28,7 @@ flexplot_distribution_object = function(data, outcome,
       p +
         ggplot2::geom_density(ggplot2::aes(x=.data[[outcome]])) +
         ggplot2::theme_bw() +
-        ggplot2::labs(x=outcome)
+        ggplot2::labs(x=outcome, y=gettext("density"))
     )
   }
   
@@ -58,6 +58,6 @@ flexplot_distribution_object = function(data, outcome,
         bins=bins
       ) +
       ggplot2::theme_bw() +
-      ggplot2::labs(x=outcome)
+      ggplot2::labs(x=outcome, y=gettext("count"))
   )
 }

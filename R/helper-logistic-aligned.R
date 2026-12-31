@@ -9,7 +9,7 @@ resolve_binned_var = function(var, data, return.name=FALSE) {
   if (return.name & var %in% names(data)) return(var)
   if (!return.name & var %in% names(data)) return(NA)
   
-  stop(sprintf("Could not resolve '%s' or '%s' in the dataset.", var, binned_name))
+  stop(gettextf("Could not resolve '%1$s' or '%2$s' in the dataset.", var, binned_name), domain=NA)
 }
 
 create_prediction_grid = function(all_model_vars, data, resolution=100) {

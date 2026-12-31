@@ -69,7 +69,7 @@ standardized_differences = function(model1, model2, sigma=TRUE){
   dv2 = extract_data_from_fitted_object(model2)[,1]
 
   if (all(dv1 != dv2)) {
-    stop("It looks like you're trying to compare two models with different outcome variables.")
+    stop(gettext("It looks like you're trying to compare two models with different outcome variables."), domain=NA)
   }
   
   pred1 = predict(model1, type="response")
@@ -94,7 +94,7 @@ check_all_variables_exist_in_data = function(variables, data) {
   
   missing.preds = variables[which(!(variables %in% names(data)))]
   if (length(missing.preds)>0){
-    stop(paste0("One or more of your predictor variables: ", paste0(missing.preds, collapse=","), " are missing. Did you specify the right dataset and spell the variables correctly?"))
+    stop(gettextf("One or more of your predictor variables: %s are missing. Did you specify the right dataset and spell the variables correctly?", paste0(missing.preds, collapse=",")), domain=NA)
   }
   return(NULL)
 }  
@@ -146,7 +146,7 @@ extract_data_from_fitted_object = function(object) {
     return(eval(cl$data, envir = env))
   }
   
-  stop("extract_data_from_fitted_object: could not recover the original data from this model.")
+  stop(gettext("extract_data_from_fitted_object: could not recover the original data from this model."), domain=NA)
 }
 
 
@@ -272,12 +272,12 @@ test_same_class = function(model1, model2) {
   if (class(model1)[1] != "lmerMod" & class(model2)[1] != "lmerMod") return(NULL)
   
   # if one, but not both are lme4
-  if (class(model1)[1] != class(model2)[1]) stop("It looks like you're trying to compare two models that are not both lme4 models. I can't do that! Sorry! \n\n Maybe you should go binge Netflix.")
+  if (class(model1)[1] != class(model2)[1]) stop(gettext("It looks like you're trying to compare two models that are not both lme4 models. I can't do that! Sorry! \n\n Maybe you should go binge Netflix."), domain=NA)
   
   # if they have different random terms
   re_one = extract_random_term(model1)
   re_two = extract_random_term(model2)
-  if (re_one != re_two) stop("Whoa there, tiger. You can't have different random effects for the two models.")
+  if (re_one != re_two) stop(gettext("Whoa there, tiger. You can't have different random effects for the two models."), domain=NA)
 }
 
 
@@ -314,7 +314,7 @@ match_jitter_categorical = function(x){
   else if (!x[1])
     return(c(0,0))
   else
-    stop("something's wrong with how you specified jittering.")
+    stop(gettext("something's wrong with how you specified jittering."), domain=NA)
 }
 
 #match_jitter_categorical(.2)
@@ -354,6 +354,6 @@ fif <- function(what, where=".", in_files="\\.[Rr]$", recursive = TRUE,
     
   }
   
-  if (!found) message("(No results found)")
+  if (!found) message(gettext("(No results found)"), domain=NA)
   
 }

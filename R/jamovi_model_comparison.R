@@ -10,10 +10,9 @@ jamovi_lm_formula = function(options, data, second=FALSE) {
 
 jamovi_glm_fit = function(formula, data, label) {
   model = tryCatch(stats::lm(formula, data=data, na.action=stats::na.fail),
-                   error=function(error) stop(label, ": ", conditionMessage(error), call.=FALSE))
+                   error=function(error) stop(paste0(c(label, ": ", conditionMessage(error)), collapse=""), call.=FALSE, domain=NA))
   if (model$rank < length(stats::coef(model)) || stats::df.residual(model) <= 0L) {
-    stop(label, " is not estimable. Check redundant terms, empty factor combinations, ",
-         "and the number of complete observations.", call.=FALSE)
+    stop(gettextf("%s is not estimable. Check redundant terms, empty factor combinations, and the number of complete observations.", label), call.=FALSE, domain=NA)
   }
   model
 }
@@ -77,7 +76,7 @@ jamovi_glm_comparison_table = function(table, state, includeP=FALSE) {
 }
 
 jamovi_glm_comparison_plot = function(state) {
-  if (!is.null(state$plotError)) stop(state$plotError,call.=FALSE)
+  if (!is.null(state$plotError)) stop(state$plotError,call.=FALSE,domain=NA)
   model1 = state$model1
   model2 = state$model2
   roles = flexplot_axis_given(state$formula)

@@ -115,7 +115,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
 .linmod_model_plot <- function(jaspResults, options, ready) {
   
   ### create plot options
-  modelplot <- createJaspPlot(title = "Plot of the Statistical Model",  width = 900, height = 500)
+  modelplot <- createJaspPlot(title = gettext("Plot of the Statistical Model"),  width = 900, height = 500)
   
   ### what options should change the flexplot?
   modelplot$dependOn(c("variables", "residuals", "model", "dependent", "interactions", "bw"))
@@ -137,7 +137,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
 .linmod_univariate_plot <- function(jaspResults, options, ready, dataset) {
   
   ### create plot options
-  uniplot <- createJaspPlot(title = "Univariate Plots",  width = 900, height = 500)
+  uniplot <- createJaspPlot(title = gettext("Univariate Plots"),  width = 900, height = 500)
   
   ### what options should change the flexplot?
   uniplot$dependOn(c("dependent", "variables", "theme", "univariate", "bw"))
@@ -152,12 +152,12 @@ linmod_jasp<- function(jaspResults, dataset, options) {
   all.variables = c((options$dependent), (options$variables))
   
   a = theme_it(flexplot(make.formula((options$dependent), "1"), dataset), options$theme)
-  a = a + labs(y="Count", x=options$dependent)
+  a = a + labs(y=gettext("Count"), x=options$dependent)
   plot.list = list(a)
   plot.list[[1]] = a
   for (i in 2:length(all.variables)){
     p = theme_it(flexplot(make.formula((options$variables[i-1]), "1"), dataset), options$theme)
-    p = p + labs(y="Count", x=options$variables[i-1])
+    p = p + labs(y=gettext("Count"), x=options$variables[i-1])
     plot.list[[i]] = p
   }
   
@@ -176,7 +176,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
 .linmod_avp_plot <- function(jaspResults, options, ready) {
 
   ### create plot options
-  addedplot <- createJaspPlot(title = "Added Variable Plot",  width = 900, height = 500)
+  addedplot <- createJaspPlot(title = gettext("Added Variable Plot"),  width = 900, height = 500)
   
   ### what options should change the flexplot?
   addedplot$dependOn(c("variables", "residuals", "model", "dependent", "avp", "interactions", "bw"))
@@ -197,7 +197,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
 .linmod_residual_plot <- function(jaspResults, options, ready) {
   
   ### create plot options
-  residualplot <- createJaspPlot(title = "Diagnostic Plots",  width = 800, height = 500)
+  residualplot <- createJaspPlot(title = gettext("Diagnostic Plots"),  width = 800, height = 500)
   
   ### what options should change the flexplot?
   residualplot$dependOn(c("variables", "residuals", "model", "dependent", "interactions", "bw"))
@@ -353,7 +353,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
     
     if (inherits(est, "try-error")) {
       errorMessage = as.character(est)
-      jaspBase::.quitAnalysis("It looks like one of your coefficients is NA. Did you include a predictor with no variability?")
+      jaspBase::.quitAnalysis(gettext("It looks like one of your coefficients is NA. Did you include a predictor with no variability?"))
       return()
     }
     
@@ -370,7 +370,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
 }
 
 .create_linmod_table_means <- function(jaspResults, options, ready) {
-  linmod_table_means <- createJaspTable(title = "Means of Categorical Variables")
+  linmod_table_means <- createJaspTable(title = gettext("Means of Categorical Variables"))
   
   ### which options are required
   linmod_table_means$dependOn(c("dependent", "variables", "ci", "interactions", "means", "diff", "sl", "modinf"))
@@ -379,13 +379,13 @@ linmod_jasp<- function(jaspResults, dataset, options) {
   linmod_table_means$addCitation("Fife, D. A. (2019). Flexplot: graphically-based data analysis. https://doi.org/10.31234/osf.io/kh9c3 [Computer software].")
   
   ### build the table structure
-  linmod_table_means$addColumnInfo(name = "var",      title = "Variable",   type = "string", combine = TRUE)
-  linmod_table_means$addColumnInfo(name = "levels",    title = "Level",       type = "string", combine = TRUE)	
-  linmod_table_means$addColumnInfo(name = "est",      title = "Estimate",    type = "number", format = "dp:2", combine = TRUE)	
+  linmod_table_means$addColumnInfo(name = "var",      title = gettext("Variable"),   type = "string", combine = TRUE)
+  linmod_table_means$addColumnInfo(name = "levels",    title = gettext("Level"),       type = "string", combine = TRUE)
+  linmod_table_means$addColumnInfo(name = "est",      title = gettext("Estimate"),    type = "number", format = "dp:2", combine = TRUE)
   
   if (options$ci){
-    linmod_table_means$addColumnInfo(name = "lwr",      title = "Lower",       type = "number", format = "dp:2", combine = TRUE, overtitle = "95% Confidence Interval")
-    linmod_table_means$addColumnInfo(name = "upr",      title = "Upper",       type = "number", format = "dp:2", combine = TRUE, overtitle = "95% Confidence Interval")
+    linmod_table_means$addColumnInfo(name = "lwr",      title = gettext("Lower"),       type = "number", format = "dp:2", combine = TRUE, overtitle = gettextf("95%% Confidence Interval"))
+    linmod_table_means$addColumnInfo(name = "upr",      title = gettext("Upper"),       type = "number", format = "dp:2", combine = TRUE, overtitle = gettextf("95%% Confidence Interval"))
   }
 
   
@@ -413,7 +413,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
 }
 
 .create_linmod_table_differences <- function(jaspResults, options, ready) {
-  linmod_table_differences <- createJaspTable(title = "Mean Differences Between Groups")
+  linmod_table_differences <- createJaspTable(title = gettext("Mean Differences Between Groups"))
   
   ### which options are required
   linmod_table_differences$dependOn(c("dependent", "variables", "ci", "interactions", "means", "diff", "sl", "modinf"))
@@ -422,16 +422,16 @@ linmod_jasp<- function(jaspResults, dataset, options) {
   linmod_table_differences$addCitation("Fife, D. A. (2019). Flexplot: graphically-based data analysis. https://doi.org/10.31234/osf.io/kh9c3 [Computer software].")
   
   ### build the table structure
-  linmod_table_differences$addColumnInfo(name = "var",      title = "Variable",   type = "string", combine = TRUE)
-  linmod_table_differences$addColumnInfo(name = "comparison",    title = "Comparison",       type = "string", combine = TRUE)	
-  linmod_table_differences$addColumnInfo(name = "diff",      title = "Difference",    type = "number", format = "dp:2", combine = TRUE)	
+  linmod_table_differences$addColumnInfo(name = "var",      title = gettext("Variable"),   type = "string", combine = TRUE)
+  linmod_table_differences$addColumnInfo(name = "comparison",    title = gettext("Comparison"),       type = "string", combine = TRUE)
+  linmod_table_differences$addColumnInfo(name = "diff",      title = gettext("Difference"),    type = "number", format = "dp:2", combine = TRUE)
   
   if (options$ci){
-    linmod_table_differences$addColumnInfo(name = "lwr",      title = "Lower",       type = "number", format = "dp:2", combine = TRUE, overtitle = "95% Confidence Interval")
-    linmod_table_differences$addColumnInfo(name = "upr",      title = "Upper",       type = "number", format = "dp:2", combine = TRUE, overtitle = "95% Confidence Interval")
+    linmod_table_differences$addColumnInfo(name = "lwr",      title = gettext("Lower"),       type = "number", format = "dp:2", combine = TRUE, overtitle = gettextf("95%% Confidence Interval"))
+    linmod_table_differences$addColumnInfo(name = "upr",      title = gettext("Upper"),       type = "number", format = "dp:2", combine = TRUE, overtitle = gettextf("95%% Confidence Interval"))
   }
   
-  linmod_table_differences$addColumnInfo(name = "cohensd",      title = "Cohen's d",    type = "number", format = "dp:2", combine = TRUE)	
+  linmod_table_differences$addColumnInfo(name = "cohensd",      title = gettext("Cohen's d"),    type = "number", format = "dp:2", combine = TRUE)
   
   ### add message about what type of interval was used
   message <- paste0("")
@@ -455,7 +455,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
 }
 
 .create_linmod_table_slopes <- function(jaspResults, options, ready) {
-  linmod_table_slopes <- createJaspTable(title = "Regression Slopes and Intercept")
+  linmod_table_slopes <- createJaspTable(title = gettext("Regression Slopes and Intercept"))
   
   ### which options are required
   linmod_table_slopes$dependOn(c("dependent", "variables", "ci", "interactions", "means", "diff", "sl", "modinf", "linetype"))
@@ -464,24 +464,23 @@ linmod_jasp<- function(jaspResults, dataset, options) {
   linmod_table_slopes$addCitation("Fife, D. A. (2019). Flexplot: graphically-based data analysis. https://doi.org/10.31234/osf.io/kh9c3 [Computer software].")
   
   ### build the table structure
-  linmod_table_slopes$addColumnInfo(name = "var",      title = "Variables",   type = "string", combine = TRUE)
-  linmod_table_slopes$addColumnInfo(name = "val",    title = "Value",       type = "number", format = "dp:2", combine = TRUE)	
+  linmod_table_slopes$addColumnInfo(name = "var",      title = gettext("Variables"),   type = "string", combine = TRUE)
+  linmod_table_slopes$addColumnInfo(name = "val",    title = gettext("Value"),       type = "number", format = "dp:2", combine = TRUE)
   
   if (options$ci){
-    linmod_table_slopes$addColumnInfo(name = "lwr",      title = "Lower",       type = "number", format = "dp:2", combine = TRUE, overtitle = "95% Confidence Interval")
-    linmod_table_slopes$addColumnInfo(name = "upr",      title = "Upper",       type = "number", format = "dp:2", combine = TRUE, overtitle = "95% Confidence Interval")
+    linmod_table_slopes$addColumnInfo(name = "lwr",      title = gettext("Lower"),       type = "number", format = "dp:2", combine = TRUE, overtitle = gettextf("95%% Confidence Interval"))
+    linmod_table_slopes$addColumnInfo(name = "upr",      title = gettext("Upper"),       type = "number", format = "dp:2", combine = TRUE, overtitle = gettextf("95%% Confidence Interval"))
   }
   
-  linmod_table_slopes$addColumnInfo(name = "std",    title = "Standardized Slope (\u03B2)",       type = "number", format = "dp:2", combine = TRUE)	
+  linmod_table_slopes$addColumnInfo(name = "std",    title = gettext("Standardized Slope (\u03B2)"),       type = "number", format = "dp:2", combine = TRUE)
   
   if (options$ci){
-    linmod_table_slopes$addColumnInfo(name = "slwr",      title = "Lower \u03B2",       type = "number", format = "dp:2", combine = TRUE, overtitle = "95% Confidence Interval")
-    linmod_table_slopes$addColumnInfo(name = "supr",      title = "Upper \u03B2",       type = "number", format = "dp:2", combine = TRUE, overtitle = "95% Confidence Interval")
+    linmod_table_slopes$addColumnInfo(name = "slwr",      title = gettext("Lower \u03B2"),       type = "number", format = "dp:2", combine = TRUE, overtitle = gettextf("95%% Confidence Interval"))
+    linmod_table_slopes$addColumnInfo(name = "supr",      title = gettext("Upper \u03B2"),       type = "number", format = "dp:2", combine = TRUE, overtitle = gettextf("95%% Confidence Interval"))
   }
   
   ### add message about what type of interval was used
-  message <- paste0("Confidence intervals computed 95% Confidence Intervals.")
-  message = paste0(message, "\n All estimates are conditional estimates.")
+  message <- gettextf("Confidence intervals are 95%% confidence intervals.\nAll estimates are conditional estimates.")
   linmod_table_slopes$addFootnote(message)  
   linmod_table_slopes$showSpecifiedColumnsOnly <- TRUE
   ### store the table structure
@@ -502,7 +501,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
 }
 
 .create_linmod_table_modcomp <- function(jaspResults, options, ready) {
-  linmod_table_modcomp <- createJaspTable(title = "Model Comparisons (Estimating the Effect of Removing Terms)")
+  linmod_table_modcomp <- createJaspTable(title = gettext("Model Comparisons (Estimating the Effect of Removing Terms)"))
   
   ### which options are required
   linmod_table_modcomp$dependOn(c("dependent", "variables", "ci", "interactions", 
@@ -512,28 +511,26 @@ linmod_jasp<- function(jaspResults, dataset, options) {
   linmod_table_modcomp$addCitation("Fife, D. A. (2019). Flexplot: graphically-based data analysis. https://doi.org/10.31234/osf.io/kh9c3 [Computer software].")
   
   ### build the table structure
-  linmod_table_modcomp$addColumnInfo(name = "terms",      title = "Term",   type = "string", combine = TRUE)
-  linmod_table_modcomp$addColumnInfo(name = "rsq",    title = "Semi-partial R Squared",       type = "number", format = "dp:2", combine = TRUE)	
-  linmod_table_modcomp$addColumnInfo(name = "bayes",      title = "Semi-partial Bayes Factor", type = "number", combine = TRUE)
-  linmod_table_modcomp$addColumnInfo(name = "bayesinv",      title = "Inverted Bayes Factor", type = "number", combine = TRUE)
+  linmod_table_modcomp$addColumnInfo(name = "terms",      title = gettext("Term"),   type = "string", combine = TRUE)
+  linmod_table_modcomp$addColumnInfo(name = "rsq",    title = gettext("Semi-partial R Squared"),       type = "number", format = "dp:2", combine = TRUE)
+  linmod_table_modcomp$addColumnInfo(name = "bayes",      title = gettext("Semi-partial Bayes Factor"), type = "number", combine = TRUE)
+  linmod_table_modcomp$addColumnInfo(name = "bayesinv",      title = gettext("Inverted Bayes Factor"), type = "number", combine = TRUE)
   
   ### add p-values
   if (options$pval){
-    linmod_table_modcomp$addColumnInfo(name = "teststat",      title = "Test Statistic",       type = "string", overtitle = "Statistical Significance")
-    linmod_table_modcomp$addColumnInfo(name = "statval",      title = "Value",       type = "number", format = "dp:2", combine = TRUE, overtitle = "Statistical Significance")
-    linmod_table_modcomp$addColumnInfo(name = "df_num",      title = "df (spent)", type = "string", overtitle = "Statistical Significance")
-    linmod_table_modcomp$addColumnInfo(name = "df_denom",      title = "df (remaining)", combine = TRUE, type = "string", overtitle = "Statistical Significance")
-    linmod_table_modcomp$addColumnInfo(name = "p",      title = "p-value",      type = "number", format = "dp:3", combine = TRUE, overtitle = "Statistical Significance")
+    linmod_table_modcomp$addColumnInfo(name = "teststat",      title = gettext("Test Statistic"),       type = "string", overtitle = gettext("Statistical Significance"))
+    linmod_table_modcomp$addColumnInfo(name = "statval",      title = gettext("Value"),       type = "number", format = "dp:2", combine = TRUE, overtitle = gettext("Statistical Significance"))
+    linmod_table_modcomp$addColumnInfo(name = "df_num",      title = gettext("df (spent)"), type = "string", overtitle = gettext("Statistical Significance"))
+    linmod_table_modcomp$addColumnInfo(name = "df_denom",      title = gettext("df (remaining)"), combine = TRUE, type = "string", overtitle = gettext("Statistical Significance"))
+    linmod_table_modcomp$addColumnInfo(name = "p",      title = gettext("p-value"),      type = "number", format = "dp:3", combine = TRUE, overtitle = gettext("Statistical Significance"))
   }
   
   
   
-  message = paste0("Semi-partials indicate the effect of removing that particular term from the model. ",
-                   "Bayes factors are computed using the BIC.")
-  if (length(options$interactions)>0){
-    message = paste0(message, "\n 
-                     Main effect estimates of r squared and BF have been suppressed because there is an interaction in the model.")
-  }
+  message = if (length(options$interactions)>0)
+    gettext("Semi-partials indicate the effect of removing that particular term from the model. Bayes factors are computed using the BIC.\nWhen interactions are present, main-effect R squared and Bayes factor estimates are suppressed.")
+  else
+    gettext("Semi-partials indicate the effect of removing that particular term from the model. Bayes factors are computed using the BIC.")
   linmod_table_modcomp$addFootnote(message)  
   linmod_table_modcomp$showSpecifiedColumnsOnly <- TRUE
   
@@ -648,6 +645,7 @@ linmod_jasp<- function(jaspResults, dataset, options) {
       }
     }
   }
+  tabdat$terms[1] = .jaspBaselineLabel(tabdat$terms[1])
   linmod_table_modcomp$setData(tabdat)
   
   
@@ -660,8 +658,8 @@ linmod_jasp<- function(jaspResults, dataset, options) {
 .check_linmod_error = function(dataset, options){
   
   # check length of variables
-  if ((options$dependent == "" & length(options$paneledVars)>0) | (options$dependent == "" & length(options$variables)>0)) .quitAnalysis("You must specify a dependent variable to view a graphic")
-  if (options$dependent != "" & length(options$paneledVars)>0) .quitAnalysis("You must have at least one independent variable to do paneling")
+  if ((options$dependent == "" & length(options$paneledVars)>0) | (options$dependent == "" & length(options$variables)>0)) .quitAnalysis(gettext("You must specify a dependent variable to view a graphic"))
+  if (options$dependent != "" & length(options$paneledVars)>0) .quitAnalysis(gettext("You must have at least one independent variable to do paneling"))
   
 }
 

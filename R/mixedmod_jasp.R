@@ -70,7 +70,7 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
 
 # table functions ---------------------------------------------------------
 .create_mixedmod_random <- function(jaspResults, options, ready) {
-  mixedmod_table_random <- createJaspTable(title = "Variability of Random Effects")
+  mixedmod_table_random <- createJaspTable(title = gettext("Variability of Random Effects"))
   
   ### which options are required
   mixedmod_table_random$dependOn(c("variables", "dependent", "rvariables", "fixeff", "randeff2", "interactions"))
@@ -79,9 +79,9 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
   mixedmod_table_random$addCitation("Fife, D. A. (2019). Flexplot: graphically-based data analysis. https://doi.org/10.31234/osf.io/kh9c3 [Computer software].")
   
   ### build the table structure
-  mixedmod_table_random$addColumnInfo(name = "source",      title = "Source",   type = "string")
-  mixedmod_table_random$addColumnInfo(name = "param",    title = "Parameter",       type = "string")		
-  mixedmod_table_random$addColumnInfo(name = "std",    title = "Standard Deviation",       type = "number", format = "dp:2")		
+  mixedmod_table_random$addColumnInfo(name = "source",      title = gettext("Source"),   type = "string")
+  mixedmod_table_random$addColumnInfo(name = "param",    title = gettext("Parameter"),       type = "string")
+  mixedmod_table_random$addColumnInfo(name = "std",    title = gettext("Standard Deviation"),       type = "number", format = "dp:2")
   
   ### store the table structure
   jaspResults[["mixedmod_table_random"]] <- mixedmod_table_random
@@ -114,7 +114,7 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
   
   ### output results
   tabdat = list(
-    source = c(decodeColNames(random.name), source.filler, "Residual"),
+    source = c(decodeColNames(random.name), source.filler, gettext("Residual")),
     param = c(params[1], decodeColNames(params[-1]), ""),
     std = c(stddevs.random, stddev.resid)
   )
@@ -124,7 +124,7 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
 }
 
 .create_mixedmod_fixed <- function(jaspResults, options, ready) {
-  mixedmod_table_fixed <- createJaspTable(title = "Fixed Effects")
+  mixedmod_table_fixed <- createJaspTable(title = gettext("Fixed Effects"))
   
   ### which options are required
   mixedmod_table_fixed$dependOn(c("variables", "dependent", "rvariables", "fixeff", "randeff2", "interactions"))
@@ -133,10 +133,10 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
   mixedmod_table_fixed$addCitation("Fife, D. A. (2019). Flexplot: graphically-based data analysis. https://doi.org/10.31234/osf.io/kh9c3 [Computer software].")
   
   ### build the table structure
-  mixedmod_table_fixed$addColumnInfo(name = "var",      title = "Variable",   type = "string", combine = TRUE)
-  mixedmod_table_fixed$addColumnInfo(name = "est",    title = "Estimate",       type = "number", format = "dp:2", combine = TRUE)		
-  mixedmod_table_fixed$addColumnInfo(name = "sterr",    title = "Standard Error",       type = "number", format = "dp:2", combine = TRUE)		
-  mixedmod_table_fixed$addColumnInfo(name = "t",      title = "t-statistic",    type = "number", format = "dp:2", combine = TRUE)	
+  mixedmod_table_fixed$addColumnInfo(name = "var",      title = gettext("Variable"),   type = "string", combine = TRUE)
+  mixedmod_table_fixed$addColumnInfo(name = "est",    title = gettext("Estimate"),       type = "number", format = "dp:2", combine = TRUE)
+  mixedmod_table_fixed$addColumnInfo(name = "sterr",    title = gettext("Standard Error"),       type = "number", format = "dp:2", combine = TRUE)
+  mixedmod_table_fixed$addColumnInfo(name = "t",      title = gettext("t-statistic"),    type = "number", format = "dp:2", combine = TRUE)
   
   ### store the table structure
   jaspResults[["mixedmod_table_fixed"]] <- mixedmod_table_fixed
@@ -177,7 +177,7 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
 .mixedmod_model_plot <- function(jaspResults, options, ready) {
   
   ### create plot options
-  modelplot <- createJaspPlot(title = "Plot of the Statistical Model",  width = 900, height = 500)
+  modelplot <- createJaspPlot(title = gettext("Plot of the Statistical Model"),  width = 900, height = 500)
   
   ### what options should change the flexplot?
   modelplot$dependOn(c("variables", "model", "dependent", "theme"))
@@ -198,7 +198,7 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
 .mixedmod_univariate_plot <- function(jaspResults, options, ready, dataset) {
   
   ### create plot options
-  uniplot <- createJaspPlot(title = "Univariate Plots",  width = 900, height = 500)
+  uniplot <- createJaspPlot(title = gettext("Univariate Plots"),  width = 900, height = 500)
   
   ### what options should change the flexplot?
   uniplot$dependOn(c("dependent", "variables", "theme", "univariates"))
@@ -213,12 +213,12 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
   all.variables = c(encodeColNames(options$dependent), encodeColNames(options$variables))
   
   a = theme_it(flexplot(make.formula(encodeColNames(options$dependent), "1"), dataset), options$theme)
-  a = a + labs(y="Count", x=options$dependent)
+  a = a + labs(y=gettext("Count"), x=options$dependent)
   plot.list = list(a)
   plot.list[[1]] = a
   for (i in 2:length(all.variables)){
     p = theme_it(flexplot(make.formula(all.variables[i], "1"), dataset), options$theme)
-    p = p + labs(y="Count", x=decodeColNames(all.variables)[i])
+    p = p + labs(y=gettext("Count"), x=decodeColNames(all.variables)[i])
     plot.list[[i]] = p
   }
 
@@ -238,7 +238,7 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
 .mixedmod_residual_plot <- function(jaspResults, options, ready) {
   
   ### create plot options
-  residualplot <- createJaspPlot(title = "Diagnostic Plots",  width = 800, height = 500)
+  residualplot <- createJaspPlot(title = gettext("Diagnostic Plots"),  width = 800, height = 500)
   
   ### what options should change the flexplot?
   residualplot$dependOn(c("variables", "residuals", "model", "dependent", "interactions"))
@@ -316,8 +316,8 @@ mixedmod_jasp<- function(jaspResults, dataset, options) {
 .check_mixedmod_error = function(dataset, options){
   
   # check length of variables
-  if ((options$dependent == "" & length(options$paneledVars)>0) | (options$dependent == "" & length(options$variables)>0)) .quitAnalysis("You must specify a dependent variable to view a graphic")
-  if (options$dependent != "" & length(options$paneledVars)>0) .quitAnalysis("You must have at least one independent variable to do paneling")
+  if ((options$dependent == "" & length(options$paneledVars)>0) | (options$dependent == "" & length(options$variables)>0)) .quitAnalysis(gettext("You must specify a dependent variable to view a graphic"))
+  if (options$dependent != "" & length(options$paneledVars)>0) .quitAnalysis(gettext("You must have at least one independent variable to do paneling"))
   
 }
 

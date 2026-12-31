@@ -1,0 +1,1573 @@
+# Swedish messages for the JASP integration in flexplot.
+# The other R/Jamovi entrypoints retain English fallback where untranslated.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: flexplot 0.27.0\n"
+"Report-Msgid-Bugs-To: https://github.com/dustinfife/flexplot/issues\n"
+"POT-Creation-Date: 2026-12-31 20:19\n"
+"PO-Revision-Date: 2026-12-31 19:48+0000\n"
+"Last-Translator: Daniel Nylander\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Binned observations currently require binomial GLMs."
+msgstr ""
+"Intervallindelade observationer kräver för närvarande binomiala "
+"generaliserade linjära modeller (GLM)."
+
+msgid ""
+"Binned observations require individual binary outcomes, not proportions or "
+"trial counts."
+msgstr ""
+"Intervallindelade observationer kräver enskilda binära utfall, inte andelar "
+"eller antal försök."
+
+msgid "Compared binomial models use different success coding."
+msgstr "De jämförda binomiala modellerna har olika kodning av lyckade utfall."
+
+msgid "Observed prediction rows do not identify the eligible observations."
+msgstr ""
+"Raderna för observerade prediktioner identifierar inte de observationer som "
+"kan användas."
+
+msgid "Compared models do not share the same observed prediction groups."
+msgstr "De jämförda modellerna har inte samma observerade prediktionsgrupper."
+
+msgid ""
+"Cannot inspect the fitted response expression for %1$s (%2$s); its response "
+"scale cannot be verified."
+msgstr ""
+"Det går inte att granska det anpassade utfallsuttrycket för %1$s (%2$s). "
+"Utfallets skala kan därför inte verifieras."
+
+msgid ""
+"Transformed model responses are unsupported in compare_fits(): %1$s uses "
+"response '%2$s'. Predictions may be on a different scale from the plotted "
+"outcome. Use models with the same untransformed response variable."
+msgstr ""
+"Transformerade modellutfall stöds inte i compare_fits(): %1$s använder "
+"utfallet '%2$s'. Prediktionerna kan ligga på en annan skala än det visade "
+"utfallet. Använd modeller med samma otransformerade utfallsvariabel."
+
+msgid ""
+"Cannot recover model variables for class '%s'. A compatible model/formula "
+"adapter is required."
+msgstr ""
+"Det går inte att återskapa modellvariabler för klassen '%s'. En kompatibel "
+"adapter för modellen eller formeln krävs."
+
+msgid "Cannot identify the random forest estimation rows."
+msgstr ""
+"Det går inte att identifiera raderna som användes för att skatta den "
+"slumpmässiga skogen."
+
+msgid ""
+"Cannot reliably identify estimation observations for model class '%s'. "
+"Supply a model with a recoverable model frame."
+msgstr ""
+"Det går inte att tillförlitligt identifiera skattningsobservationer för "
+"modellklassen '%s'. Ange en modell vars modellram kan återskapas."
+
+msgid ""
+"Compared binomial models use different success coding: model%1$s uses levels"
+" [%2$s], whereas model%3$s uses [%4$s]. The first level is failure; the "
+"remaining level is success. Refit both models using the same outcome level "
+"order and success event."
+msgstr ""
+"De jämförda binomiala modellerna har olika kodning av lyckade utfall: "
+"model%1$s använder nivåerna [%2$s], medan model%3$s använder [%4$s]. Den "
+"första nivån är ett misslyckat utfall och övriga nivåer är lyckade utfall. "
+"Anpassa båda modellerna på nytt med samma ordning för utfallsnivåerna och "
+"samma händelse som lyckat utfall."
+
+msgid ""
+"Binomial outcome coding for '%1$s' in 'data' does not match model%2$s. "
+"Fitted outcome levels are [%3$s] (success: %4$s), but supplied data uses "
+"[%5$s]. Restore the fitted outcome level order in data, or refit both models"
+" with the desired coding. Changing only the ordered-factor attribute is "
+"allowed."
+msgstr ""
+"Kodningen av det binomiala utfallet för '%1$s' i 'data' stämmer inte överens"
+" med model%2$s. Utfallsnivåerna vid anpassningen är [%3$s] (lyckat utfall: "
+"%4$s), men angivna data använder [%5$s]. Återställ nivåordningen från "
+"anpassningen i data, eller anpassa båda modellerna på nytt med önskad "
+"kodning. Det är tillåtet att enbart ändra attributet för ordnad faktor."
+
+msgid "Cannot identify unique estimation observations for this model."
+msgstr ""
+"Det går inte att entydigt identifiera observationerna som användes för att "
+"skatta den här modellen."
+
+msgid ""
+"Cannot verify observation identities against the model's estimation data."
+msgstr ""
+"Det går inte att verifiera observationernas identiteter mot modellens "
+"skattningsdata."
+
+msgid ""
+"Cannot align model observations with 'data': row identities or values "
+"differ. Supply the original observations with their original row names."
+msgstr ""
+"Det går inte att matcha modellens observationer med 'data': radernas "
+"identiteter eller värden skiljer sig åt. Ange de ursprungliga "
+"observationerna med deras ursprungliga radnamn."
+
+msgid "Variables missing from 'data': %s"
+msgstr "Variabler som saknas i 'data': %s"
+
+msgid "The models have no common eligible estimation observations in 'data'."
+msgstr ""
+"Modellerna har inga gemensamma observationer i 'data' som kan användas vid "
+"skattningen."
+
+msgid ""
+"Averaging predicted category labels is unsupported. Use a model/prediction "
+"type that returns numeric responses or binary probabilities."
+msgstr ""
+"Det går inte att beräkna medelvärdet av predikterade kategorietiketter. "
+"Använd en modell eller prediktionstyp som returnerar numeriska utfall eller "
+"binära sannolikheter."
+
+msgid ""
+"The prediction method must return one finite numeric prediction per "
+"observation."
+msgstr ""
+"Prediktionsmetoden måste returnera en ändlig numerisk prediktion per "
+"observation."
+
+msgid ""
+"The model's prediction method did not return scalar 'prediction' and 'model'"
+" columns."
+msgstr ""
+"Modellens prediktionsmetod returnerade inte kolumnerna 'prediction' och "
+"'model' med skalära värden."
+
+msgid ""
+"Prediction row identities do not match the supplied observations; refusing "
+"to reorder rows."
+msgstr ""
+"Prediktionsradernas identiteter matchar inte de angivna observationerna. "
+"Raderna kommer inte att sorteras om."
+
+msgid ""
+"Predictions do not align with the supplied observations; refusing to recycle"
+" rows."
+msgstr ""
+"Prediktionerna matchar inte de angivna observationerna. Raderna kommer inte "
+"att återanvändas."
+
+msgid ""
+"report.se=TRUE is supported for lm and glm response/link predictions only."
+msgstr ""
+"report.se=TRUE stöds endast för prediktioner på utfalls- eller länkskalan "
+"med lm och glm."
+
+msgid "prediction_method must be \"marginal\", \"observed\", or \"reference\"."
+msgstr "prediction_method måste vara \"marginal\", \"observed\" eller \"reference\"."
+
+msgid ""
+"Use original variable names in the compare_fits() plotting formula; put "
+"transformations and interactions in the fitted model formula."
+msgstr ""
+"Använd de ursprungliga variabelnamnen i diagramformeln för compare_fits(). "
+"Ange transformationer och interaktioner i formeln för den anpassade "
+"modellen."
+
+msgid "The models must have the same outcome variable."
+msgstr "Modellerna måste ha samma utfallsvariabel."
+
+msgid "The plotting formula and fitted models must have the same outcome."
+msgstr ""
+"Diagramformeln och de anpassade modellerna måste ha samma utfallsvariabel."
+
+msgid "Mixed-model comparisons require one shared grouping variable."
+msgstr ""
+"Jämförelser av blandade modeller kräver en gemensam grupperingsvariabel."
+
+msgid "Both models must be mixed models when comparing random effects."
+msgstr ""
+"Båda modellerna måste vara blandade modeller vid jämförelse av slumpmässiga "
+"effekter."
+
+msgid "Binned observations require a numeric x predictor."
+msgstr ""
+"Intervallindelade observationer kräver en numerisk prediktor på x-axeln."
+
+msgid ""
+"observation.type='binned' requires prediction_method='observed' and "
+"pred.type='response'."
+msgstr ""
+"observation.type='binned' kräver prediction_method='observed' och "
+"pred.type='response'."
+
+msgid ""
+"Some of the model's predicted values are beyond the range of the original "
+"y-values. I'm truncating the y-axis to preserve the original scale."
+msgstr ""
+"Några av modellens predikterade värden ligger utanför de ursprungliga "
+"y-värdenas intervall. Y-axeln begränsas för att behålla den ursprungliga "
+"skalan."
+
+msgid "Binned observations require an x predictor rendered on a numeric axis."
+msgstr ""
+"Intervallindelade observationer kräver att prediktorn på x-axeln visas på en"
+" numerisk axel."
+
+msgid ""
+"Multicategory forest probabilities are not supported by compare_fits()."
+msgstr ""
+"compare_fits() stöder inte sannolikheter för flera kategorier från "
+"skogsmodeller."
+
+msgid "Multicategory tree probabilities are not supported by compare_fits()."
+msgstr ""
+"compare_fits() stöder inte sannolikheter för flera kategorier från "
+"trädmodeller."
+
+msgid "num_points must be an integer >= 2."
+msgstr "num_points måste vara ett heltal >= 2."
+
+msgid "Prediction grid is missing displayed variables."
+msgstr "Prediktionsrutnätet saknar visade variabler."
+
+msgid "Marginal report.se=TRUE currently supports lm/glm only."
+msgstr ""
+"Vid marginala prediktioner stöds report.se=TRUE för närvarande endast med "
+"lm/glm."
+
+msgid "Cannot recover original predictor values for transformed model terms."
+msgstr ""
+"Det går inte att återskapa de ursprungliga prediktorvärdena för "
+"transformerade modelltermer."
+
+msgid ""
+"Cannot construct continuous prediction profiles for '%s'. Use an explicit "
+"numeric predictor column and refit the model."
+msgstr ""
+"Det går inte att skapa kontinuerliga prediktionsprofiler för '%s'. Använd en"
+" separat numerisk prediktorkolumn och anpassa modellen på nytt."
+
+msgid ""
+"Predictor '%s' has multiple fitted representations. Use separate explicit "
+"predictor columns before calling estimates()."
+msgstr ""
+"Prediktorn '%s' har flera anpassade representationer. Använd separata "
+"prediktorkolumner innan du anropar estimates()."
+
+msgid ""
+"Unsupported categorical transformation '%s' in estimates(). Create an "
+"explicit factor column and refit the model."
+msgstr ""
+"Den kategoriska transformationen '%s' stöds inte i estimates(). Skapa en "
+"separat faktorkolumn och anpassa modellen på nytt."
+
+msgid ""
+"Cannot map fitted levels of '%s' to unique original inputs. Create an "
+"explicit factor column and refit the model."
+msgstr ""
+"Det går inte att entydigt koppla de anpassade nivåerna för '%s' till "
+"ursprungliga indatavärden. Skapa en separat faktorkolumn och anpassa "
+"modellen på nytt."
+
+msgid ""
+"Cannot safely construct predictions for categorical transformation '%s'. Use"
+" an explicit factor column and refit the model."
+msgstr ""
+"Det går inte att säkert skapa prediktioner för den kategoriska "
+"transformationen '%s'. Använd en separat faktorkolumn och anpassa modellen "
+"på nytt."
+
+msgid "Association plots with a second-axis predictor are not supported."
+msgstr "Associationsdiagram med en prediktor på den andra axeln stöds inte."
+
+msgid "Proportion"
+msgstr "Andel"
+
+msgid "To fit a logistic curve, the outcome must have exactly two levels."
+msgstr ""
+"Utfallsvariabeln måste ha exakt två nivåer för att en logistisk kurva ska "
+"kunna anpassas."
+
+msgid ""
+"To fit a logistic curve, you must have only two levels of your outcome "
+"variable."
+msgstr ""
+"Utfallsvariabeln får bara ha två nivåer för att en logistisk kurva ska kunna"
+" anpassas."
+
+msgid "method must be a fitting function or a single fitting-method name."
+msgstr ""
+"method måste vara en anpassningsfunktion eller namnet på en enda "
+"anpassningsmetod."
+
+msgid "Unknown fitting method: %s"
+msgstr "Okänd anpassningsmetod: %s"
+
+msgid "count"
+msgstr "Antal"
+
+msgid "Theoretical Quantiles"
+msgstr "Teoretiska kvantiler"
+
+msgid "Sample Quantiles of %s"
+msgstr "Stickprovskvantiler för %s"
+
+msgid "density"
+msgstr "Täthet"
+
+msgid "A row facet variable is required after a blank first variable."
+msgstr "En variabel för panelrader krävs efter en tom första variabel."
+
+msgid ""
+"It looks like you're trying to plot more than 6 groups. I gotta give it to "
+"you...you're ambitious! Alas, things get a little crowded with that many "
+"colors, lines, and symbols. So I'm keeping the colors, ditching the fancy "
+"symbols and line types, and hiding the legend. Don't worry, all your data "
+"are still there. I hope we can still be friends."
+msgstr ""
+"Du verkar försöka rita fler än 6 grupper. Ambitiöst! Tyvärr blir det lite "
+"trångt med så många färger, linjer och symboler. Därför behålls färgerna, "
+"medan de olika symbolerna och linjetyperna tas bort och teckenförklaringen "
+"döljs. Alla dina data finns fortfarande kvar. Jag hoppas att vi kan "
+"fortsätta vara vänner."
+
+msgid "Flexplot Table"
+msgstr "Flexplot-tabell"
+
+msgid "Variable"
+msgstr "Variabel"
+
+msgid "Mean"
+msgstr "Medelvärde"
+
+msgid "Median"
+msgstr "Median"
+
+msgid "Storage Type"
+msgstr "Lagringstyp"
+
+msgid "Name each custom magnet break once, using a variable to be binned: %s"
+msgstr ""
+"Namnge varje egen intervallgräns för magnetdiagram en gång med en variabel "
+"som ska delas in i intervall: %s"
+
+msgid "No complete observations available for a magnet plot."
+msgstr "Det finns inga fullständiga observationer för ett magnetdiagram."
+
+msgid "Magnet Plot"
+msgstr "Magnetdiagram"
+
+msgid "Expected exactly one magnet prediction layer."
+msgstr "Exakt ett prediktionslager för magnetdiagram förväntades."
+
+msgid ""
+"Magnet ghost lines require one reference category or bin per conditioning "
+"variable."
+msgstr ""
+"Jämförelselinjer i magnetdiagram kräver en referenskategori eller ett "
+"referensintervall per villkorsvariabel."
+
+msgid "No magnet predictions match the ghost reference."
+msgstr ""
+"Inga prediktioner för magnetdiagram matchar jämförelsens referensvärden."
+
+msgid "No observations match the ghost reference."
+msgstr "Inga observationer matchar jämförelsens referensvärden."
+
+msgid ""
+"Categorical prediction ghost lines require at least two x categories for "
+"each model in the reference panel."
+msgstr ""
+"Kategoriska jämförelselinjer för prediktioner kräver minst två x-kategorier "
+"för varje modell i referenspanelen."
+
+msgid ""
+"Prediction ghost lines require one reference category or bin per "
+"conditioning variable."
+msgstr ""
+"Jämförelselinjer för prediktioner kräver en referenskategori eller ett "
+"referensintervall per villkorsvariabel."
+
+msgid ""
+"Categorical ghost summaries require a summary plot, not plot.type='%s'."
+msgstr ""
+"Jämförelser för kategoriska variabler kräver ett sammanfattningsdiagram, "
+"inte plot.type='%s'."
+
+msgid ""
+"Categorical ghost summaries require one reference category or bin per "
+"conditioning variable."
+msgstr ""
+"Jämförelser för kategoriska variabler kräver en referenskategori eller ett "
+"referensintervall per villkorsvariabel."
+
+msgid "Expected exactly one fitted layer for the ghost line."
+msgstr "Exakt ett anpassat lager förväntades för jämförelselinjen."
+
+msgid ""
+"Prediction draws require an untransformed visualization formula with literal"
+" x/group/panel names."
+msgstr ""
+"Prediktionsdragningar kräver en otransformerad visualiseringsformel med "
+"direkta namn på x-, grupp- och panelvariablerna."
+
+msgid ""
+"Predictor names model and prediction are reserved for prediction metadata."
+msgstr ""
+"Prediktornamnen model och prediction är reserverade för prediktionsmetadata."
+
+msgid ""
+"prediction.draw must name a separate draw-identifier column, not a plotting "
+"variable, model, or prediction."
+msgstr ""
+"prediction.draw måste ange en separat kolumn för dragningens identifierare, "
+"inte en diagramvariabel, model eller prediction."
+
+msgid "prediction.alpha must be a number between zero and one."
+msgstr "prediction.alpha måste vara ett tal mellan noll och ett."
+
+msgid ""
+"Supply a nonempty prediction data frame with prediction and draw-identifier "
+"columns."
+msgstr ""
+"Ange en prediktionsdataram som inte är tom och som har kolumner för "
+"prediktion och identifierare för dragning."
+
+msgid "Prediction draw identifiers must be nonmissing scalar values."
+msgstr ""
+"Identifierare för prediktionsdragningar måste vara skalära värden som inte "
+"saknas."
+
+msgid "Prediction draws require one finite numeric prediction per row."
+msgstr "Prediktionsdragningar kräver en ändlig numerisk prediktion per rad."
+
+msgid ""
+"Prediction draw mode currently represents one model. Use model for model "
+"identity and prediction.draw for draw identity."
+msgstr ""
+"Läget för prediktionsdragningar representerar för närvarande en modell. "
+"Använd model för modellens identitet och prediction.draw för dragningens "
+"identitet."
+
+msgid "Prediction draws require an x predictor, not a distribution plot."
+msgstr ""
+"Prediktionsdragningar kräver en prediktor på x-axeln, inte ett "
+"fördelningsdiagram."
+
+msgid ""
+"Prediction draw coordinates must map to the displayed x, group, and panel "
+"levels."
+msgstr ""
+"Koordinater för prediktionsdragningar måste motsvara de visade nivåerna för "
+"x, grupp och panel."
+
+msgid ""
+"Prediction draw groups and panels must use observed display levels; unknown "
+"levels cannot receive native positions."
+msgstr ""
+"Grupper och paneler för prediktionsdragningar måste använda observerade "
+"visningsnivåer. Okända nivåer kan inte få ordinarie positioner."
+
+msgid ""
+"Supply one prediction per draw and displayed x/group/panel coordinate. Use "
+"prepare_flexplot()$grid, or summarize upstream; draw values are never "
+"averaged by the renderer."
+msgstr ""
+"Ange en prediktion per dragning och visad x-/grupp-/panelkoordinat. Använd "
+"prepare_flexplot()$grid eller sammanfatta data före anropet. Renderaren "
+"beräknar aldrig medelvärden av dragningarnas värden."
+
+msgid "Magnet prediction draws must be probabilities between zero and one."
+msgstr ""
+"Prediktionsdragningar för magnetdiagram måste vara sannolikheter mellan noll"
+" och ett."
+
+msgid "Difference"
+msgstr "Skillnad"
+
+msgid "Difference (%1$s-%2$s)"
+msgstr "Skillnad (%1$s-%2$s)"
+
+msgid "Expected binned second-axis variable: %s"
+msgstr "Förväntad intervallindelad variabel på den andra axeln: %s"
+
+msgid ""
+"Multinomial probability plots are not yet supported for categorical outcomes"
+" with numeric predictors. Axis reversal is only available for descriptive "
+"plots, without model predictions or compare_fits()."
+msgstr ""
+"Multinomiala sannolikhetsdiagram stöds ännu inte för kategoriska utfall med "
+"numeriska prediktorer. Axelbyte är bara tillgängligt för beskrivande diagram"
+" utan modellprediktioner eller compare_fits()."
+
+msgid "Automatic axis reversal is not supported with related=TRUE."
+msgstr "Automatiskt axelbyte stöds inte med related=TRUE."
+
+msgid ""
+"Automatic axis reversal requires a single categorical outcome and a single "
+"numeric predictor. Second-axis variables, interactions, and unresolved "
+"transformations are not supported."
+msgstr ""
+"Automatiskt axelbyte kräver en enda kategorisk utfallsvariabel och en enda "
+"numerisk prediktor. Variabler på den andra axeln, interaktioner och "
+"transformationer som inte kan lösas stöds inte."
+
+msgid ""
+"Automatic axis reversal supports at most two additive conditioning "
+"variables."
+msgstr "Automatiskt axelbyte stöder högst två additiva villkorsvariabler."
+
+msgid ""
+"Multinomial probability plots are not yet supported. The axes were reversed "
+"to display the numeric predictor's distribution across outcome categories."
+msgstr ""
+"Multinomiala sannolikhetsdiagram stöds ännu inte. Axlarna byttes för att "
+"visa den numeriska prediktorns fördelning över utfallskategorierna."
+
+msgid "Formula transformation must return one value per data row."
+msgstr "Formeltransformationen måste returnera ett värde per datarad."
+
+msgid ""
+"Currently, the 'related' option is only available when there's a single "
+"predictor."
+msgstr ""
+"Alternativet 'related' är för närvarande bara tillgängligt när det finns en "
+"enda prediktor."
+
+msgid ""
+"Sorry, I can only accept two levels of the grouping variable when related=T."
+msgstr "Grupperingsvariabeln får bara ha två nivåer när related=T."
+
+msgid ""
+"Sorry, the length of the two groups are not the same. I can only create "
+"difference scores when the group sizes are identical."
+msgstr ""
+"De två grupperna har inte samma storlek. Differensvärden kan bara beräknas "
+"när grupperna är lika stora."
+
+msgid ""
+"Howdy! Looks like you forgot to include a dataset! Kinda hard to plot "
+"something with no data. Or so I've heard. What do I know? I'm just a "
+"computer."
+msgstr ""
+"Hej! Du verkar ha glömt att ta med en datamängd! Det är svårt att rita ett "
+"diagram utan data. Det har jag i alla fall hört. Vad vet jag? Jag är bara en"
+" dator."
+
+msgid ""
+"You know what? It seems you have, my dear user, tried using a variable more than once (specifically, %s). That's not something I can do! \n"
+"\n"
+"But we can still be friends"
+msgstr ""
+"Du verkar ha försökt använda en variabel mer än en gång, nämligen %s. Det går inte!\n"
+"\n"
+"Men vi kan fortfarande vara vänner"
+
+msgid ""
+"Ru oh! Somebody done made a mistake! Looks like you either spelled something"
+" wrong, or included a variable not in your dataset! Have you considered "
+"spellcheck? (Oh, btw, it was the variable(s) %s that caused a problem"
+msgstr ""
+"Oj! Något blev fel! Du verkar ha stavat något fel eller tagit med en "
+"variabel som saknas i datamängden. Kontrollera stavningen. Följande "
+"variabler orsakade problemet: %s"
+
+msgid ""
+"Logistic regression with a categorical predictor requires a magnet plot."
+msgstr ""
+"Logistisk regression med en kategorisk prediktor kräver ett magnetdiagram."
+
+msgid "Magnet plots require an outcome coded 0/1."
+msgstr "Magnetdiagram kräver en utfallsvariabel som är kodad som 0/1."
+
+msgid ""
+"You must name your breaks if you provide them. Be sure to do that. (e.g., "
+"breaks = list(variable1=c(5, 10, 15)), variable2=c(0,1,2))"
+msgstr ""
+"Du måste namnge intervallgränserna om du anger sådana. (T.ex. breaks = "
+"list(variable1=c(5, 10, 15)), variable2=c(0,1,2))"
+
+msgid ""
+"I can't find %1$s in your list of variables to be binned (%2$s). Did you "
+"spell everything right?"
+msgstr ""
+"Det går inte att hitta %1$s i listan över variabler som ska delas in i "
+"intervall (%2$s). Har du stavat allt rätt?"
+
+msgid ""
+"Plot axes must be column names joined with + after formula transformations."
+msgstr ""
+"Efter formeltransformationer måste diagramaxlarna anges som kolumnnamn "
+"sammanfogade med +."
+
+msgid ""
+"Sorry. I can't plot the model(s) lines when there are already lines in the "
+"plot. Try putting it in the given area (e.g., y~ x + z | b should become y~ "
+"x | b + z), or choose to display only one model"
+msgstr ""
+"Modellernas linjer kan inte ritas när det redan finns linjer i diagrammet. "
+"Prova att flytta variabeln till villkorsdelen (t.ex. ändra y~ x + z | b till"
+" y~ x | b + z), eller välj att bara visa en modell"
+
+msgid "The variable(s) '%s' are not in your prediction dataset."
+msgstr "Variablerna '%s' saknas i datamängden för prediktioner."
+
+msgid ""
+"String-based plotting has been retired; plot.string=TRUE is no longer "
+"supported. Modify the returned ggplot object directly instead."
+msgstr ""
+"Strängbaserad diagramritning har tagits bort. plot.string=TRUE stöds inte "
+"längre. Ändra det returnerade ggplot-objektet direkt i stället."
+
+msgid ""
+"Prediction draws support numeric or binary outcomes, not association plots."
+msgstr ""
+"Prediktionsdragningar stöder numeriska eller binära utfall, inte "
+"associationsdiagram."
+
+msgid "Prediction draws do not support paired-difference or ghost overlays."
+msgstr ""
+"Prediktionsdragningar stöder inte överlagringar med parade differenser eller"
+" jämförelselinjer."
+
+msgid ""
+"plot.type='%1$s' requires a categorical x variable; '%2$s' is continuous "
+"numeric."
+msgstr ""
+"plot.type='%1$s' kräver en kategorisk x-variabel. '%2$s' är kontinuerlig och"
+" numerisk."
+
+msgid ""
+"Sorry, two-model comparisons don't currently support a second-axis variable (in this case, %1$s). Try placing it in panels instead:\n"
+"\n"
+"%2$s"
+msgstr ""
+"Jämförelser av två modeller stöder för närvarande inte en variabel på den andra axeln (i det här fallet %1$s). Prova att placera den i paneler i stället:\n"
+"\n"
+"%2$s"
+
+msgid ""
+"Prediction ghost lines with a second-axis grouping variable are not yet "
+"supported. Use one primary predictor without a second axis."
+msgstr ""
+"Jämförelselinjer för prediktioner med en grupperingsvariabel på den andra "
+"axeln stöds ännu inte. Använd en primär prediktor utan en andra axel."
+
+msgid ""
+"Prediction ghost lines require a conditioning variable to identify reference"
+" and destination panels."
+msgstr ""
+"Jämförelselinjer för prediktioner kräver en villkorsvariabel för att "
+"identifiera referens- och målpaneler."
+
+msgid ""
+"No complete observations are available for the selected plot variables."
+msgstr ""
+
+msgid "flexplota requires jmvcore to be installed (restart may be required)"
+msgstr ""
+
+msgid "You must specify either `position` or `width`/`height`."
+msgstr "Du måste ange antingen `position` eller `width`/`height`."
+
+msgid "`position_jitterdodged()` requires at least one aesthetic to dodge by"
+msgstr ""
+"`position_jitterdodged()` kräver minst en visuell egenskap att gruppera "
+"förskjutningen efter"
+
+msgid "%s requires non-overlapping x intervals"
+msgstr "%s kräver x-intervall som inte överlappar varandra"
+
+msgid "Neither y nor ymax defined"
+msgstr "Varken y eller ymax har definierats"
+
+msgid "No observed levels are available for the ghost reference."
+msgstr "Det finns inga observerade nivåer för jämförelsens referensvärde."
+
+msgid ""
+"You must either provide a formula OR all variables requested. It looks like "
+"you're missing the variable %s"
+msgstr ""
+"Du måste ange antingen en formel ELLER alla efterfrågade variabler. "
+"Variabeln %s verkar saknas"
+
+msgid ""
+"Hey-yo: You didn't choose ghost.reference values for %s, which means I get "
+"to chose it. That shows a lot of trust. I appreciate that. I won't let you "
+"down."
+msgstr ""
+"Hej! Du valde inga ghost.reference-värden för %s, så jag får välja dem. Tack"
+" för förtroendet! Jag ska inte göra dig besviken."
+
+msgid ""
+"Note: You didn't specify a reference for the ghost line, which means I get "
+"to chose it. That shows a lot of trust. I appreciate that. I won't let you "
+"down."
+msgstr ""
+"Obs! Du angav inget referensvärde för jämförelselinjen, så jag får välja "
+"det. Tack för förtroendet! Jag ska inte göra dig besviken."
+
+msgid ""
+"Logistic regression requires a numeric 0/1 outcome or a categorical outcome "
+"with exactly two observed levels."
+msgstr ""
+"Logistisk regression kräver en numerisk utfallsvariabel med värdena 0 och 1 "
+"eller en kategorisk utfallsvariabel med exakt två observerade nivåer."
+
+msgid "Univariate Plots"
+msgstr "Univariata diagram"
+
+msgid "Count"
+msgstr "Antal"
+
+msgid "Plot of the Statistical Model"
+msgstr "Diagram över den statistiska modellen"
+
+msgid "Parameter Estimates"
+msgstr "Parameterskattningar"
+
+msgid "Estimate"
+msgstr "Skattning"
+
+msgid "Standard Error"
+msgstr "Standardfel"
+
+msgid "z-statistic"
+msgstr "Teststatistika"
+
+msgid "Note: the default link for %1$s was used (the %2$s function)."
+msgstr "Obs! Standardlänken för %1$s användes (funktionen %2$s)."
+
+msgid "You must specify a dependent variable to view a graphic"
+msgstr "Du måste ange en beroende variabel för att visa ett diagram."
+
+msgid "You must have at least one independent variable to do paneling"
+msgstr ""
+"Du måste ange minst en oberoende variabel för att dela upp diagrammet i "
+"paneler."
+
+msgid "glmbasic requires jmvcore to be installed (restart may be required)"
+msgstr ""
+
+msgid "No complete observations are available for this model."
+msgstr ""
+
+msgid "Logistic regression requires exactly two observed outcome levels."
+msgstr ""
+
+msgid ""
+"Logistic regression requires a numeric 0/1 outcome or a two-level "
+"categorical outcome, with both levels observed."
+msgstr ""
+
+msgid ""
+"The selected distribution requires a finite numeric outcome. For a two-level"
+" categorical outcome, choose Binomial / Logistic."
+msgstr ""
+
+msgid ""
+"Count regression requires nonnegative integer counts, including at least one"
+" positive count."
+msgstr ""
+
+msgid "Gamma regression requires strictly positive outcomes."
+msgstr ""
+
+msgid "Gaussian regression requires an outcome that varies."
+msgstr ""
+
+msgid ""
+"The model is not estimable because its terms are rank deficient. Remove "
+"redundant terms or check empty factor combinations."
+msgstr ""
+
+msgid ""
+"The model is not estimable or did not converge. Check redundant terms, "
+"sparse categories, separation, and the number of complete observations."
+msgstr ""
+
+msgid "Negative Binomial dispersion could not be estimated."
+msgstr ""
+
+msgid ""
+"Choose exactly one fitted-model predictor for the plot x variable; this "
+"model has no predictors."
+msgstr ""
+
+msgid ""
+"The requested prediction profiles leave the positive domain of the Gamma "
+"inverse link. Reconsider the model or plotting layout."
+msgstr ""
+
+msgid ""
+"Sorry, but some variables in formula don't match what's in the model. Specifically, these variables are your in your formula, but not in the model:\n"
+"    %s"
+msgstr ""
+"Vissa variabler i formeln saknas i modellen. Följande variabler finns i formeln men inte i modellen:\n"
+"    %s"
+
+msgid ""
+"Sorry, but some variables in formula don't match what's in the dataset. "
+"Specifically: %s. Did you input the wrong dataset?"
+msgstr ""
+"Vissa variabler i formeln saknas i datamängden: %s. Har du angett fel "
+"datamängd?"
+
+msgid "location must be a probability strictly between 0 and 1."
+msgstr ""
+"location måste vara en sannolikhet som är större än 0 och mindre än 1."
+
+msgid "Model must be a logistic regression model"
+msgstr "Modellen måste vara en logistisk regressionsmodell"
+
+msgid ""
+"Note: You didn't specify predictions for:\n"
+"      %s\n"
+"I'm going to predict the average for quantitative variables and take the first level of categorical predictors."
+msgstr ""
+"Obs! Du angav inga prediktioner för:\n"
+"      %s\n"
+"För kvantitativa variabler används medelvärdet och för kategoriska prediktorer används den första nivån."
+
+msgid ""
+"Hmmm. It looks like one of your coefficients is NA. Did you include a "
+"predictor with no variability?"
+msgstr ""
+"En av dina koefficienter verkar vara NA. Tog du med en prediktor utan "
+"variation?"
+
+msgid "youtube_plot() requires the optional package 'extrafont'."
+msgstr ""
+
+msgid "Must provide either 'plot' or 'data' + 'outcome_var'"
+msgstr "Du måste ange antingen 'plot' eller 'data' + 'outcome_var'"
+
+msgid ""
+"logistic_overlay() requires a continuous numeric x-axis variable with at "
+"least %s distinct nonmissing values."
+msgstr ""
+"logistic_overlay() kräver en kontinuerlig numerisk variabel på x-axeln med "
+"minst %s distinkta värden som inte saknas."
+
+msgid ""
+"Note: your models were fit to two different datasets.\n"
+"This is *probably* because you have missing data in one, but not the other.\n"
+"I'm going to make the dangerous assumption this is the case and do some ninja moves\n"
+" in the background (hiya!). If you don't want me to do this, handle the missing data in advance"
+msgstr ""
+"Obs! Dina modeller anpassades till två olika datamängder.\n"
+"Det beror *troligen* på att det finns saknade värden i den ena men inte i den andra.\n"
+"Jag antar att det är så, trots risken, och gör några ninjarörelser\n"
+"i bakgrunden (hiya!). Hantera saknade värden i förväg om du inte vill att jag gör detta"
+
+msgid ""
+"Your outcome variable for your model (%1$s) is not the same as your outcome "
+"variable for your avp (%2$s)"
+msgstr ""
+"Utfallsvariabeln för modellen (%1$s) är inte samma som utfallsvariabeln för "
+"det partiella regressionsdiagrammet (%2$s)"
+
+msgid "You need to specify a valid formula for added variable plots"
+msgstr "Du måste ange en giltig formel för partiella regressionsdiagram"
+
+msgid ""
+"One or more of the variables provided in the lm formula (%1$s) don't match "
+"your plotting formula (%2$s)"
+msgstr ""
+"En eller flera av variablerna i lm-formeln (%1$s) stämmer inte överens med "
+"diagramformeln (%2$s)"
+
+msgid ""
+"Oops! You're asking for a variable position that is larger than the number "
+"of predictors in your formula! Pick a smaller number for x."
+msgstr ""
+"Oj! Du anger en variabelposition som är större än antalet prediktorer i "
+"formeln! Välj ett mindre tal för x."
+
+msgid "Oops! I can't find the variable %s in your formula"
+msgstr "Oj! Det går inte att hitta variabeln %s i din formel"
+
+msgid "Note: I'm removing missing values so the function will work."
+msgstr "Obs! Saknade värden tas bort så att funktionen kan användas."
+
+msgid "Could not resolve '%1$s' or '%2$s' in the dataset."
+msgstr "Det gick inte att hitta '%1$s' eller '%2$s' i datamängden."
+
+msgid ""
+"It looks like you're trying to compare two models with different outcome "
+"variables."
+msgstr "Du verkar försöka jämföra två modeller med olika utfallsvariabler."
+
+msgid ""
+"One or more of your predictor variables: %s are missing. Did you specify the"
+" right dataset and spell the variables correctly?"
+msgstr ""
+"En eller flera av dina prediktorvariabler saknas: %s. Har du angett rätt "
+"datamängd och stavat variabelnamnen rätt?"
+
+msgid ""
+"extract_data_from_fitted_object: could not recover the original data from "
+"this model."
+msgstr ""
+"extract_data_from_fitted_object: det gick inte att återskapa de ursprungliga"
+" data från den här modellen."
+
+msgid ""
+"It looks like you're trying to compare two models that are not both lme4 models. I can't do that! Sorry! \n"
+"\n"
+" Maybe you should go binge Netflix."
+msgstr ""
+"Du verkar försöka jämföra två modeller som inte båda är lme4-modeller. Det går tyvärr inte!\n"
+"\n"
+"Du kanske ska titta på Netflix i stället."
+
+msgid ""
+"Whoa there, tiger. You can't have different random effects for the two "
+"models."
+msgstr "De två modellerna kan inte ha olika slumpmässiga effekter."
+
+msgid "something's wrong with how you specified jittering."
+msgstr "Något är fel i inställningen för punktspridning (jitter)."
+
+msgid "(No results found)"
+msgstr "(Inga resultat hittades)"
+
+msgid "Model %1$s specification: %2$s"
+msgstr "Specifikation för modell %1$s: %2$s"
+
+msgid "No complete observations are available for both models."
+msgstr ""
+
+msgid "Model 1: %s"
+msgstr "Modell 1: %s"
+
+msgid "Model 2: %s"
+msgstr "Modell 2: %s"
+
+msgid "The logit prediction grid contains invalid probabilities."
+msgstr ""
+
+msgid ""
+"Logit confidence limits are undefined at saturated probabilities. Disable "
+"Confidence intervals or use Probability scale."
+msgstr ""
+
+msgid ""
+"No finite logit predictions are available for this plotting grid. Use "
+"Probability scale or revise the plot variables."
+msgstr ""
+
+msgid ""
+"Use a model predictor on x; place the cluster variable in panels or color / "
+"symbol."
+msgstr ""
+
+msgid "CAS comparison requires identical fitted observations for both models."
+msgstr ""
+
+msgid "Model %1$s CAS: %2$s"
+msgstr "CAS för modell %1$s: %2$s"
+
+msgid "Model 2 fixed effects must use selected predictor variables."
+msgstr ""
+
+msgid "No common complete observations are available for both mixed models."
+msgstr ""
+
+msgid "Choose population-level or cluster-specific comparisons."
+msgstr ""
+
+msgid ""
+"These intercept-only models have no predictor for an x-axis comparison."
+msgstr ""
+
+msgid "The number of displayed clusters must be a positive integer."
+msgstr ""
+
+msgid ""
+"The existing mixed-model visualization requires a simple shared cluster-"
+"variable name."
+msgstr ""
+
+msgid "Use a predictor on x; place the cluster variable in panels."
+msgstr ""
+
+msgid ""
+"For cluster-specific comparisons, place the shared cluster variable in "
+"panels."
+msgstr ""
+
+msgid ""
+"%s is not estimable. Check redundant terms, empty factor combinations, and "
+"the number of complete observations."
+msgstr ""
+"Det går inte att skatta %s. Kontrollera överflödiga termer, tomma "
+"faktorkombinationer och antalet fullständiga observationer."
+
+msgid "The visualization does not have one supplied fitted prediction stream."
+msgstr ""
+
+msgid ""
+"Visualization variables must be predictors in the fitted model (either "
+"fitted model for comparisons)."
+msgstr ""
+
+msgid ""
+"Choose different model predictors for one x variable, one optional group, "
+"and up to two panels."
+msgstr ""
+
+msgid ""
+"Use a one-sided model-terms formula with predictor names and interactions "
+"only."
+msgstr ""
+
+msgid ""
+"The jamovi model-term controls include an intercept; no-intercept formulas "
+"are not supported."
+msgstr ""
+
+msgid "Model terms must use the selected predictor variables."
+msgstr ""
+
+msgid "Model terms must be a list of terms."
+msgstr ""
+
+msgid "Quadratic terms require selected numeric predictors."
+msgstr ""
+
+msgid "Too many column notes for superscript lettering."
+msgstr ""
+
+msgid "Invalid theme provided: %s"
+msgstr "Ogiltigt tema angivet: %s"
+
+msgid "Baseline: Zero Model"
+msgstr "Referensmodell: nollmodell"
+
+msgid "Baseline: Mean Model"
+msgstr "Referensmodell: medelvärdesmodell"
+
+msgid "Baseline: Full Model"
+msgstr "Referensmodell: full modell"
+
+msgid "normal"
+msgstr "normalfördelningen"
+
+msgid "logistic"
+msgstr "den logistiska modellen"
+
+msgid "poisson"
+msgstr "poissonfördelningen"
+
+msgid "negative binomial"
+msgstr "negativa binomialfördelningen"
+
+msgid "gamma"
+msgstr "gammafördelningen"
+
+msgid "numeric"
+msgstr "numerisk"
+
+msgid "character"
+msgstr "text"
+
+msgid "logical"
+msgstr "logisk"
+
+msgid "complex"
+msgstr "komplex"
+
+msgid "raw"
+msgstr "rådata"
+
+msgid "list"
+msgstr "lista"
+
+msgid "Added Variable Plot"
+msgstr "Partiellt regressionsdiagram"
+
+msgid "Diagnostic Plots"
+msgstr "Diagnostikdiagram"
+
+msgid ""
+"It looks like one of your coefficients is NA. Did you include a predictor "
+"with no variability?"
+msgstr ""
+"En av koefficienterna verkar vara NA. Har du lagt till en prediktor som "
+"saknar variation?"
+
+msgid "Means of Categorical Variables"
+msgstr "Skattade medelvärden per kategorinivå"
+
+msgid "Level"
+msgstr "Nivå"
+
+msgid "Lower"
+msgstr "Nedre"
+
+msgid "95%% Confidence Interval"
+msgstr "95 %% konfidensintervall"
+
+msgid "Upper"
+msgstr "Övre"
+
+msgid "Mean Differences Between Groups"
+msgstr "Medelvärdesskillnader mellan grupper"
+
+msgid "Comparison"
+msgstr "Jämförelse"
+
+msgid "Cohen's d"
+msgstr "Cohens d"
+
+msgid "Regression Slopes and Intercept"
+msgstr "Regressionslutningar och intercept"
+
+msgid "Variables"
+msgstr "Variabler"
+
+msgid "Value"
+msgstr "Värde"
+
+msgid "Standardized Slope (β)"
+msgstr "Standardiserad lutning (β)"
+
+msgid "Lower β"
+msgstr "Nedre β"
+
+msgid "Upper β"
+msgstr "Övre β"
+
+msgid ""
+"Confidence intervals are 95%% confidence intervals.\n"
+"All estimates are conditional estimates."
+msgstr ""
+"Konfidensintervallen har konfidensgraden 95 %%.\n"
+"Alla skattningar är betingade."
+
+msgid "Model Comparisons (Estimating the Effect of Removing Terms)"
+msgstr "Modelljämförelser (skattning av påverkan när termer tas bort)"
+
+msgid "Term"
+msgstr "Term"
+
+msgid "Semi-partial R Squared"
+msgstr "Semipartiellt R²"
+
+msgid "Semi-partial Bayes Factor"
+msgstr "Semipartiell Bayesfaktor"
+
+msgid "Inverted Bayes Factor"
+msgstr "Inverterad Bayesfaktor"
+
+msgid "Test Statistic"
+msgstr "Teststatistika"
+
+msgid "Statistical Significance"
+msgstr "Statistisk signifikans"
+
+msgid "df (spent)"
+msgstr "Frihetsgrader (använda)"
+
+msgid "df (remaining)"
+msgstr "Frihetsgrader (kvarvarande)"
+
+msgid "p-value"
+msgstr "p-värde"
+
+msgid ""
+"Semi-partials indicate the effect of removing that particular term from the model. Bayes factors are computed using the BIC.\n"
+"When interactions are present, main-effect R squared and Bayes factor estimates are suppressed."
+msgstr ""
+"Semipartiella mått visar hur borttagning av respektive term påverkar modellen. Bayesfaktorerna beräknas med BIC.\n"
+"När modellen innehåller interaktioner utelämnas huvudeffekternas skattningar av R² och Bayesfaktorer."
+
+msgid ""
+"Semi-partials indicate the effect of removing that particular term from the "
+"model. Bayes factors are computed using the BIC."
+msgstr ""
+"Semipartiella mått visar hur borttagning av respektive term påverkar "
+"modellen. Bayesfaktorerna beräknas med BIC."
+
+msgid "Use a one-sided formula for a formula component."
+msgstr "Använd en ensidig formel för en formelkomponent."
+
+msgid "response must be one column name or an explicit language object."
+msgstr ""
+"response måste vara ett enda kolumnnamn eller ett explicit språkobjekt."
+
+msgid "predictors must be column names or explicit language objects."
+msgstr "predictors måste vara kolumnnamn eller explicita språkobjekt."
+
+msgid "random must be one random-effects string or an explicit formula/call."
+msgstr ""
+"random måste vara en enda sträng för slumpmässiga effekter eller en explicit"
+" formel eller ett anrop."
+
+msgid ""
+"Unsupported random-effects string. Use names and random-effects operators; "
+"supply a one-sided formula for trusted transformations."
+msgstr ""
+"Strängen för slumpmässiga effekter stöds inte. Använd namn och operatorer "
+"för slumpmässiga effekter. Ange en ensidig formel för betrodda "
+"transformationer."
+
+msgid "You can't do a margin plot without having a paneled flexplot."
+msgstr ""
+
+msgid "n can't be larger than the number of unique values of"
+msgstr ""
+
+msgid "Sorry, I can only plot one predictor variable at a time"
+msgstr ""
+
+msgid "Variability of Random Effects"
+msgstr "Variation hos slumpmässiga effekter"
+
+msgid "Source"
+msgstr "Källa"
+
+msgid "Parameter"
+msgstr "Parameter"
+
+msgid "Standard Deviation"
+msgstr "Standardavvikelse"
+
+msgid "Residual"
+msgstr "Residual"
+
+msgid "Fixed Effects"
+msgstr "Fasta effekter"
+
+msgid "t-statistic"
+msgstr "t-statistika"
+
+msgid "Select exactly one cluster variable, different from the outcome."
+msgstr ""
+
+msgid "Random slopes must use selected predictor variables."
+msgstr ""
+
+msgid "Select a random intercept or at least one random slope."
+msgstr ""
+
+msgid "Mixed Model requires a finite numeric outcome that varies."
+msgstr ""
+
+msgid "The cluster variable needs at least two observed clusters."
+msgstr ""
+
+msgid ""
+"The fixed effects are rank deficient. Remove redundant terms; no simplified "
+"model is reported."
+msgstr ""
+
+msgid ""
+"Choose population-level, cluster-specific, or cluster-adjusted "
+"visualization."
+msgstr ""
+
+msgid ""
+"The existing mixed-model plot path cannot handle this cluster-variable name."
+" Use a simple cluster name for visualization."
+msgstr ""
+
+msgid ""
+"This intercept-only model has no predictor for an x-axis visualization."
+msgstr ""
+
+msgid ""
+"For cluster-specific predictions, place the cluster variable in panels or "
+"color / symbol."
+msgstr ""
+
+msgid "Refitting REML models with ML for model comparison."
+msgstr "REML-modellerna anpassas på nytt med ML för modelljämförelsen."
+
+msgid ""
+"Your AIC is infinite. I can't be sure why, but it may be because you tried "
+"to fit continuous data with a poisson model? If so, use a Gamma and try "
+"again."
+msgstr ""
+"Ditt AIC är oändligt. Det kan bero på att du försökte anpassa kontinuerliga "
+"data med en poissonmodell. Använd i så fall en gammamodell och försök igen."
+
+msgid "You must provide either a lm formula or a model"
+msgstr ""
+
+msgid "If you don't provide a dataset, you have to provide a model."
+msgstr ""
+
+msgid "You must provide a term"
+msgstr ""
+
+msgid "The term(s):"
+msgstr ""
+
+msgid ","
+msgstr ""
+
+msgid "are not in the model"
+msgstr ""
+
+msgid "CAS requires a fitted linear mixed-effects model (lmerMod)."
+msgstr ""
+
+msgid "CAS currently supports exactly one random-effects grouping factor."
+msgstr ""
+
+msgid "CAS requires an untransformed response variable."
+msgstr ""
+
+msgid "The CAS outcome must match the fitted model response."
+msgstr ""
+
+msgid "CAS requires a numeric response."
+msgstr ""
+
+msgid "Named CAS predictions must identify all fitted model rows uniquely."
+msgstr ""
+
+msgid "CAS predictions must align with the fitted model frame."
+msgstr ""
+
+msgid "Intercept adjustment requires exactly one random-intercept term."
+msgstr ""
+
+msgid "CAS metadata would overwrite model-frame columns:"
+msgstr ""
+
+msgid ""
+"Cannot align data with fitted model rows; preserve the original row names."
+msgstr ""
+
+msgid ""
+"Data do not match fitted model rows; preserve row identities and values."
+msgstr ""
+
+msgid "Supply outcome_name when model is NULL."
+msgstr ""
+
+msgid "Supply fixed and selected predictions when model is NULL."
+msgstr ""
+
+msgid "The response must be present in d."
+msgstr ""
+
+msgid ""
+"CAS marginal predictions require the original fixed-effect variables in the "
+"fitted model frame."
+msgstr ""
+
+msgid "CAS does not currently support model offsets."
+msgstr ""
+
+msgid ""
+"CAS prediction metadata would overwrite a displayed variable named "
+"prediction or model."
+msgstr ""
+
+msgid ""
+"CAS fixed-effects prediction failed for this model/predictor structure: %s"
+msgstr ""
+"CAS-prediktion för fasta effekter misslyckades för den här modellen och "
+"prediktorstrukturen: %s"
+
+msgid ""
+"CAS requires one finite fixed-effects prediction per profile row; check the "
+"requested predictor domain."
+msgstr ""
+
+msgid "CAS requires a formula with an untransformed response and predictor."
+msgstr ""
+
+msgid "Formula must specify an x predictor."
+msgstr ""
+
+msgid "Supply both random and data when object is NULL."
+msgstr ""
+
+msgid "Plot variables must exist in the fitted model frame."
+msgstr ""
+
+msgid "CAS prediction ghosts do not yet support second-axis grouping."
+msgstr ""
+
+msgid "CAS prediction ghosts require a conditioning variable."
+msgstr ""
+
+msgid ""
+"This function only works with flexplot output that includes formula and "
+"data."
+msgstr ""
+
+msgid "Magnet plots support one paneling variable."
+msgstr ""
+
+msgid "Variables not found in data: %s"
+msgstr "Variabler som saknas i data: %s"
+
+msgid "No complete observations available."
+msgstr ""
+
+msgid "The response variable must be binary and coded as 0/1."
+msgstr ""
+
+msgid ""
+"Your predictor variable must be categorical. Use the logistic_overlay "
+"function instead."
+msgstr ""
+
+msgid "Your outcome variable must have exactly 2 levels"
+msgstr ""
+
+msgid "Note: your outcome variable levels ("
+msgstr ""
+
+msgid "and"
+msgstr ""
+
+msgid ") are not 1/0."
+msgstr ""
+
+msgid "I have converted them to 1/0, where 1 ="
+msgstr ""
+
+msgid "and 0 ="
+msgstr ""
+
+msgid "You must provide either a flexplot-style formula + data, or a plot."
+msgstr ""
+
+msgid "One or more of your variable names isn't in your dataset"
+msgstr ""
+
+msgid "Specify model or predictors, not both."
+msgstr ""
+
+msgid "outcome must match the model response."
+msgstr ""
+
+msgid ""
+"Specify an outcome column, a model formula/object, or a visualization "
+"formula."
+msgstr ""
+
+msgid "All predictor names must identify columns in data."
+msgstr ""
+
+msgid "Preparation requires an untransformed outcome variable."
+msgstr ""
+
+msgid ""
+"Use an untransformed visualization formula with the same outcome and literal"
+" predictor names."
+msgstr ""
+
+msgid "Visualization variables must belong to the specified predictor set."
+msgstr ""
+
+msgid "No complete observations are available for plot preparation."
+msgstr ""
+
+msgid "Prediction preparation currently supports numeric or binary outcomes."
+msgstr ""
+
+msgid ""
+"Existing bin representatives fall outside the display breaks; use less "
+"precise/custom bin boundaries."
+msgstr ""
+
+msgid ""
+"Existing rounded bin representatives cannot cover all display bins; rescale "
+"the predictor or supply custom breaks."
+msgstr ""
+
+msgid "Log-odds model overlays require a continuous numeric x variable."
+msgstr ""
+"Överlagrade modeller på logoddsskalan kräver en kontinuerlig numerisk "
+"x-variabel."
+
+msgid "Log Odds"
+msgstr "Logodds"
+
+msgid ""
+"Well, darn. You've found a limitation of flexplot. Flexplot cannot use visualize when\n"
+"         all your variables are categorical. Sorry!"
+msgstr ""
+"Du har hittat en begränsning i flexplot. Det går inte att använda visualize när\n"
+"         alla variabler är kategoriska."
+
+msgid ""
+"Note: to visualize more than four variables, I'm going to do an 'added "
+"variable plot.'"
+msgstr ""
+"Obs! Ett partiellt regressionsdiagram används för att visualisera fler än "
+"fyra variabler."
+
+msgid "Analysis Plot"
+msgstr "Analysdiagram"
+
+msgid "Logistic Regression Analysis"
+msgstr "Logistisk regressionsanalys"
+
+msgid "Distribution of Binned Residuals"
+msgstr "Fördelning av intervallindelade residualer"
+
+msgid "Binned Residuals (Logit Scale)"
+msgstr "Intervallindelade residualer (logitskala)"
+
+msgid "Binned Residuals vs Fitted Values"
+msgstr "Intervallindelade residualer mot anpassade värden"
+
+msgid "Fitted (Logit Scale)"
+msgstr "Anpassade värden (logitskala)"
+
+msgid "Absolute Binned Residuals vs Fitted Values"
+msgstr "Intervallindelade residualers absolutvärden mot anpassade värden"
+
+msgid "Absolute Binned Residuals (Logit Scale)"
+msgstr "Intervallindelade residualers absolutvärden (logitskala)"
+
+msgid ""
+"Note: one or more of your variables has less than 5 values, yet they're "
+"treated as numeric."
+msgstr ""
+"Obs! En eller flera av dina variabler har färre än 5 värden men behandlas "
+"ändå som numeriska."
+
+msgid "Residuals"
+msgstr "Residualer"
+
+msgid "Histogram of Residuals"
+msgstr "Histogram över residualer"
+
+msgid "Fitted"
+msgstr "Anpassade värden"
+
+msgid "Residual Dependence Plot"
+msgstr ""
+"Residualdiagram mot\n"
+"anpassade värden"
+
+msgid "fitted"
+msgstr "Anpassade värden"
+
+msgid "Absolute Value of Residuals"
+msgstr "Residualernas absolutvärde"
+
+msgid "S-L Plot"
+msgstr "Diagram över residualernas storlek"
+
+msgid ""
+"Absolute Value\n"
+"of Residuals"
+msgstr ""
+"Residualernas\n"
+"absolutvärde"

@@ -23,13 +23,13 @@ compare_fits_errors = function(data, outcome, predictors, testme=NULL) {
   ##### make sure they're putting the same variables from formula in terms
   if (!(all(predictors %in% testme))){
     missing_vars = paste0(predictors[!(predictors%in%testme)], collapse=", ")
-    stop(paste0("Sorry, but some variables in formula don't match what's in the model. Specifically, these variables are your in your formula, but not in the model:\n    ", missing_vars))
+    stop(gettextf("Sorry, but some variables in formula don't match what's in the model. Specifically, these variables are your in your formula, but not in the model:\n    %s", missing_vars), domain=NA)
   }
   
   ##### make sure they're using the right dataset
   missing_vars = setdiff(predictors, names(data))
   if (length(missing_vars)) {
-    stop(paste0("Sorry, but some variables in formula don't match what's in the dataset. Specifically: ", paste0(missing_vars, collapse=","), ". Did you input the wrong dataset?"))
+    stop(gettextf("Sorry, but some variables in formula don't match what's in the dataset. Specifically: %s. Did you input the wrong dataset?", paste0(missing_vars, collapse=",")), domain=NA)
   }	
   return(NULL)
 }

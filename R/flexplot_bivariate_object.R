@@ -71,7 +71,7 @@ flexplot_bivariate_object = function(data, outcome, axis, method="loess",
 flexplot_logistic_layer = function(data, outcome, se) {
   
   if (length(unique(stats::na.omit(data[[outcome]]))) != 2) {
-    stop("To fit a logistic curve, the outcome must have exactly two levels.")
+    stop(gettext("To fit a logistic curve, the outcome must have exactly two levels."), domain=NA)
   }
   
   return(ggplot2::geom_smooth(
@@ -87,7 +87,7 @@ flexplot_smooth_layer = function(data, outcome, method, se) {
   
   if (identical(method, "logistic")) {
     if (length(unique(stats::na.omit(data[[outcome]]))) != 2) {
-      stop("To fit a logistic curve, you must have only two levels of your outcome variable.")
+      stop(gettext("To fit a logistic curve, you must have only two levels of your outcome variable."), domain=NA)
     }
     
     return(return(flexplot_logistic_layer(data, outcome, se)))
@@ -126,11 +126,11 @@ flexplot_smooth_layer = function(data, outcome, method, se) {
 flexplot_method_specification = function(method, envir) {
   if (is.null(method) || is.function(method)) return(method)
   if (!is.character(method) || length(method)!=1L || is.na(method) || !nzchar(method))
-    stop("method must be a fitting function or a single fitting-method name.",call.=FALSE)
+    stop(gettext("method must be a fitting function or a single fitting-method name."), call.=FALSE, domain=NA)
   if (method %in% c("loess","lm","rlm","glm","logistic","poisson","Gamma",
                     "polynomial","quadratic","cubic")) return(method)
   fitter = get0(method,envir=envir,mode="function",inherits=TRUE)
-  if (is.null(fitter)) stop("Unknown fitting method: ",method,call.=FALSE)
+  if (is.null(fitter)) stop(gettextf("Unknown fitting method: %s", method), call.=FALSE, domain=NA)
   fitter
 }
 

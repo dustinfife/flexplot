@@ -25,7 +25,7 @@ visualize_binomial_model = function(object, formula, data, n_bins, overlay_type,
   xvar = roles$axis[1]
   outcome = all.vars(formula)[1]
   if (!is.numeric(p$data[[xvar]])) {
-    if (scale == "logit") stop("Log-odds model overlays require a continuous numeric x variable.", call.=FALSE)
+    if (scale == "logit") stop(gettext("Log-odds model overlays require a continuous numeric x variable."), call.=FALSE, domain=NA)
     return(p)
   }
 
@@ -35,7 +35,7 @@ visualize_binomial_model = function(object, formula, data, n_bins, overlay_type,
     summary$proportion = stats::qlogis(corrected)
     summary$ymin = 0
     summary$ymax = summary$proportion
-    p = p + ggplot2::labs(y="Log Odds")
+    p = p + ggplot2::labs(y=gettext("Log Odds"))
   }
 
   for (i in seq_along(p$layers)) {

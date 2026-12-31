@@ -125,12 +125,11 @@ compare_fits = function(formula, data, model1, model2=NULL,
   observation.type = match.arg(observation.type)
   if (length(prediction_method) != 1 || is.na(prediction_method) ||
       !prediction_method %in% c("marginal", "observed", "reference")) {
-    stop('prediction_method must be "marginal", "observed", or "reference".', call.=FALSE)
+    stop(gettext("prediction_method must be \"marginal\", \"observed\", or \"reference\"."), call.=FALSE, domain=NA)
   }
   data = as.data.frame(data)
   if (!compare_fits_plain_expression(formula)) {
-    stop("Use original variable names in the compare_fits() plotting formula; ",
-         "put transformations and interactions in the fitted model formula.", call.=FALSE)
+    stop(gettext("Use original variable names in the compare_fits() plotting formula; put transformations and interactions in the fitted model formula."), call.=FALSE, domain=NA)
   }
   single_model = is.null(model2)
   models = if (single_model) list(model1) else list(model1, model2)
@@ -141,11 +140,11 @@ compare_fits = function(formula, data, model1, model2=NULL,
   terms = lapply(models, compare_fits_model_terms)
   outcome = responses[1]
   if (!single_model && !identical(outcome, responses[2])) {
-    stop("The models must have the same outcome variable.", call.=FALSE)
+    stop(gettext("The models must have the same outcome variable."), call.=FALSE, domain=NA)
   }
   plotted = all.vars(formula)
   if (!identical(plotted[1], outcome)) {
-    stop("The plotting formula and fitted models must have the same outcome.", call.=FALSE)
+    stop(gettext("The plotting formula and fitted models must have the same outcome."), call.=FALSE, domain=NA)
   }
   available = unique(unlist(lapply(terms, `[[`, "predictors")))
   compare_fits_errors(data, plotted[1], plotted[-1], available)
@@ -157,11 +156,11 @@ compare_fits = function(formula, data, model1, model2=NULL,
     if (length(lme4::getME(model1, "flist")) != 1 ||
         (!single_model && (!inherits(model2, "merMod") ||
                            !identical(names(lme4::getME(model1, "flist")), names(lme4::getME(model2, "flist")))))) {
-      stop("Mixed-model comparisons require one shared grouping variable.", call.=FALSE)
+      stop(gettext("Mixed-model comparisons require one shared grouping variable."), call.=FALSE, domain=NA)
     }
     data = prepare_data_for_compare_fits(data, model1, formula, clusters=clusters)
   } else if (!single_model && inherits(model2, "merMod")) {
-    stop("Both models must be mixed models when comparing random effects.", call.=FALSE)
+    stop(gettext("Both models must be mixed models when comparing random effects."), call.=FALSE, domain=NA)
   }
   data = droplevels(data)
   model_labels = paste0(paste(deparse(substitute(model1)), collapse=""), " (", class(model1)[1], ")")
@@ -201,7 +200,7 @@ compare_fits = function(formula, data, model1, model2=NULL,
   if (observation.type != "raw") plot_options$raw.data = FALSE
   axis = flexplot_axis_given(formula)$axis
   if (identical(axis[1], "1")) {
-    if (observation.type == "binned") stop("Binned observations require a numeric x predictor.", call.=FALSE)
+    if (observation.type == "binned") stop(gettext("Binned observations require a numeric x predictor."), call.=FALSE, domain=NA)
     p = do.call(flexplot, c(list(formula=formula, data=plot_data,
                                 suppress_smooth=TRUE, se=FALSE), plot_options))
     if (!show_observations) {
@@ -213,9 +212,9 @@ compare_fits = function(formula, data, model1, model2=NULL,
   observed = NULL
   if (observation.type == "binned") {
     if (prediction_method != "observed" || pred.type != "response") {
-      stop("observation.type='binned' requires prediction_method='observed' and pred.type='response'.", call.=FALSE)
+      stop(gettext("observation.type='binned' requires prediction_method='observed' and pred.type='response'."), call.=FALSE, domain=NA)
     }
-    if (!is.numeric(data[[axis[1]]])) stop("Binned observations require a numeric x predictor.", call.=FALSE)
+    if (!is.numeric(data[[axis[1]]])) stop(gettext("Binned observations require a numeric x predictor."), call.=FALSE, domain=NA)
     matched = compare_fits_binned_observations(models, data, frames, outcome)
     observed = matched$summary
     plot_data[[outcome]] = matched$response
@@ -227,8 +226,7 @@ compare_fits = function(formula, data, model1, model2=NULL,
   if (!logistic_link && observation.type != "binned" && is.numeric(limit_data[[outcome]]) &&
       any(prediction$prediction < min(limit_data[[outcome]]) |
           prediction$prediction > max(limit_data[[outcome]]))) {
-    warning("Some of the model's predicted values are beyond the range of the original y-values. ",
-            "I'm truncating the y-axis to preserve the original scale.")
+    warning(gettext("Some of the model's predicted values are beyond the range of the original y-values. I'm truncating the y-axis to preserve the original scale."), domain=NA)
   }
   attr(prediction, "flexplot_comparison") = TRUE
   attr(prediction, "flexplot_comparison_call") = match.call()
@@ -236,7 +234,7 @@ compare_fits = function(formula, data, model1, model2=NULL,
                               suppress_smooth=TRUE, se=FALSE), plot_options))
   if (observation.type == "binned") {
     if (!is.numeric(p$data[[axis[1]]])) {
-      stop("Binned observations require an x predictor rendered on a numeric axis.", call.=FALSE)
+      stop(gettext("Binned observations require an x predictor rendered on a numeric axis."), call.=FALSE, domain=NA)
     }
     p = compare_fits_binned_layers(p, observed, axis[1], show_observations)
   }

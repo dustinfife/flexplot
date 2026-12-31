@@ -111,8 +111,7 @@ visualize.lm = function(object, plot=c("all", "residuals", "model"), formula = N
   dv_is_factor = check.non.number(data[,outcome])
   all_ivs_factors = all(variable_types(predictors, data)$characters)
   if (dv_is_factor & all_ivs_factors) {
-    stop("Well, darn. You've found a limitation of flexplot. Flexplot cannot use visualize when
-         all your variables are categorical. Sorry!")
+    stop(gettext("Well, darn. You've found a limitation of flexplot. Flexplot cannot use visualize when\n         all your variables are categorical. Sorry!"), domain=NA)
   }
   
   #### use flexplot to visualize a model
@@ -123,23 +122,23 @@ visualize.lm = function(object, plot=c("all", "residuals", "model"), formula = N
     
     #### now decide where things go
     if (length(predictors)>4){
-      message("Note: to visualize more than four variables, I'm going to do an 'added variable plot.'")
+      message(gettext("Note: to visualize more than four variables, I'm going to do an 'added variable plot.'"), domain=NA)
       
       f = stats::formula(object)
-      step3 = added.plot(f, data=d, ...) + labs(title="Analysis Plot")
+      step3 = added.plot(f, data=d, ...) + labs(title=gettext("Analysis Plot"))
       class(step3) <- c("flexplot", class(step3))
       return(step3)
     } else {
       
       
       f = make_flexplot_formula(predictors, outcome, data)
-      step3 = compare_fits(f, data=data, model1=object, ...) + labs(title="Analysis Plot")
+      step3 = compare_fits(f, data=data, model1=object, ...) + labs(title=gettext("Analysis Plot"))
       
       #class(step3) <- c("flexplot", class(step3))
       #return(step3)			
       ### if they have more than two variables, also include a added variable plot
       if (length(terms)>1){
-        step3b = added.plot(f, data=d,...)+ labs(title="Added Variable Plot")
+        step3b = added.plot(f, data=d,...)+ labs(title=gettext("Added Variable Plot"))
         step3 = patchwork::wrap_plots(step3, step3b, ncol=2, widths=c(.6, .4))
         #class(step3) <- c("flexplot", class(step3))
         #return(step3)				
@@ -147,10 +146,10 @@ visualize.lm = function(object, plot=c("all", "residuals", "model"), formula = N
     }
     
   } else if (plot=="all" | plot=="model"){
-    step3 = compare_fits(formula, data=data, model1=object, ...) + labs(title="Analysis Plot")
+    step3 = compare_fits(formula, data=data, model1=object, ...) + labs(title=gettext("Analysis Plot"))
     ### if they have more than two variables, also include a added variable plot
     if (length(terms)>1){
-      step3b = added.plot(f, data=d,...)+ labs(title="Added Variable Plot")
+      step3b = added.plot(f, data=d,...)+ labs(title=gettext("Added Variable Plot"))
       step3 = patchwork::wrap_plots(step3, step3b, ncol=2, widths=c(.6, .4))
     }		
     
@@ -450,7 +449,7 @@ residual.plots = function(data, object,...){
   #### if there's too few levels and it's not categorical
   factors = !sapply(data, function(x) is.factor(x) | is.character(x))
   if (any(levels<5 & factors)){
-    message("Note: one or more of your variables has less than 5 values, yet they're treated as numeric.\n\n")
+    message(gettext("Note: one or more of your variables has less than 5 values, yet they're treated as numeric.\n\n"), domain=NA)
   }
   
   #### extract names
@@ -469,13 +468,13 @@ residual.plots = function(data, object,...){
   histo = ggplot2::ggplot(data=data, aes(x=residuals)) + 
     geom_histogram(fill='lightgray', col='black', bins=min(30, round(levels/2))) +
     theme_bw() + theme(text=element_text(size=14)) +
-    labs(x="Residuals", y = "Count", title="Histogram of Residuals")
+    labs(x=gettext("Residuals"), y = gettext("Count"), title=gettext("Histogram of Residuals"))
   class(histo) = c("flexplot", class(histo))
   if (length(numbers)>0){
     #res.dep = ggplot2::ggplot(data=d, aes(x=fitted, y=residuals)) + geom_point() + geom_smooth(method="loess", se=F) + 
-    #theme_bw() + labs(x="Fitted", y="Residuals", title="Residual Dependence Plot")
+    #theme_bw() + labs(x=gettext("Fitted"), y=gettext("Residuals"), title=gettext("Residual Dependence Plot"))
     res.dep = flexplot(residuals~fitted, data=data,...) + 
-      labs(x="Fitted", y="Residuals", title="Residual Dependence Plot")
+      labs(x=gettext("Fitted"), y=gettext("Residuals"), title=gettext("Residual Dependence Plot"))
     class(res.dep) = c("flexplot", class(res.dep))		
     
   } else {
@@ -485,7 +484,7 @@ residual.plots = function(data, object,...){
   if (length(unique(data$fitted))<7){
     
     sl = flexplot(abs.res~fitted, data=data, method="lm",...) + 
-      labs(x="fitted", y="Absolute Value of Residuals", title="S-L Plot")	
+      labs(x=gettext("fitted"), y=gettext("Absolute Value of Residuals"), title=gettext("S-L Plot"))
     nd = aggregate(abs.res~fitted, data=data, FUN=median)
     # this is necessary bc ggplot converts to ordered factor when there's few levels
     if (is.ordered(sl$data$fitted)) nd[,1] = factor(nd[,1], ordered=T)
@@ -493,7 +492,7 @@ residual.plots = function(data, object,...){
     sl = sl + geom_line(data=nd, col="#bf0303", linewidth=1.5, group=1)
     #class(sl) = c("flexplot", class(sl))		
   } else {
-    sl = flexplot(abs.res~fitted, data=data, method="lm",...)+ labs(x="fitted", y="Absolute Value\nof Residuals", title="S-L Plot")			
+    sl = flexplot(abs.res~fitted, data=data, method="lm",...)+ labs(x=gettext("fitted"), y=gettext("Absolute Value\nof Residuals"), title=gettext("S-L Plot"))
     class(sl) = c("flexplot", class(sl))					
   }
   

@@ -9,11 +9,9 @@ flexplot_related_object = function(data, jitter=NULL,
   
   levs = attr(data, "levels")
   
-  x_label = "Difference"
+  x_label = gettext("Difference")
   if (!is.null(levs) && length(levs) >= 2) {
-    x_label = paste0(
-      "Difference (", levs[2], "-", levs[1], ")"
-    )
+    x_label = gettextf("Difference (%1$s-%2$s)", levs[2], levs[1])
   }
   
   jitter = match_jitter_categorical(jitter)
@@ -31,7 +29,7 @@ flexplot_related_object = function(data, jitter=NULL,
       yintercept=0,
       color="lightgray"
     ) +
-    ggplot2::labs(x=x_label) +
+    ggplot2::labs(x=x_label, y=gettext("Difference")) +
     ggplot2::theme(
       axis.text.x=ggplot2::element_blank(),
       axis.ticks.x=ggplot2::element_blank()

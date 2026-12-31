@@ -212,7 +212,7 @@ glmgeneralizedClass = if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
       }
       if (!is.null(comparison) && self$options$comparisonGraphic) {
         preview = suppressWarnings(tryCatch({
-          if (!is.null(comparison$plotError)) stop(comparison$plotError,call.=FALSE)
+          if (!is.null(comparison$plotError)) stop(comparison$plotError,call.=FALSE,domain=NA)
           roles = flexplot_axis_given(comparison$formula)
           guide = jamovi_glm_plot_guide(list(model=comparison$model1, models=list(comparison$model1, comparison$model2), data=comparison$data),
             roles$axis[1], roles$given[!is.na(roles$given)], style=self$options$comparisonPlotStyle, scale=self$options$comparisonPlotScale)

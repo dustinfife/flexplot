@@ -27,8 +27,7 @@ visualize.glm = function(object, plot=c("all", "residuals", "model"), formula = 
   dv_is_factor = check.non.number(data[,outcome])
   all_ivs_factors = all(variable_types(predictors, data)$characters)
   if (dv_is_factor & all_ivs_factors & !is_logistic) {
-    stop("Well, darn. You've found a limitation of flexplot. Flexplot cannot use visualize when
-         all your variables are categorical. Sorry!")
+    stop(gettext("Well, darn. You've found a limitation of flexplot. Flexplot cannot use visualize when\n         all your variables are categorical. Sorry!"), domain=NA)
   }
   
   #### use flexplot to visualize a model
@@ -39,15 +38,15 @@ visualize.glm = function(object, plot=c("all", "residuals", "model"), formula = 
     
     #### now decide where things go
     if (length(predictors)>4){
-      message("Note: to visualize more than four variables, I'm going to do an 'added variable plot.'")
+      message(gettext("Note: to visualize more than four variables, I'm going to do an 'added variable plot.'"), domain=NA)
       
       f = object$call[[2]]
       if (is_logistic) {
         # For logistic regression with many predictors, still use added variable plot
         # but may need special handling for residuals
-        step3 = added.plot(f, data=d, ...) + labs(title="Analysis Plot")
+        step3 = added.plot(f, data=d, ...) + labs(title=gettext("Analysis Plot"))
       } else {
-        step3 = added.plot(f, data=d, ...) + labs(title="Analysis Plot")
+        step3 = added.plot(f, data=d, ...) + labs(title=gettext("Analysis Plot"))
       }
       class(step3) <- c("flexplot", class(step3))
       return(step3)
@@ -57,10 +56,10 @@ visualize.glm = function(object, plot=c("all", "residuals", "model"), formula = 
       
       if (is_logistic) {
         step3 = visualize_binomial_model(object, f, data, n_bins, overlay_type, ...)
-        step3 = step3 + labs(title="Logistic Regression Analysis")
+        step3 = step3 + labs(title=gettext("Logistic Regression Analysis"))
       } else {
         # Use existing compare.fits for other GLM families
-        step3 = compare_fits(f, data=data, model1=object, ...) + labs(title="Analysis Plot")
+        step3 = compare_fits(f, data=data, model1=object, ...) + labs(title=gettext("Analysis Plot"))
       }
       
       ### if they have more than two variables, also include a added variable plot
@@ -78,14 +77,14 @@ visualize.glm = function(object, plot=c("all", "residuals", "model"), formula = 
   } else if (plot=="all" | plot=="model"){
     if (is_logistic) {
       step3 = visualize_binomial_model(object, formula, data, n_bins, overlay_type, ...)
-      step3 = step3 + labs(title="Logistic Regression Analysis")
+      step3 = step3 + labs(title=gettext("Logistic Regression Analysis"))
     } else {
-      step3 = compare_fits(formula, data=data, model1=object, ...) + labs(title="Analysis Plot")
+      step3 = compare_fits(formula, data=data, model1=object, ...) + labs(title=gettext("Analysis Plot"))
     }
     
     ### if they have more than two variables, also include a added variable plot
     if (length(predictors)>1){
-      step3b = added.plot(formula, data=d, ...)+ labs(title="Added Variable Plot")
+      step3b = added.plot(formula, data=d, ...)+ labs(title=gettext("Added Variable Plot"))
       step3 = patchwork::wrap_plots(step3, step3b, ncol=2, widths=c(.6, .4))
     }		
   }
@@ -189,29 +188,17 @@ logistic_residual_plots = function(data, object, n_bins = 10, plot_type = NULL,.
   
   # 1. Histogram of binned residuals (equivalent to residual histogram)
   histo = flexplot(residual~1, data=binned_data) +
-    labs(
-      title = "Distribution of Binned Residuals",
-      x = "Binned Residuals (Observed - Fitted Proportion)",
-      y = "Count"
-    ) +
+    labs(title=gettext("Distribution of Binned Residuals"), x=gettext("Binned Residuals (Logit Scale)"), y=gettext("Count")) +
     theme_bw()
   
   # 2. Residual dependence plot (binned residuals vs fitted)
   res.dep = flexplot(residual~x_center, data=binned_data) +
-    labs(
-      title = "Binned Residuals vs Predictor",
-      x = "Fitted",
-      y = "Binned Residuals (Logit Scale)"
-    ) +
+    labs(title=gettext("Binned Residuals vs Fitted Values"), x=gettext("Fitted (Logit Scale)"), y=gettext("Binned Residuals (Logit Scale)")) +
     theme_bw()
   
   # 3. Scale-location plot (sqrt of absolute binned residuals vs fitted)
   sl = flexplot(abs_residual~x_center, data=binned_data) +
-    labs(
-      title = "Scale-Location Plot",
-      x = "Fitted", 
-      y = "\u221a|Binned Residuals| (Logit Scale)"
-    ) +
+    labs(title=gettext("Absolute Binned Residuals vs Fitted Values"), x=gettext("Fitted (Logit Scale)"), y=gettext("Absolute Binned Residuals (Logit Scale)")) +
     theme_bw()
   
   # Calculate terms and numbers (similar to what residual.plots might return)

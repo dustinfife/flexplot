@@ -25,7 +25,7 @@ fancifyMyLabels = function(plot, options, formula=NULL){
   # univariate plots
   if (length(options$variables) == 0) {
     x = options$dependent
-    y = "Count"
+    y = gettext("Count")
     # bivariate (or more)
   } else {
     y = options$dependent
@@ -66,7 +66,7 @@ fancifyMyLabels_strings = function(plot, options, formula=NULL){
     x = options$dependent
   }
   if (length(options$variables) == 0 & options$nameY == "") {
-    y = "Count"
+    y = gettext("Count")
   }  
   col = ifelse(options$nameLegend == "", options$variables[2], options$nameLegend)
   lines = col
@@ -442,7 +442,7 @@ theme_it = function(plot, theme) {
   theme <- tolower(theme)
   if (identical(theme, "tron")) theme = "dark"
   if (!theme %in% c("jasp", "black and white", "minimal", "classic", "dark"))
-    stop("Invalid theme provided: ", originalTheme)
+    stop(gettextf("Invalid theme provided: %s", originalTheme), domain=NA)
   
   if (theme == "jasp")
     plot = themeJasp(plot)
@@ -485,4 +485,37 @@ main_effects_2_remove = function(term.labels){
   splits = strsplit(term.labels, ":")
   interactions = unlist(lapply(splits, find.me))
   return(unique(interactions))
+}
+
+
+# Keep model identities stable until all interaction calculations are complete.
+.jaspBaselineLabel <- function(x) {
+  switch(as.character(x),
+         "Baseline: Zero Model" = gettext("Baseline: Zero Model"),
+         "Baseline: Mean Model" = gettext("Baseline: Mean Model"),
+         "Baseline: Full Model" = gettext("Baseline: Full Model"),
+         x)
+}
+
+
+# Labels are applied only after options/data have been used for computation.
+.jaspFamilyLabel <- function(x) {
+  switch(as.character(x),
+         Normal = gettext("normal"),
+         Logistic = gettext("logistic"),
+         Poisson = gettext("poisson"),
+         negativebinomial = gettext("negative binomial"),
+         Gamma = gettext("gamma"),
+         x)
+}
+
+.jaspStorageModeLabel <- function(x) {
+  switch(as.character(x),
+         numeric = gettext("numeric"),
+         character = gettext("character"),
+         logical = gettext("logical"),
+         complex = gettext("complex"),
+         raw = gettext("raw"),
+         list = gettext("list"),
+         x)
 }
