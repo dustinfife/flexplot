@@ -90,11 +90,8 @@ check_model_rows = function(model1, model2, nested) {
   
   # if theyre not the same, give a message
   if (nrow(data_1) != nrow(data_2)) {
-    msg = paste0("Note: your models were fit to two different datasets.\n",
-                 "This is *probably* because you have missing data in one, but not the other.\n",
-                 "I'm going to make the dangerous assumption this is the case and do some ninja moves\n",
-                 " in the background (hiya!). If you don't want me to do this, handle the missing data in advance\n", sep="")
-    message(msg)
+    msg = gettext("Note: your models were fit to two different datasets.\nThis is *probably* because you have missing data in one, but not the other.\nI'm going to make the dangerous assumption this is the case and do some ninja moves\n in the background (hiya!). If you don't want me to do this, handle the missing data in advance\n")
+    message(msg, domain=NA)
     
     ### refit the larger n model with the smaller dataset
     ### note: lme4 requires the datasets to have the same name so I'm refitting both

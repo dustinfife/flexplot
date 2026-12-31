@@ -1,3 +1,16 @@
+# flexplot (development version)
+
+## JASP localization
+
+- Make JASP table/plot labels and complete diagnostic messages translatable,
+  with a Swedish catalogue for the JASP integration and standard R installation
+  resources. Other R/Jamovi messages retain English fallback where untranslated.
+- Translate baseline labels after model-comparison masking, preserving internal
+  keys, family/link codes, user variable names, formulae and numerical results.
+- Correct Q–Q axis descriptions and logit/absolute binned-residual labels; remove
+  the legacy `hello` placeholder footnote. These changes do not alter calculations.
+- Keep opaque error messages and variable names out of implicit gettext lookup.
+
 # flexplot 0.27.0
 
 ## Dependency and fitting-method cleanup

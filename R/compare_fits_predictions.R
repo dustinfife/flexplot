@@ -9,15 +9,11 @@ compare_fits_model_response = function(model, model_name) {
   expected_length = if (inherits(model, "RandomForest")) 2L else 3L
   if (!is.call(response_formula) || length(response_formula) != expected_length ||
       !identical(response_formula[[1]], as.name("~"))) {
-    stop("Cannot inspect the fitted response expression for ", model_name,
-         " (", class(model)[1], "); its response scale cannot be verified.", call.=FALSE)
+    stop(gettextf("Cannot inspect the fitted response expression for %1$s (%2$s); its response scale cannot be verified.", model_name, class(model)[1]), call.=FALSE, domain=NA)
   }
   response = response_formula[[2]]
   if (!is.symbol(response)) {
-    stop("Transformed model responses are unsupported in compare_fits(): ",
-         model_name, " uses response '", paste(deparse(response), collapse=" "),
-         "'. Predictions may be on a different scale from the plotted outcome. ",
-         "Use models with the same untransformed response variable.", call.=FALSE)
+    stop(gettextf("Transformed model responses are unsupported in compare_fits(): %1$s uses response '%2$s'. Predictions may be on a different scale from the plotted outcome. Use models with the same untransformed response variable.", model_name, paste(deparse(response), collapse=" ")), call.=FALSE, domain=NA)
   }
   as.character(response)
 }
@@ -27,8 +23,7 @@ compare_fits_model_response = function(model, model_name) {
 compare_fits_model_terms = function(model) {
   terms = tryCatch(get_terms(model), error=identity)
   if (inherits(terms, "error") || length(terms$response) != 1) {
-    stop("Cannot recover model variables for class '", class(model)[1],
-         "'. A compatible model/formula adapter is required.", call.=FALSE)
+    stop(gettextf("Cannot recover model variables for class '%s'. A compatible model/formula adapter is required.", class(model)[1]), call.=FALSE, domain=NA)
   }
   terms
 }
@@ -52,13 +47,12 @@ compare_fits_model_frame = function(model) {
   if (inherits(model, "randomForest")) {
     frame = extract_data_from_fitted_object(model)
     ids = names(model$predicted)
-    if (is.null(ids)) stop("Cannot identify the random forest estimation rows.", call.=FALSE)
+    if (is.null(ids)) stop(gettext("Cannot identify the random forest estimation rows."), call.=FALSE, domain=NA)
     return(frame[match(ids, rownames(frame)), , drop=FALSE])
   }
   frame = tryCatch(stats::model.frame(model), error=identity)
   if (inherits(frame, "error") || !is.data.frame(frame)) {
-    stop("Cannot reliably identify estimation observations for model class '",
-         class(model)[1], "'. Supply a model with a recoverable model frame.", call.=FALSE)
+    stop(gettextf("Cannot reliably identify estimation observations for model class '%s'. Supply a model with a recoverable model frame.", class(model)[1]), call.=FALSE, domain=NA)
   }
   frame
 }
@@ -83,11 +77,7 @@ compare_fits_validate_binomial_coding = function(models, data, outcome) {
   expected = encodings[[first]]
   for (i in binomial[-1]) {
     if (identical(expected,encodings[[i]])) next
-    stop("Compared binomial models use different success coding: model",first,
-      " uses levels [",paste(expected,collapse=", "),"], whereas model",i,
-      " uses [",paste(encodings[[i]],collapse=", "),"]. ",
-      "The first level is failure; the remaining level is success. ",
-      "Refit both models using the same outcome level order and success event.",call.=FALSE)
+    stop(gettextf("Compared binomial models use different success coding: model%1$s uses levels [%2$s], whereas model%3$s uses [%4$s]. The first level is failure; the remaining level is success. Refit both models using the same outcome level order and success event.", first, paste(expected, collapse=", "), i, paste(encodings[[i]], collapse=", ")), call.=FALSE, domain=NA)
   }
   supplied = data[[outcome]]
   if (is.factor(supplied)) {
@@ -102,19 +92,14 @@ compare_fits_validate_binomial_coding = function(models, data, outcome) {
     actual = c("0","1")
   } else return(invisible(NULL))
   if (identical(expected,actual)) return(invisible(NULL))
-  stop("Binomial outcome coding for '",outcome,"' in 'data' does not match model",first,
-    ". Fitted outcome levels are [",paste(expected,collapse=", "),
-    "] (success: ",paste(expected[-1],collapse=", "),
-    "), but supplied data uses [",paste(actual,collapse=", "),"]. ",
-    "Restore the fitted outcome level order in data, or refit both models with the desired coding. ",
-    "Changing only the ordered-factor attribute is allowed.",call.=FALSE)
+  stop(gettextf("Binomial outcome coding for '%1$s' in 'data' does not match model%2$s. Fitted outcome levels are [%3$s] (success: %4$s), but supplied data uses [%5$s]. Restore the fitted outcome level order in data, or refit both models with the desired coding. Changing only the ordered-factor attribute is allowed.", outcome, first, paste(expected, collapse=", "), paste(expected[-1], collapse=", "), paste(actual, collapse=", ")), call.=FALSE, domain=NA)
 }
 
 compare_fits_matching_rows = function(model, data) {
   frame = compare_fits_model_frame(model)
   ids = rownames(frame)
   if (is.null(ids) || anyDuplicated(ids)) {
-    stop("Cannot identify unique estimation observations for this model.", call.=FALSE)
+    stop(gettext("Cannot identify unique estimation observations for this model."), call.=FALSE, domain=NA)
   }
   matched = match(rownames(data), ids)
   present = which(!is.na(matched))
@@ -127,7 +112,7 @@ compare_fits_matching_rows = function(model, data) {
   }
   shared = intersect(names(frame), names(candidate))
   if (length(shared) == 0) {
-    stop("Cannot verify observation identities against the model's estimation data.", call.=FALSE)
+    stop(gettext("Cannot verify observation identities against the model's estimation data."), call.=FALSE, domain=NA)
   }
   for (variable in shared) {
     original = frame[[variable]][matched[present]]
@@ -137,8 +122,7 @@ compare_fits_matching_rows = function(model, data) {
       supplied = candidate[[variable]][present, , drop=FALSE]
     }
     if (!isTRUE(all.equal(as.character(original), as.character(supplied)))) {
-      stop("Cannot align model observations with 'data': row identities or values differ. ",
-           "Supply the original observations with their original row names.", call.=FALSE)
+      stop(gettext("Cannot align model observations with 'data': row identities or values differ. Supply the original observations with their original row names."), call.=FALSE, domain=NA)
     }
   }
   !is.na(matched)
@@ -146,12 +130,12 @@ compare_fits_matching_rows = function(model, data) {
 
 compare_fits_sample = function(data, models, variables) {
   missing = setdiff(variables, names(data))
-  if (length(missing)) stop("Variables missing from 'data': ", paste(missing, collapse=", "), call.=FALSE)
+  if (length(missing)) stop(gettextf("Variables missing from 'data': %s", paste(missing, collapse=", ")), call.=FALSE, domain=NA)
   eligible = stats::complete.cases(data[variables])
   for (model in models) eligible = eligible & compare_fits_matching_rows(model, data)
   data = data[eligible, , drop=FALSE]
   if (nrow(data) == 0) {
-    stop("The models have no common eligible estimation observations in 'data'.", call.=FALSE)
+    stop(gettext("The models have no common eligible estimation observations in 'data'."), call.=FALSE, domain=NA)
   }
   data
 }
@@ -160,13 +144,12 @@ compare_fits_numeric_predictions = function(values) {
   if (is.factor(values) || is.character(values)) {
     converted = suppressWarnings(as.numeric(as.character(values)))
     if (anyNA(converted)) {
-      stop("Averaging predicted category labels is unsupported. Use a model/prediction type ",
-           "that returns numeric responses or binary probabilities.", call.=FALSE)
+      stop(gettext("Averaging predicted category labels is unsupported. Use a model/prediction type that returns numeric responses or binary probabilities."), call.=FALSE, domain=NA)
     }
     values = converted
   }
   if (!is.numeric(values) || is.matrix(values) || any(!is.finite(values))) {
-    stop("The prediction method must return one finite numeric prediction per observation.", call.=FALSE)
+    stop(gettext("The prediction method must return one finite numeric prediction per observation."), call.=FALSE, domain=NA)
   }
   unname(values)
 }
@@ -178,11 +161,11 @@ compare_fits_prediction_frame = function(model, data, re, pred.type, label, sing
     generate_predictions(model, re=re, pred.values=data, pred.type=pred.type, report.se=FALSE)
   }
   if (!all(c("prediction", "model") %in% names(predicted))) {
-    stop("The model's prediction method did not return scalar 'prediction' and 'model' columns.", call.=FALSE)
+    stop(gettext("The model's prediction method did not return scalar 'prediction' and 'model' columns."), call.=FALSE, domain=NA)
   }
   if (!inherits(model, "merMod") && .row_names_info(predicted, type=1) > 0 &&
       !identical(rownames(predicted), rownames(data))) {
-    stop("Prediction row identities do not match the supplied observations; refusing to reorder rows.", call.=FALSE)
+    stop(gettext("Prediction row identities do not match the supplied observations; refusing to reorder rows."), call.=FALSE, domain=NA)
   }
   if (re && !single_model && inherits(model, "merMod")) {
     predicted = predicted[predicted$model == "random effects", , drop=FALSE]
@@ -191,7 +174,7 @@ compare_fits_prediction_frame = function(model, data, re, pred.type, label, sing
   for (type in unique(as.character(predicted$model))) {
     block = predicted[as.character(predicted$model) == type, , drop=FALSE]
     if (nrow(block) != nrow(data)) {
-      stop("Predictions do not align with the supplied observations; refusing to recycle rows.", call.=FALSE)
+      stop(gettext("Predictions do not align with the supplied observations; refusing to recycle rows."), call.=FALSE, domain=NA)
     }
     frame = data
     frame$prediction = compare_fits_numeric_predictions(block$prediction)
@@ -234,7 +217,7 @@ compare_fits_reference = function(models, data, formula, re, pred.type, model_la
 compare_fits_gradient = function(model, data, pred.type) {
   if (!inherits(model, "lm") || inherits(model, "rlm") ||
       !pred.type %in% c("response", "link")) {
-    stop("report.se=TRUE is supported for lm and glm response/link predictions only.", call.=FALSE)
+    stop(gettext("report.se=TRUE is supported for lm and glm response/link predictions only."), call.=FALSE, domain=NA)
   }
   matrix = stats::model.matrix(stats::delete.response(stats::terms(model)), data,
                                 contrasts.arg=model$contrasts, xlev=model$xlevels)

@@ -213,7 +213,7 @@ glmbasicClass = if (requireNamespace('jmvcore')) R6::R6Class(
             # Legacy line/center options remain readable but do not select a
             # second smoother or observed-group summary for a fitted model.
             tryCatch({
-                if (!is.null(image$state$plotError)) stop(image$state$plotError,call.=FALSE)
+                if (!is.null(image$state$plotError)) stop(image$state$plotError,call.=FALSE,domain=NA)
                 formula = image$state$formula
                 data = image$state$data
                 mod = lm(formula, data=data)

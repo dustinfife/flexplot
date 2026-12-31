@@ -36,22 +36,25 @@ check_variables_in_lm = function(formula, lm_formula, check_both = FALSE){
   
   # make sure the outcome variable is the same
   if (all.vars(formula)[1] != all.vars(lm_formula)[1]) {
-    msg = paste0("Your outcome variable for your model (", all.vars(lm_formula)[1], 
-                 ") is not the same as your outcome variable for your avp (", all.vars(formula)[1], ")")
-    stop(msg)
+    msg = gettextf("Your outcome variable for your model (%1$s) is not the same as your outcome variable for your avp (%2$s)",
+                   all.vars(lm_formula)[1], all.vars(formula)[1])
+    stop(paste0(msg, collapse=""), domain=NA)
   }
   
   # make sure it's a valid formula
   if (!rlang::is_bare_formula(lm_formula)) {
-    stop("You need to specify a valid formula for added variable plots")
+    stop(gettext("You need to specify a valid formula for added variable plots"), domain=NA)
   }
   
   if (check_both) {
     #make sure all the variables in lm are the same as avp
     if (!all(all.vars(formula) %in% all.vars(lm_formula) )) {
-      msg = paste0("One or more of the variables provided in the lm formula (", deparse(lm_formula),
-                   ") don't match your plotting formula (", deparse(formula), ")")
-      stop(msg)
+      modelFormula = deparse(lm_formula)
+      plotFormula = deparse(formula)
+      formatLength = max(length(modelFormula), length(plotFormula))
+      msg = gettextf("One or more of the variables provided in the lm formula (%1$s) don't match your plotting formula (%2$s)",
+                     rep_len(modelFormula, formatLength), rep_len(plotFormula, formatLength))
+      stop(paste0(msg, collapse=""), domain=NA)
     }
   }
   return(NULL)
@@ -62,9 +65,9 @@ find_variable_of_interest = function(predictors, x=NULL) {
   if (is.null(x)) return(predictors[length(predictors)])
   
   # make sure x is in the data
-  if (is.numeric(x) & x>length(predictors)) stop("Oops! You're asking for a variable position that is larger than the number of predictors in your formula! Pick a smaller number for x.")
+  if (is.numeric(x) & x>length(predictors)) stop(gettext("Oops! You're asking for a variable position that is larger than the number of predictors in your formula! Pick a smaller number for x."), domain=NA)
   if (is.numeric(x)) return(predictors[x])
-  if (x %!in% predictors) stop(paste0("Oops! I can't find the variable ", x, " in your formula"))
+  if (x %!in% predictors) stop(gettextf("Oops! I can't find the variable %s in your formula", x), domain=NA)
   return(x)
 }
 
@@ -78,7 +81,7 @@ prep_data_for_avp = function(data, variables) {
   miss.vals = sapply(data[,variables], function(x) sum(is.na(x)))
   miss.vals = miss.vals[miss.vals>0]
   if (length(miss.vals)!=0){
-    warning("Note: I'm removing missing values so the function will work.")
+    warning(gettext("Note: I'm removing missing values so the function will work."), domain=NA)
     data = na.omit(data[,variables])
   }
   return(data)

@@ -3,7 +3,7 @@ jamovi_glm_generalized_comparison = function(options, data) {
   formulas = lapply(seq_len(2L), function(i) tryCatch(
     if (i == 1L) jamovi_glm_generalized_formula(options, data) else
       jamovi_glm_generalized_formula(options, data, options$comparisonTerms, options$comparisonQuadratic),
-    error=function(error) stop("Model ", i, " specification: ", conditionMessage(error), call.=FALSE)))
+    error=function(error) stop(gettextf("Model %1$s specification: %2$s", i, conditionMessage(error)), call.=FALSE, domain=NA)))
   family_name = jamovi_glm_family(options,data)
   variables = unique(unlist(lapply(formulas, all.vars)))
   common = stats::complete.cases(data[, variables, drop=FALSE])
@@ -12,9 +12,9 @@ jamovi_glm_generalized_comparison = function(options, data) {
   eligible = data[common, , drop=FALSE]
   if (!nrow(eligible)) stop("No complete observations are available for both models.", call.=FALSE)
   primary = tryCatch(jamovi_glm_generalized_fit(options, eligible, formulas[[1]],family_name=family_name),
-    error=function(error) stop("Model 1: ", conditionMessage(error), call.=FALSE))
+    error=function(error) stop(gettextf("Model 1: %s", conditionMessage(error)), call.=FALSE, domain=NA))
   secondary = tryCatch(jamovi_glm_generalized_fit(options, eligible, formulas[[2]],family_name=family_name),
-    error=function(error) stop("Model 2: ", conditionMessage(error), call.=FALSE))
+    error=function(error) stop(gettextf("Model 2: %s", conditionMessage(error)), call.=FALSE, domain=NA))
   # Fit helpers receive the common sample; reporting refers to the original input.
   primary$omitted = nrow(data)-nrow(primary$data)
   model1 = primary$model
@@ -86,7 +86,7 @@ jamovi_glm_comparison_emphasis = function(plot) {
 }
 
 jamovi_glm_generalized_comparison_plot = function(state, se=TRUE, style="auto", scale="probability") {
-  if (!is.null(state$plotError)) stop(state$plotError,call.=FALSE)
+  if (!is.null(state$plotError)) stop(state$plotError,call.=FALSE,domain=NA)
   model1 = state$model1
   model2 = state$model2
   x = flexplot_axis_given(state$formula)$axis[1]

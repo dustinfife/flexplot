@@ -11,7 +11,7 @@ flexplot_panel_variables_object = function(given, break.me) {
   # Preserve the existing orientation: second conditioning variable in rows,
   # first in columns. A blank first variable denotes rows only.
   if (identical(given[1], "") && (length(given2) < 2 || is.na(given2[2]))) {
-    stop("A row facet variable is required after a blank first variable.")
+    stop(gettext("A row facet variable is required after a blank first variable."), domain=NA)
   }
   
   if (identical(given[1], "")) {

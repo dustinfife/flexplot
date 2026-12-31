@@ -25,7 +25,7 @@ jamovi_mixed_cas_comparison = function(state, x, panels=NULL, group=NULL, ghost=
   }
   plots = lapply(seq_along(models),function(i) tryCatch(
     cas_render_model(formula,models[[i]],frames[[i]]),
-    error=function(error) stop("Model ",i," CAS: ",conditionMessage(error),call.=FALSE)))
+    error=function(error) stop(gettextf("Model %1$s CAS: %2$s", i, conditionMessage(error)), call.=FALSE, domain=NA)))
   for (i in seq_along(plots)) for (layer in plots[[i]]$layers) {
     if (!is.data.frame(layer$data) || !"prediction" %in% names(layer$data)) next
     if (inherits(layer$geom,"GeomLine")) {

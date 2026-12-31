@@ -49,7 +49,7 @@
 logistic_coefficients = function(model, location = .5) {
   if (length(location) != 1L || !is.numeric(location) || is.na(location) ||
       !is.finite(location) || location <= 0 || location >= 1) {
-    stop("location must be a probability strictly between 0 and 1.", call.=FALSE)
+    stop(gettext("location must be a probability strictly between 0 and 1."), call.=FALSE, domain=NA)
   }
   info = gather_model_info(model)
   summaries = lapply(info$variables, compute_logistic_summary_for_variable,
@@ -108,7 +108,7 @@ return_logistic_coefficients = function(model) {
   # Determine if it's a glm or glmer model
   mod_class = class(model)
   link      = family(model)$link
-  if (!("logit" %in% link)) stop("Model must be a logistic regression model")
+  if (!("logit" %in% link)) stop(gettext("Model must be a logistic regression model"), domain=NA)
   if ("glmerMod" %in% mod_class) return (lme4::fixef(model))
   if ("glm"      %in% mod_class) return (coef(model))
 }
@@ -132,9 +132,7 @@ return_averages = function(model, not_included, shutup=FALSE) {
   factors = return_factors_names(model)
 
   if (!shutup){
-    message(paste0("\nNote: You didn't specify predictions for:\n      ",
-                   paste0(not_included, collapse=","),
-                   "\nI'm going to predict the average for quantitative variables and take the first level of categorical predictors.\n\n"))
+    message(gettextf("\nNote: You didn't specify predictions for:\n      %s\nI'm going to predict the average for quantitative variables and take the first level of categorical predictors.\n\n", paste0(not_included, collapse=",")), domain=NA)
   }
 
   # return averages
@@ -514,7 +512,7 @@ populate_estimates_numeric = function(object, numbers=NULL) {
   
   # give an error message if they're not the same
   if (length(vars) != length(numeric_coefficient)) {
-    stop("Hmmm. It looks like one of your coefficients is NA. Did you include a predictor with no variability?")
+    stop(gettext("Hmmm. It looks like one of your coefficients is NA. Did you include a predictor with no variability?"), domain=NA)
   }
   
   #### get upper and lower using matrix multiplication

@@ -57,7 +57,7 @@ model_comparison_table = function(model1, model2, m1.name="Full", m2.name="Reduc
   # Refit REML mixed models using ML for model comparison
   if (inherits(model1, "lmerMod") && inherits(model2, "lmerMod")) {
     if (lme4::isREML(model1) || lme4::isREML(model2)) {
-      message("Refitting REML models with ML for model comparison.")
+      message(gettext("Refitting REML models with ML for model comparison."), domain=NA)
     }
     
     if (lme4::isREML(model1)) {
@@ -76,7 +76,7 @@ model_comparison_table = function(model1, model2, m1.name="Full", m2.name="Reduc
   
   # check if AIC is infinity (can be when you have a poisson)
   if(is.infinite(AIC(model1)) | is.infinite(AIC(model2))) {
-    message("Your AIC is infinite. I can't be sure why, but it may be because you tried to fit continuous data with a poisson model? If so, use a Gamma and try again.\n")
+    message(gettext("Your AIC is infinite. I can't be sure why, but it may be because you tried to fit continuous data with a poisson model? If so, use a Gamma and try again.\n"), domain=NA)
     return(NULL)
   }
   

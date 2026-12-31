@@ -4,7 +4,7 @@ flexplot_object_axis = function(data, axis) {
 
   binned = paste0(axis[2], "_binned")
   if (!binned %in% names(data)) {
-    stop("Expected binned second-axis variable: ", binned)
+    stop(gettextf("Expected binned second-axis variable: %s", binned), domain=NA)
   }
 
   axis[2] = binned

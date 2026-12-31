@@ -32,7 +32,7 @@ geom_jitterd <- function(mapping = NULL, data = NULL,
             inherit.aes = TRUE) {
  if (!missing(width) || !missing(height)) {
   if (!missing(position)) {
-   stop("You must specify either `position` or `width`/`height`.", call. = FALSE)
+   stop(gettext("You must specify either `position` or `width`/`height`."), call. = FALSE, domain=NA)
   }
 position <- position_jitterd(width = width, height = height, quad.points=quad.points)
  }
@@ -110,7 +110,7 @@ PositionJitterdodged <- ggplot2::ggproto("PositionJitterdodged", ggplot2::Positi
       #Adjust the x transformation based on the number of 'dodge' variables
       dodgecols <- intersect(c("fill", "colour", "linetype", "shape", "size", "alpha"), colnames(data))
       if (length(dodgecols) == 0) {
-        stop("`position_jitterdodged()` requires at least one aesthetic to dodge by", call. = FALSE)
+        stop(gettext("`position_jitterdodged()` requires at least one aesthetic to dodge by"), call. = FALSE, domain=NA)
       }
       ndodge    <- lapply(data[dodgecols], levels)  #returns NULL for numeric, i.e. non-dodge layers
       ndodge    <- length(unique(unlist(ndodge)))
@@ -439,7 +439,7 @@ collide <- function(data, width = NULL, name, strategy,
   intervals <- intervals[!is.na(intervals)]
   
   if (length(unique(intervals)) > 1 & any(diff(scale(intervals)) < -1e-6)) {
-    warning(name, " requires non-overlapping x intervals", call. = FALSE)
+    warning(gettextf("%s requires non-overlapping x intervals", name), call.=FALSE, domain=NA)
     # This is where the algorithm from [L. Wilkinson. Dot plots.
     # The American Statistician, 1999.] should be used
   }
@@ -452,7 +452,7 @@ collide <- function(data, width = NULL, name, strategy,
     data$y <- data$ymax
     data
   } else {
-    stop("Neither y nor ymax defined")
+    stop(gettext("Neither y nor ymax defined"), domain=NA)
   }
 }
 

@@ -28,8 +28,8 @@ glinmod_jasp<- function(jaspResults, dataset, options) {
         (is.numeric(response) || is.logical(response)) &&
           length(observed) > 0L && all(observed %in% c(0, 1))
       }
-      if (!valid) stop("Logistic regression requires a numeric 0/1 outcome or a categorical outcome with exactly two observed levels.",
-                        call.=FALSE)
+      if (!valid) stop(gettext("Logistic regression requires a numeric 0/1 outcome or a categorical outcome with exactly two observed levels."),
+                        call.=FALSE, domain=NA)
     }
     
     #### modify dataset to convert to numeric (where applicable)
@@ -81,7 +81,7 @@ glinmod_jasp<- function(jaspResults, dataset, options) {
 .glinmod_univariate_plot <- function(jaspResults, options, ready, dataset) {
   
   ### create plot options
-  uniplot <- createJaspPlot(title = "Univariate Plots",  width = 900, height = 500)
+  uniplot <- createJaspPlot(title = gettext("Univariate Plots"),  width = 900, height = 500)
   
   ### what options should change the flexplot?
   uniplot$dependOn(c("dependent", "variables", "theme", "univariates"))
@@ -96,12 +96,12 @@ glinmod_jasp<- function(jaspResults, dataset, options) {
   all.variables = c(encodeColNames(options$dependent), encodeColNames(options$variables))
   
   a = theme_it(flexplot(make.formula(encodeColNames(options$dependent), "1"), dataset), options$theme)
-  a = a + labs(y="Count", x=(options$dependent))
+  a = a + labs(y=gettext("Count"), x=(options$dependent))
   plot.list = list(a)
   plot.list[[1]] = a
   for (i in 2:length(all.variables)){
     p = theme_it(flexplot(make.formula(encodeColNames(options$variables[i-1]), "1"), dataset), options$theme)
-    p = p + labs(y="Count", x=options$variables[i-1])
+    p = p + labs(y=gettext("Count"), x=options$variables[i-1])
     plot.list[[i]] = p
   }
 
@@ -121,7 +121,7 @@ glinmod_jasp<- function(jaspResults, dataset, options) {
 .glinmod_model_plot <- function(jaspResults, options, ready, dataset) {
   
   ### create plot options
-  modelplot <- createJaspPlot(title = "Plot of the Statistical Model",  width = 900, height = 500)
+  modelplot <- createJaspPlot(title = gettext("Plot of the Statistical Model"),  width = 900, height = 500)
   
   ### what options should change the flexplot?
   modelplot$dependOn(c("dependent", "variables", "interactions", "family", "ghost", "theme"))
@@ -167,7 +167,7 @@ glinmod_jasp<- function(jaspResults, dataset, options) {
 
 # create tables -----------------------------------------------------------
 .create_glinmod_coefs <- function(jaspResults, options, ready) {
-  glinmod_table_fixed <- createJaspTable(title = "Parameter Estimates")
+  glinmod_table_fixed <- createJaspTable(title = gettext("Parameter Estimates"))
   
   ### which options are required
   glinmod_table_fixed$dependOn(c("variables", "dependent", "rvariables", "ests", "interactions"))
@@ -176,10 +176,10 @@ glinmod_jasp<- function(jaspResults, dataset, options) {
   glinmod_table_fixed$addCitation("Fife, D. A. (2019). Flexplot: graphically-based data analysis. https://doi.org/10.31234/osf.io/kh9c3 [Computer software].")
   
   ### build the table structure
-  glinmod_table_fixed$addColumnInfo(name = "var",      title = "Variable",   type = "string", combine = TRUE)
-  glinmod_table_fixed$addColumnInfo(name = "est",    title = "Estimate",       type = "number", format = "dp:2", combine = TRUE)		
-  glinmod_table_fixed$addColumnInfo(name = "sterr",    title = "Standard Error",       type = "number", format = "dp:2", combine = TRUE)		
-  glinmod_table_fixed$addColumnInfo(name = "z",      title = "z-statistic",    type = "number", format = "dp:2", combine = TRUE)	
+  glinmod_table_fixed$addColumnInfo(name = "var",      title = gettext("Variable"),   type = "string", combine = TRUE)
+  glinmod_table_fixed$addColumnInfo(name = "est",    title = gettext("Estimate"),       type = "number", format = "dp:2", combine = TRUE)
+  glinmod_table_fixed$addColumnInfo(name = "sterr",    title = gettext("Standard Error"),       type = "number", format = "dp:2", combine = TRUE)
+  glinmod_table_fixed$addColumnInfo(name = "z",      title = gettext("z-statistic"),    type = "number", format = "dp:2", combine = TRUE)
   
   ### store the table structure
   jaspResults[["glinmod_table_fixed"]] <- glinmod_table_fixed
@@ -192,7 +192,8 @@ glinmod_jasp<- function(jaspResults, dataset, options) {
     "Gamma" = "inverse"
   )
   
-  message <- paste0("Note: the default link for ", tolower(options$family), " was used (the ", family[[options$family]], " function).")
+  message <- gettextf("Note: the default link for %1$s was used (the %2$s function).",
+                      .jaspFamilyLabel(options$family), family[[options$family]])
   glinmod_table_fixed$addFootnote(message)  
   
   ### return the table
@@ -278,8 +279,8 @@ glinmod_jasp<- function(jaspResults, dataset, options) {
 .check_glinmod_error = function(dataset, options){
   
   # check length of variables
-  if ((options$dependent == "" & length(options$paneledVars)>0) | (options$dependent == "" & length(options$variables)>0)) .quitAnalysis("You must specify a dependent variable to view a graphic")
-  if (options$dependent != "" & length(options$paneledVars)>0) .quitAnalysis("You must have at least one independent variable to do paneling")
+  if ((options$dependent == "" & length(options$paneledVars)>0) | (options$dependent == "" & length(options$variables)>0)) .quitAnalysis(gettext("You must specify a dependent variable to view a graphic"))
+  if (options$dependent != "" & length(options$paneledVars)>0) .quitAnalysis(gettext("You must have at least one independent variable to do paneling"))
   
 }
 

@@ -200,8 +200,7 @@ cas_fixed_curve = function(m, d, xvar, moderators=character(), display_data=d) {
 cas_predict_fixed = function(m, newdata) {
   prediction = tryCatch(stats::predict(m, newdata=newdata, re.form=NA), error=identity)
   if (inherits(prediction, "error")) {
-    stop("CAS fixed-effects prediction failed for this model/predictor structure: ",
-         conditionMessage(prediction), call.=FALSE)
+    stop(gettextf("CAS fixed-effects prediction failed for this model/predictor structure: %s", conditionMessage(prediction)), call.=FALSE, domain=NA)
   }
   if (!is.numeric(prediction) || length(prediction) != nrow(newdata) || any(!is.finite(prediction))) {
     stop("CAS requires one finite fixed-effects prediction per profile row; check the requested predictor domain.", call.=FALSE)

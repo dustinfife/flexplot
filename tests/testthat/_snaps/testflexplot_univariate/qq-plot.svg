@@ -1011,8 +1011,8 @@
 <polyline points='32.50,469.23 35.24,469.23 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
 <polyline points='32.50,327.02 35.24,327.02 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
 <polyline points='32.50,184.81 35.24,184.81 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
-<text x='374.88' y='568.24' text-anchor='middle' style='font-size: 11.00px; font-family: sans;' textLength='29.98px' lengthAdjust='spacingAndGlyphs'>speed</text>
-<text transform='translate(13.05,297.03) rotate(-90)' text-anchor='middle' style='font-size: 11.00px; font-family: sans;' textLength='5.50px' lengthAdjust='spacingAndGlyphs'>y</text>
+<text x='374.88' y='568.24' text-anchor='middle' style='font-size: 11.00px; font-family: sans;' textLength='103.95px' lengthAdjust='spacingAndGlyphs'>Theoretical Quantiles</text>
+<text transform='translate(13.05,297.03) rotate(-90)' text-anchor='middle' style='font-size: 11.00px; font-family: sans;' textLength='132.10px' lengthAdjust='spacingAndGlyphs'>Sample Quantiles of speed</text>
 <text x='35.24' y='14.56' style='font-size: 13.20px; font-family: sans;' textLength='39.63px' lengthAdjust='spacingAndGlyphs'>qq plot</text>
 </g>
 </svg>

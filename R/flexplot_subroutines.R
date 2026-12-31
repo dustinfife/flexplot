@@ -38,7 +38,7 @@ rewrite_formula_function = function(expr, data, formula_env) {
   value = eval(expr, envir=data, enclos=formula_env)
   
   if (length(value) != nrow(data)) {
-    stop("Formula transformation must return one value per data row.")
+    stop(gettext("Formula transformation must return one value per data row."), domain=NA)
   }
   
   data[[variable_names]] = value
@@ -179,9 +179,9 @@ modify_related_data = function(data, related, axis, outcome, variables) {
   g2 = data[data[, axis[1]]==levs[2], outcome]		
   
   ### error checking
-  if (length(variables)!=2) stop("Currently, the 'related' option is only available when there's a single predictor.")
-  if (length(levs)!=2) stop("Sorry, I can only accept two levels of the grouping variable when related=T.")
-  if (length(g1) != length(g2)) stop("Sorry, the length of the two groups are not the same. I can only create difference scores when the group sizes are identical.")
+  if (length(variables)!=2) stop(gettext("Currently, the 'related' option is only available when there's a single predictor."), domain=NA)
+  if (length(levs)!=2) stop(gettext("Sorry, I can only accept two levels of the grouping variable when related=T."), domain=NA)
+  if (length(g1) != length(g2)) stop(gettext("Sorry, the length of the two groups are not the same. I can only create difference scores when the group sizes are identical."), domain=NA)
   
   lab = paste0("Difference (",levs[2], "-", levs[1], ')')
   data = data.frame(Difference=g2-g1)
@@ -299,17 +299,17 @@ flexplot_modify_data = function(formula = NULL, data, related = FALSE, variables
 flexplot_errors = function(variables, data, axis){
   
   if (is.null(data)){
-    stop("Howdy! Looks like you forgot to include a dataset! Kinda hard to plot something with no data. Or so I've heard. What do I know? I'm just a computer. ")
+    stop(gettext("Howdy! Looks like you forgot to include a dataset! Kinda hard to plot something with no data. Or so I've heard. What do I know? I'm just a computer. "), domain=NA)
   }
   
   if (any(duplicated(variables))){
     dup = variables[duplicated(variables)]
-    stop(paste0("You know what? It seems you have, my dear user, tried using a variable more than once (specifically, ", dup, "). That's not something I can do! \n\nBut we can still be friends"))
+    stop(paste0(gettextf("You know what? It seems you have, my dear user, tried using a variable more than once (specifically, %s). That's not something I can do! \n\nBut we can still be friends", dup), collapse=""), domain=NA)
   }
   
   if (!all(variables %in% names(data))){
     not.there = variables[which(!(variables %in% names(data)))]
-    stop(paste0("Ru oh! Somebody done made a mistake! Looks like you either spelled something wrong, or included a variable not in your dataset! Have you considered spellcheck? (Oh, btw, it was the variable(s) ", paste0(not.there, collapse=","), " that caused a problem"))
+    stop(gettextf("Ru oh! Somebody done made a mistake! Looks like you either spelled something wrong, or included a variable not in your dataset! Have you considered spellcheck? (Oh, btw, it was the variable(s) %s that caused a problem", paste0(not.there, collapse=",")), domain=NA)
   }
 
 }
@@ -325,10 +325,7 @@ check_error_for_logistic = function(variables, data, method, axis,
   
   if (is.numeric(data[[axis[1]]]) || is.ordered(data[[axis[1]]])) return(NULL)
   
-  stop(
-    "Logistic regression with a categorical predictor requires ",
-    "a magnet plot."
-  )
+  stop(gettext("Logistic regression with a categorical predictor requires a magnet plot."), domain=NA)
 }
 
 prepare_magnet_data = function(data, outcome, axis, given = NA) {
@@ -341,7 +338,7 @@ prepare_magnet_data = function(data, outcome, axis, given = NA) {
   
   # Use existing 0/1 outcome coding
   if (!all(stats::na.omit(data[[outcome]]) %in% c(0, 1))) {
-    stop("Magnet plots require an outcome coded 0/1.")
+    stop(gettext("Magnet plots require an outcome coded 0/1."), domain=NA)
   }
   
   data = data |>
@@ -434,11 +431,11 @@ flexplot_create_breaks = function(break.me, breaks, data, labels, bins=3){
     
     #### bark at them if they forgot to name their breaks
     if (is.null(named.breaks)){	
-      stop("You must name your breaks if you provide them. Be sure to do that. (e.g., breaks = list(variable1=c(5, 10, 15)), variable2=c(0,1,2))")
+      stop(gettext("You must name your breaks if you provide them. Be sure to do that. (e.g., breaks = list(variable1=c(5, 10, 15)), variable2=c(0,1,2))"), domain=NA)
       
       #### make sure they spelled breaks right and such
     } else if (any(!is.na(named.breaks)) && any(!named.breaks %in% break.me)){
-      stop("I can't find ", named.breaks, " in your list of variables to be binned (", paste0(break.me, collapse=","), "). Did you spell everything right?")
+      stop(gettextf("I can't find %1$s in your list of variables to be binned (%2$s). Did you spell everything right?", paste0(named.breaks, collapse=""), paste0(break.me, collapse=",")), domain=NA)
     }
     
     #### make an empty list if they don't provide breaks
@@ -491,7 +488,7 @@ formula_axis_names = function(expr) {
     return(unlist(lapply(as.list(expr)[-1], formula_axis_names), use.names=FALSE))
   }
   if (is.numeric(expr)) return(as.character(expr))
-  stop("Plot axes must be column names joined with + after formula transformations.", call.=FALSE)
+  stop(gettext("Plot axes must be column names joined with + after formula transformations."), call.=FALSE, domain=NA)
 }
 
 #expect_true(nrow(flexplot_delete_na(exercise_data, "muscle.gain.missing"))==167)
@@ -548,7 +545,7 @@ flexplot_modify_prediction = function(prediction, axis, num.models, break.me, bi
 
     
   if (!is.na(axis[2]) & length(num.models)>1){
-    stop("Sorry. I can't plot the model(s) lines when there are already lines in the plot. Try putting it in the given area (e.g., y~ x + z | b should become y~ x | b + z), or choose to display only one model")
+    stop(gettext("Sorry. I can't plot the model(s) lines when there are already lines in the plot. Try putting it in the given area (e.g., y~ x + z | b should become y~ x | b + z), or choose to display only one model"), domain=NA)
   }
   
   
@@ -577,6 +574,6 @@ check_same_variables_in_prediction = function(formula, prediction=NULL) {
   not_there = which(!(variables_in_formula %in% variables_in_dataset))
   if (length(not_there)<1) return(NULL)
   missing_vars = paste0(variables_in_formula[not_there], collapse=",")
-  stop(paste0("The variable(s) '", missing_vars, "' are not in your prediction dataset."))
+  stop(gettextf("The variable(s) '%s' are not in your prediction dataset.", missing_vars), domain=NA)
 }
 #

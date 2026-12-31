@@ -4,7 +4,7 @@ compare_fits_binned_observations = function(models, data, frames, outcome) {
   success = NULL
   for (model in models) {
     if (!inherits(model, "glm") || model$family$family != "binomial") {
-      stop("Binned observations currently require binomial GLMs.", call.=FALSE)
+      stop(gettext("Binned observations currently require binomial GLMs."), call.=FALSE, domain=NA)
     }
     response = stats::model.response(compare_fits_model_frame(model))
     if (is.factor(response)) {
@@ -12,23 +12,23 @@ compare_fits_binned_observations = function(models, data, frames, outcome) {
     } else {
       coded = data[[outcome]]
       if ((!is.numeric(coded) && !is.logical(coded)) || !all(coded %in% c(0, 1))) {
-        stop("Binned observations require individual binary outcomes, not proportions or trial counts.", call.=FALSE)
+        stop(gettext("Binned observations require individual binary outcomes, not proportions or trial counts."), call.=FALSE, domain=NA)
       }
       coded = as.numeric(coded)
     }
     if (!is.null(success) && !identical(success, coded)) {
-      stop("Compared binomial models use different success coding.", call.=FALSE)
+      stop(gettext("Compared binomial models use different success coding."), call.=FALSE, domain=NA)
     }
     success = coded
   }
   groups = attr(frames[[1]], "observation_groups")
   if (length(groups) != nrow(frames[[1]]) ||
       !identical(sort(unlist(groups, use.names=FALSE)), seq_len(nrow(data)))) {
-    stop("Observed prediction rows do not identify the eligible observations.", call.=FALSE)
+    stop(gettext("Observed prediction rows do not identify the eligible observations."), call.=FALSE, domain=NA)
   }
   for (frame in frames) {
     if (!identical(attr(frame, "observation_groups"), groups)) {
-      stop("Compared models do not share the same observed prediction groups.", call.=FALSE)
+      stop(gettext("Compared models do not share the same observed prediction groups."), call.=FALSE, domain=NA)
     }
   }
   summary = frames[[1]]

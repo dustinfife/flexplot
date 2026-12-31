@@ -79,7 +79,7 @@ flexplot_ghost_reference_data = function(data, given,
   }
   
   if (nrow(k) == 0) {
-    stop("No observations match the ghost reference.")
+    stop(gettext("No observations match the ghost reference."), domain=NA)
   }
   
   k
@@ -99,8 +99,7 @@ flexplot_ghost_categorical_prediction = function(reference_data, axis, given, da
     n=dplyr::n_distinct(.data[[axis[1]]]), .groups="drop"
   )
   if (any(categories$n < 2)) {
-    stop("Categorical prediction ghost lines require at least two x categories for each model in the reference panel.",
-         call.=FALSE)
+    stop(gettext("Categorical prediction ghost lines require at least two x categories for each model in the reference panel."), call.=FALSE, domain=NA)
   }
   # Reuse the ordinary markers' dodge/slot calculation without fitting a model
   # or evaluating predictions again. Explicit model groups retain curve identity.
@@ -118,8 +117,7 @@ flexplot_ghost_prediction_data = function(reference_data, axis, given, data,
                                            use_magnet=FALSE, comparison=FALSE) {
   display_given = flexplot_magnet_display_given(reference_data, given)
   if (any(vapply(reference_data[display_given], dplyr::n_distinct, integer(1)) != 1)) {
-    stop("Prediction ghost lines require one reference category or bin per conditioning variable.",
-         call.=FALSE)
+    stop(gettext("Prediction ghost lines require one reference category or bin per conditioning variable."), call.=FALSE, domain=NA)
   }
   # Average duplicate x/model rows using predictions already calculated by
   # the comparison's chosen prediction method.
@@ -155,12 +153,10 @@ flexplot_ghost_prediction_data = function(reference_data, axis, given, data,
 flexplot_ghost_categorical_data = function(reference_data, full_data, outcome, axis,
                                             given, ghost.reference, spread, plot.type) {
   if (plot.type %in% c("boxplot", "violin", "line")) {
-    stop("Categorical ghost summaries require a summary plot, not plot.type='",
-         plot.type, "'.", call.=FALSE)
+    stop(gettextf("Categorical ghost summaries require a summary plot, not plot.type='%s'.", plot.type), call.=FALSE, domain=NA)
   }
   if (any(lengths(ghost.reference[given]) != 1)) {
-    stop("Categorical ghost summaries require one reference category or bin per conditioning variable.",
-         call.=FALSE)
+    stop(gettext("Categorical ghost summaries require one reference category or bin per conditioning variable."), call.=FALSE, domain=NA)
   }
   display_axis = flexplot_object_axis(full_data, axis)
   x = display_axis[1]
@@ -181,7 +177,7 @@ flexplot_ghost_categorical_data = function(reference_data, full_data, outcome, a
     groups = flexplot_sampling_levels(reference_data[[group]])
     keep = as.character(groups[fitted$group]) %in% as.character(ghost.reference[[axis[2]]])
     fitted = fitted[keep, , drop=FALSE]
-    if (!nrow(fitted)) stop("No observations match the ghost reference.", call.=FALSE)
+    if (!nrow(fitted)) stop(gettext("No observations match the ghost reference."), call.=FALSE, domain=NA)
   }
   coordinates = flexplot_ghost_coordinates(fitted, reference_data)
   # A conditioning variable may itself be named x or y. Keep coordinate fields
@@ -215,9 +211,7 @@ flexplot_ghost_smooth_data = function(reference_data,
   fit_layers = flexplot_ghost_fit_layer(p)
   
   if (length(fit_layers) != 1) {
-    stop(
-      "Expected exactly one fitted layer for the ghost line."
-    )
+    stop(gettext("Expected exactly one fitted layer for the ghost line."), domain=NA)
   }
   
   d_smooth = ggplot2::ggplot_build(p)$data[[fit_layers]]

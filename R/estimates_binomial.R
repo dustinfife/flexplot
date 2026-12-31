@@ -7,7 +7,7 @@ logistic_estimation_data = function(model) {
                          envir=environment(stats::formula(model))), error=function(e) NULL)
   rows = match(rownames(data), rownames(source))
   if (is.null(source) || anyNA(rows) || !all(variables %in% names(source))) {
-    stop("Cannot recover original predictor values for transformed model terms.", call.=FALSE)
+    stop(gettext("Cannot recover original predictor values for transformed model terms."), call.=FALSE, domain=NA)
   }
   source[rows, , drop=FALSE]
 }
@@ -35,15 +35,13 @@ logistic_predictor_info = function(model, data, variables) {
                             is.character(x) || is.logical(x), logical(1))
     if (!any(categorical)) {
       if (!is.numeric(data[[variable]])) {
-        stop("Cannot construct continuous prediction profiles for '", variable,
-             "'. Use an explicit numeric predictor column and refit the model.", call.=FALSE)
+        stop(gettextf("Cannot construct continuous prediction profiles for '%s'. Use an explicit numeric predictor column and refit the model.", variable), call.=FALSE, domain=NA)
       }
       result[[variable]] = list(categorical=FALSE)
       next
     }
     if (length(indices) != 1L) {
-      stop("Predictor '", variable, "' has multiple fitted representations. ",
-           "Use separate explicit predictor columns before calling estimates().", call.=FALSE)
+      stop(gettextf("Predictor '%s' has multiple fitted representations. Use separate explicit predictor columns before calling estimates().", variable), call.=FALSE, domain=NA)
     }
     expression = expressions[[indices]]
     key = keys[indices]
@@ -54,8 +52,7 @@ logistic_predictor_info = function(model, data, variables) {
       if (!is.call(expression) || length(expression) < 2L || !is.symbol(head) ||
           !as.character(head) %in% c("factor", "as.factor", "ordered", "as.ordered") ||
           !identical(expression[[2]], as.name(variable))) {
-        stop("Unsupported categorical transformation '", key, "' in estimates(). ",
-             "Create an explicit factor column and refit the model.", call.=FALSE)
+        stop(gettextf("Unsupported categorical transformation '%s' in estimates(). Create an explicit factor column and refit the model.", key), call.=FALSE, domain=NA)
       }
     }
     fitted = frame[[key]]
@@ -66,8 +63,7 @@ logistic_predictor_info = function(model, data, variables) {
       length(unique(data[[variable]][as.character(fitted) == level])) == 1L
     }, logical(1))
     if (anyNA(rows) || !all(unique_inputs)) {
-      stop("Cannot map fitted levels of '", key, "' to unique original inputs. ",
-           "Create an explicit factor column and refit the model.", call.=FALSE)
+      stop(gettextf("Cannot map fitted levels of '%s' to unique original inputs. Create an explicit factor column and refit the model.", key), call.=FALSE, domain=NA)
     }
     result[[variable]] = list(categorical=TRUE, variable=variable, key=key,
                                expression=expression, levels=fitted_levels,
@@ -87,8 +83,7 @@ logistic_set_factor = function(data, predictor, level) {
   fitted = tryCatch(stats::model.frame(formula, data=data, na.action=stats::na.pass)[[1]],
                      error=function(e) NULL)
   if (is.null(fitted) || anyNA(fitted) || !all(as.character(fitted) == level)) {
-    stop("Cannot safely construct predictions for categorical transformation '",
-         predictor$key, "'. Use an explicit factor column and refit the model.", call.=FALSE)
+    stop(gettextf("Cannot safely construct predictions for categorical transformation '%s'. Use an explicit factor column and refit the model.", predictor$key), call.=FALSE, domain=NA)
   }
   data
 }

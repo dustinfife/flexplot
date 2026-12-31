@@ -127,17 +127,17 @@ flexplot_jasp2 = function(jaspResults, dataset, options) {
   if (!is.null(jaspResults[["resultsTable"]])) return()
 
   # Create Table
-  resultsTable <- createJaspTable(title="Flexplot Table")
+  resultsTable <- createJaspTable(title=gettext("Flexplot Table"))
   resultsTable$dependOn(c("variables", "dependent", "confidence", "type"))
   resultsTable$addCitation("Fife, Dustin A. (2019). Flexplot (Version 0.9.2) [Computer software].")
 
   resultsTable$showSpecifiedColumnsOnly <- TRUE
 
   ### add columns to table
-  resultsTable$addColumnInfo(name = "var",   title = "Variable",   type = "string", combine = TRUE)
-  resultsTable$addColumnInfo(name = "mean",   title = "Mean",   type = "string", combine = TRUE)
-  resultsTable$addColumnInfo(name = "median",   title = "Median",   type = "string", combine = TRUE)
-  resultsTable$addColumnInfo(name = "typ",   title = "Type",   type = "string", combine = TRUE)
+  resultsTable$addColumnInfo(name = "var",   title = gettext("Variable"),   type = "string", combine = TRUE)
+  resultsTable$addColumnInfo(name = "mean",   title = gettext("Mean"),   type = "string", combine = TRUE)
+  resultsTable$addColumnInfo(name = "median",   title = gettext("Median"),   type = "string", combine = TRUE)
+  resultsTable$addColumnInfo(name = "typ",   title = gettext("Storage Type"),   type = "string", combine = TRUE)
 
   #### tell jasp how many rows we expect
   if (ready)
@@ -149,11 +149,10 @@ flexplot_jasp2 = function(jaspResults, dataset, options) {
       "var" = variable,
       "mean" = mean(dataset[[encodeColNames(variable)]]),
       "median" = median(dataset[[encodeColNames(variable)]]),
-      "typ" = mode(dataset[[encodeColNames(variable)]])))
+      "typ" = .jaspStorageModeLabel(mode(dataset[[encodeColNames(variable)]]))))
   }
   #f <- paste0(options$dependent, "~", paste0(options$variables, collapse="+"))
   #message <- options$variables
-  resultsTable$addFootnote(message="hello", symbol="<em>Note.</em>")
 
   jaspResults[["resultsTable"]] <- resultsTable
 }

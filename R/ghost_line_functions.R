@@ -7,7 +7,7 @@
 flexplot_ghost_reference_level = function(values) {
   choices = levels(values)
   if (is.null(choices)) choices = as.character(flexplot_sampling_levels(values))
-  if (!length(choices)) stop("No observed levels are available for the ghost reference.",call.=FALSE)
+  if (!length(choices)) stop(gettext("No observed levels are available for the ghost reference."), call.=FALSE, domain=NA)
   choices[max(1L,round(length(choices)/2))]
 }
 
@@ -18,7 +18,7 @@ create_ghost_reference= function(formula = NULL, data, given=NULL, ghost.referen
     list.na = list(given=given, axis=axis, bins=bins)
     isnull =  names(which(unlist(lapply(list.na, is.null))))
     if (length(isnull)>0){
-      stop(paste0("You must either provide a formula OR all variables requested. It looks like you're missing the variable ", paste0(isnull, collapse=", ")))
+      stop(gettextf("You must either provide a formula OR all variables requested. It looks like you're missing the variable %s", paste0(isnull, collapse=", ")), domain=NA)
     }
   } else {
     vars = flexplot_prep_variables(formula, data=data)
@@ -56,7 +56,7 @@ create_ghost_reference= function(formula = NULL, data, given=NULL, ghost.referen
         middle = flexplot_ghost_reference_level(l)
         ghost.reference[[to.ghost[i]]] = middle
         
-        message(paste0("Hey-yo: You didn't choose ghost.reference values for ", to.ghost[i], ", which means I get to chose it. That shows a lot of trust. I appreciate that. I won't let you down.\n"))
+        message(gettextf("Hey-yo: You didn't choose ghost.reference values for %s, which means I get to chose it. That shows a lot of trust. I appreciate that. I won't let you down.\n", to.ghost[i]), domain=NA)
         #### when they supply ghost reference information
       } else {
         
@@ -97,7 +97,7 @@ create_ghost_reference= function(formula = NULL, data, given=NULL, ghost.referen
       ghost.reference[[to.bin[b]]]=middle
     }
 
-    message(paste0("Note: You didn't specify a reference for the ghost line, which means I get to chose it. That shows a lot of trust. I appreciate that. I won't let you down."))
+    message(gettext("Note: You didn't specify a reference for the ghost line, which means I get to chose it. That shows a lot of trust. I appreciate that. I won't let you down."), domain=NA)
     
     #### if they specify a reference group for some of them, but not all
   }

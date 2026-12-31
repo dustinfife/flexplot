@@ -28,13 +28,13 @@ make.formula = function(response, predictors, random=NULL) {
 # an explicit opt-in for expressions supplied by trusted R callers.
 formula_component = function(x, response=FALSE) {
   if (inherits(x, "formula")) {
-    if (length(x) != 2L) stop("Use a one-sided formula for a formula component.", call.=FALSE)
+    if (length(x) != 2L) stop(gettext("Use a one-sided formula for a formula component."), call.=FALSE, domain=NA)
     return(x[[2]])
   }
   if (is.language(x)) return(x)
   if (response) {
     if (!is.character(x) || length(x) != 1L || is.na(x) || !nzchar(x)) {
-      stop("response must be one column name or an explicit language object.", call.=FALSE)
+      stop(gettext("response must be one column name or an explicit language object."), call.=FALSE, domain=NA)
     }
     return(as.name(x))
   }
@@ -43,7 +43,7 @@ formula_component = function(x, response=FALSE) {
   # GUI selections use symbols instead, so columns named 0 or 1 stay literal.
   if (is.character(x) && length(x) == 1L && x %in% c("0", "1")) return(as.numeric(x))
   if (!is.character(x) && !is.list(x)) {
-    stop("predictors must be column names or explicit language objects.", call.=FALSE)
+    stop(gettext("predictors must be column names or explicit language objects."), call.=FALSE, domain=NA)
   }
   parts = lapply(x, formula_component, response=TRUE)
   Reduce(formula_add_component, parts)
@@ -54,14 +54,13 @@ formula_add_component = function(lhs, rhs) call("+", lhs, rhs)
 formula_random_component = function(random) {
   if (is.language(random)) return(formula_component(random))
   if (!is.character(random) || length(random) != 1L || is.na(random)) {
-    stop("random must be one random-effects string or an explicit formula/call.", call.=FALSE)
+    stop(gettext("random must be one random-effects string or an explicit formula/call."), call.=FALSE, domain=NA)
   }
   # The random argument historically accepts lmer syntax, not a column name.
   # Parse without evaluation, then permit only the random-effects grammar.
   expr = tryCatch(str2lang(random), error=identity)
   if (!formula_random_syntax(expr)) {
-    stop("Unsupported random-effects string. Use names and random-effects operators; ",
-         "supply a one-sided formula for trusted transformations.", call.=FALSE)
+    stop(gettext("Unsupported random-effects string. Use names and random-effects operators; supply a one-sided formula for trusted transformations."), call.=FALSE, domain=NA)
   }
   expr
 }

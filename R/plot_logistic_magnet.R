@@ -67,8 +67,7 @@ magnet_plot = function(formula, data,
   missing_vars = setdiff(required_vars, names(data))
   
   if (length(missing_vars) > 0) {
-    stop("Variables not found in data: ",
-         paste(missing_vars, collapse = ", "))
+    stop(gettextf("Variables not found in data: %s", paste(missing_vars, collapse=", ")), domain=NA)
   }
   
   data = data[stats::complete.cases(data[, required_vars, drop = FALSE]), ,

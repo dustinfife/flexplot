@@ -49,8 +49,7 @@ flexplot_magnet_breaks = function(break.me, breaks, data, labels, bins=3) {
   }
   if (is.null(names(breaks)) || any(!names(breaks) %in% break.me) ||
       anyDuplicated(names(breaks))) {
-    stop("Name each custom magnet break once, using a variable to be binned: ",
-         paste(break.me, collapse=", "), call.=FALSE)
+    stop(gettextf("Name each custom magnet break once, using a variable to be binned: %s", paste(break.me, collapse=", ")), call.=FALSE, domain=NA)
   }
 
   result = stats::setNames(vector("list", length(break.me)), break.me)
@@ -115,7 +114,7 @@ flexplot_magnet_object = function(data, outcome, axis, given=NA,
   groups = unique(c(display_axis, display_given))
   groups = groups[!is.na(groups) & nzchar(groups)]
   data = data[stats::complete.cases(data[c(outcome, groups)]), , drop=FALSE]
-  if (!nrow(data)) stop("No complete observations available for a magnet plot.", call.=FALSE)
+  if (!nrow(data)) stop(gettext("No complete observations available for a magnet plot."), call.=FALSE, domain=NA)
   
   # Accept either raw data or data already prepared for magnet plots.
   if (!"y_scaled" %in% names(data)) {
@@ -255,11 +254,7 @@ flexplot_magnet_object = function(data, outcome, axis, given=NA,
       show.legend=FALSE
     ) +
     flexplot_magnet_y_scale(outcome_labels) +
-    ggplot2::labs(
-      title="Magnet Plot",
-      x=xvar,
-      y=outcome
-    ) +
+    ggplot2::labs(title=gettext("Magnet Plot"), x=xvar, y=outcome) +
     ggplot2::theme_bw() +
     ggplot2::guides(
       color=ggplot2::guide_legend(
@@ -308,7 +303,7 @@ flexplot_ghost_magnet_data = function(final, reference_data, given, data, axis) 
   ))
   
   if (length(fitted_layers) != 1) {
-    stop("Expected exactly one magnet prediction layer.")
+    stop(gettext("Expected exactly one magnet prediction layer."), domain=NA)
   }
   
   predictions = final$layers[[fitted_layers]]$data
@@ -323,8 +318,7 @@ flexplot_ghost_magnet_data = function(final, reference_data, given, data, axis) 
   
   display_given = flexplot_magnet_display_given(data, given)
   if (any(vapply(reference_data[display_given], dplyr::n_distinct, integer(1)) != 1)) {
-    stop("Magnet ghost lines require one reference category or bin per conditioning variable.",
-         call.=FALSE)
+    stop(gettext("Magnet ghost lines require one reference category or bin per conditioning variable."), call.=FALSE, domain=NA)
   }
   
   reference = predictions
@@ -345,7 +339,7 @@ flexplot_ghost_magnet_data = function(final, reference_data, given, data, axis) 
   }
   
   if (!nrow(reference)) {
-    stop("No magnet predictions match the ghost reference.")
+    stop(gettext("No magnet predictions match the ghost reference."), domain=NA)
   }
   
   # Repeat the reference relationships in every panel, including their source.

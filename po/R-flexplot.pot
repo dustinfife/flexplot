@@ -1,0 +1,1062 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flexplot 0.27.0\n"
+"Report-Msgid-Bugs-To: https://github.com/dustinfife/flexplot/issues\n"
+"POT-Creation-Date: 2026-12-31 20:19\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Binned observations currently require binomial GLMs."
+msgstr ""
+
+msgid "Binned observations require individual binary outcomes, not proportions or trial counts."
+msgstr ""
+
+msgid "Compared binomial models use different success coding."
+msgstr ""
+
+msgid "Observed prediction rows do not identify the eligible observations."
+msgstr ""
+
+msgid "Compared models do not share the same observed prediction groups."
+msgstr ""
+
+msgid "Cannot inspect the fitted response expression for %1$s (%2$s); its response scale cannot be verified."
+msgstr ""
+
+msgid "Transformed model responses are unsupported in compare_fits(): %1$s uses response '%2$s'. Predictions may be on a different scale from the plotted outcome. Use models with the same untransformed response variable."
+msgstr ""
+
+msgid "Cannot recover model variables for class '%s'. A compatible model/formula adapter is required."
+msgstr ""
+
+msgid "Cannot identify the random forest estimation rows."
+msgstr ""
+
+msgid "Cannot reliably identify estimation observations for model class '%s'. Supply a model with a recoverable model frame."
+msgstr ""
+
+msgid "Compared binomial models use different success coding: model%1$s uses levels [%2$s], whereas model%3$s uses [%4$s]. The first level is failure; the remaining level is success. Refit both models using the same outcome level order and success event."
+msgstr ""
+
+msgid "Binomial outcome coding for '%1$s' in 'data' does not match model%2$s. Fitted outcome levels are [%3$s] (success: %4$s), but supplied data uses [%5$s]. Restore the fitted outcome level order in data, or refit both models with the desired coding. Changing only the ordered-factor attribute is allowed."
+msgstr ""
+
+msgid "Cannot identify unique estimation observations for this model."
+msgstr ""
+
+msgid "Cannot verify observation identities against the model's estimation data."
+msgstr ""
+
+msgid "Cannot align model observations with 'data': row identities or values differ. Supply the original observations with their original row names."
+msgstr ""
+
+msgid "Variables missing from 'data': %s"
+msgstr ""
+
+msgid "The models have no common eligible estimation observations in 'data'."
+msgstr ""
+
+msgid "Averaging predicted category labels is unsupported. Use a model/prediction type that returns numeric responses or binary probabilities."
+msgstr ""
+
+msgid "The prediction method must return one finite numeric prediction per observation."
+msgstr ""
+
+msgid "The model's prediction method did not return scalar 'prediction' and 'model' columns."
+msgstr ""
+
+msgid "Prediction row identities do not match the supplied observations; refusing to reorder rows."
+msgstr ""
+
+msgid "Predictions do not align with the supplied observations; refusing to recycle rows."
+msgstr ""
+
+msgid "report.se=TRUE is supported for lm and glm response/link predictions only."
+msgstr ""
+
+msgid "prediction_method must be \"marginal\", \"observed\", or \"reference\"."
+msgstr ""
+
+msgid "Use original variable names in the compare_fits() plotting formula; put transformations and interactions in the fitted model formula."
+msgstr ""
+
+msgid "The models must have the same outcome variable."
+msgstr ""
+
+msgid "The plotting formula and fitted models must have the same outcome."
+msgstr ""
+
+msgid "Mixed-model comparisons require one shared grouping variable."
+msgstr ""
+
+msgid "Both models must be mixed models when comparing random effects."
+msgstr ""
+
+msgid "Binned observations require a numeric x predictor."
+msgstr ""
+
+msgid "observation.type='binned' requires prediction_method='observed' and pred.type='response'."
+msgstr ""
+
+msgid "Some of the model's predicted values are beyond the range of the original y-values. I'm truncating the y-axis to preserve the original scale."
+msgstr ""
+
+msgid "Binned observations require an x predictor rendered on a numeric axis."
+msgstr ""
+
+msgid "Multicategory forest probabilities are not supported by compare_fits()."
+msgstr ""
+
+msgid "Multicategory tree probabilities are not supported by compare_fits()."
+msgstr ""
+
+msgid "num_points must be an integer >= 2."
+msgstr ""
+
+msgid "Prediction grid is missing displayed variables."
+msgstr ""
+
+msgid "Marginal report.se=TRUE currently supports lm/glm only."
+msgstr ""
+
+msgid "Cannot recover original predictor values for transformed model terms."
+msgstr ""
+
+msgid "Cannot construct continuous prediction profiles for '%s'. Use an explicit numeric predictor column and refit the model."
+msgstr ""
+
+msgid "Predictor '%s' has multiple fitted representations. Use separate explicit predictor columns before calling estimates()."
+msgstr ""
+
+msgid "Unsupported categorical transformation '%s' in estimates(). Create an explicit factor column and refit the model."
+msgstr ""
+
+msgid "Cannot map fitted levels of '%s' to unique original inputs. Create an explicit factor column and refit the model."
+msgstr ""
+
+msgid "Cannot safely construct predictions for categorical transformation '%s'. Use an explicit factor column and refit the model."
+msgstr ""
+
+msgid "Association plots with a second-axis predictor are not supported."
+msgstr ""
+
+msgid "Proportion"
+msgstr ""
+
+msgid "To fit a logistic curve, the outcome must have exactly two levels."
+msgstr ""
+
+msgid "To fit a logistic curve, you must have only two levels of your outcome variable."
+msgstr ""
+
+msgid "method must be a fitting function or a single fitting-method name."
+msgstr ""
+
+msgid "Unknown fitting method: %s"
+msgstr ""
+
+msgid "count"
+msgstr ""
+
+msgid "Theoretical Quantiles"
+msgstr ""
+
+msgid "Sample Quantiles of %s"
+msgstr ""
+
+msgid "density"
+msgstr ""
+
+msgid "A row facet variable is required after a blank first variable."
+msgstr ""
+
+msgid "It looks like you're trying to plot more than 6 groups. I gotta give it to you...you're ambitious! Alas, things get a little crowded with that many colors, lines, and symbols. So I'm keeping the colors, ditching the fancy symbols and line types, and hiding the legend. Don't worry, all your data are still there. I hope we can still be friends."
+msgstr ""
+
+msgid "Flexplot Table"
+msgstr ""
+
+msgid "Variable"
+msgstr ""
+
+msgid "Mean"
+msgstr ""
+
+msgid "Median"
+msgstr ""
+
+msgid "Storage Type"
+msgstr ""
+
+msgid "Name each custom magnet break once, using a variable to be binned: %s"
+msgstr ""
+
+msgid "No complete observations available for a magnet plot."
+msgstr ""
+
+msgid "Magnet Plot"
+msgstr ""
+
+msgid "Expected exactly one magnet prediction layer."
+msgstr ""
+
+msgid "Magnet ghost lines require one reference category or bin per conditioning variable."
+msgstr ""
+
+msgid "No magnet predictions match the ghost reference."
+msgstr ""
+
+msgid "No observations match the ghost reference."
+msgstr ""
+
+msgid "Categorical prediction ghost lines require at least two x categories for each model in the reference panel."
+msgstr ""
+
+msgid "Prediction ghost lines require one reference category or bin per conditioning variable."
+msgstr ""
+
+msgid "Categorical ghost summaries require a summary plot, not plot.type='%s'."
+msgstr ""
+
+msgid "Categorical ghost summaries require one reference category or bin per conditioning variable."
+msgstr ""
+
+msgid "Expected exactly one fitted layer for the ghost line."
+msgstr ""
+
+msgid "Prediction draws require an untransformed visualization formula with literal x/group/panel names."
+msgstr ""
+
+msgid "Predictor names model and prediction are reserved for prediction metadata."
+msgstr ""
+
+msgid "prediction.draw must name a separate draw-identifier column, not a plotting variable, model, or prediction."
+msgstr ""
+
+msgid "prediction.alpha must be a number between zero and one."
+msgstr ""
+
+msgid "Supply a nonempty prediction data frame with prediction and draw-identifier columns."
+msgstr ""
+
+msgid "Prediction draw identifiers must be nonmissing scalar values."
+msgstr ""
+
+msgid "Prediction draws require one finite numeric prediction per row."
+msgstr ""
+
+msgid "Prediction draw mode currently represents one model. Use model for model identity and prediction.draw for draw identity."
+msgstr ""
+
+msgid "Prediction draws require an x predictor, not a distribution plot."
+msgstr ""
+
+msgid "Prediction draw coordinates must map to the displayed x, group, and panel levels."
+msgstr ""
+
+msgid "Prediction draw groups and panels must use observed display levels; unknown levels cannot receive native positions."
+msgstr ""
+
+msgid "Supply one prediction per draw and displayed x/group/panel coordinate. Use prepare_flexplot()$grid, or summarize upstream; draw values are never averaged by the renderer."
+msgstr ""
+
+msgid "Magnet prediction draws must be probabilities between zero and one."
+msgstr ""
+
+msgid "Difference"
+msgstr ""
+
+msgid "Difference (%1$s-%2$s)"
+msgstr ""
+
+msgid "Expected binned second-axis variable: %s"
+msgstr ""
+
+msgid "Multinomial probability plots are not yet supported for categorical outcomes with numeric predictors. Axis reversal is only available for descriptive plots, without model predictions or compare_fits()."
+msgstr ""
+
+msgid "Automatic axis reversal is not supported with related=TRUE."
+msgstr ""
+
+msgid "Automatic axis reversal requires a single categorical outcome and a single numeric predictor. Second-axis variables, interactions, and unresolved transformations are not supported."
+msgstr ""
+
+msgid "Automatic axis reversal supports at most two additive conditioning variables."
+msgstr ""
+
+msgid "Multinomial probability plots are not yet supported. The axes were reversed to display the numeric predictor's distribution across outcome categories."
+msgstr ""
+
+msgid "Formula transformation must return one value per data row."
+msgstr ""
+
+msgid "Currently, the 'related' option is only available when there's a single predictor."
+msgstr ""
+
+msgid "Sorry, I can only accept two levels of the grouping variable when related=T."
+msgstr ""
+
+msgid "Sorry, the length of the two groups are not the same. I can only create difference scores when the group sizes are identical."
+msgstr ""
+
+msgid "Howdy! Looks like you forgot to include a dataset! Kinda hard to plot something with no data. Or so I've heard. What do I know? I'm just a computer."
+msgstr ""
+
+msgid "You know what? It seems you have, my dear user, tried using a variable more than once (specifically, %s). That's not something I can do! \n\nBut we can still be friends"
+msgstr ""
+
+msgid "Ru oh! Somebody done made a mistake! Looks like you either spelled something wrong, or included a variable not in your dataset! Have you considered spellcheck? (Oh, btw, it was the variable(s) %s that caused a problem"
+msgstr ""
+
+msgid "Logistic regression with a categorical predictor requires a magnet plot."
+msgstr ""
+
+msgid "Magnet plots require an outcome coded 0/1."
+msgstr ""
+
+msgid "You must name your breaks if you provide them. Be sure to do that. (e.g., breaks = list(variable1=c(5, 10, 15)), variable2=c(0,1,2))"
+msgstr ""
+
+msgid "I can't find %1$s in your list of variables to be binned (%2$s). Did you spell everything right?"
+msgstr ""
+
+msgid "Plot axes must be column names joined with + after formula transformations."
+msgstr ""
+
+msgid "Sorry. I can't plot the model(s) lines when there are already lines in the plot. Try putting it in the given area (e.g., y~ x + z | b should become y~ x | b + z), or choose to display only one model"
+msgstr ""
+
+msgid "The variable(s) '%s' are not in your prediction dataset."
+msgstr ""
+
+msgid "String-based plotting has been retired; plot.string=TRUE is no longer supported. Modify the returned ggplot object directly instead."
+msgstr ""
+
+msgid "Prediction draws support numeric or binary outcomes, not association plots."
+msgstr ""
+
+msgid "Prediction draws do not support paired-difference or ghost overlays."
+msgstr ""
+
+msgid "plot.type='%1$s' requires a categorical x variable; '%2$s' is continuous numeric."
+msgstr ""
+
+msgid "Sorry, two-model comparisons don't currently support a second-axis variable (in this case, %1$s). Try placing it in panels instead:\n\n%2$s"
+msgstr ""
+
+msgid "Prediction ghost lines with a second-axis grouping variable are not yet supported. Use one primary predictor without a second axis."
+msgstr ""
+
+msgid "Prediction ghost lines require a conditioning variable to identify reference and destination panels."
+msgstr ""
+
+msgid "No complete observations are available for the selected plot variables."
+msgstr ""
+
+msgid "flexplota requires jmvcore to be installed (restart may be required)"
+msgstr ""
+
+msgid "You must specify either `position` or `width`/`height`."
+msgstr ""
+
+msgid "`position_jitterdodged()` requires at least one aesthetic to dodge by"
+msgstr ""
+
+msgid "%s requires non-overlapping x intervals"
+msgstr ""
+
+msgid "Neither y nor ymax defined"
+msgstr ""
+
+msgid "No observed levels are available for the ghost reference."
+msgstr ""
+
+msgid "You must either provide a formula OR all variables requested. It looks like you're missing the variable %s"
+msgstr ""
+
+msgid "Hey-yo: You didn't choose ghost.reference values for %s, which means I get to chose it. That shows a lot of trust. I appreciate that. I won't let you down."
+msgstr ""
+
+msgid "Note: You didn't specify a reference for the ghost line, which means I get to chose it. That shows a lot of trust. I appreciate that. I won't let you down."
+msgstr ""
+
+msgid "Logistic regression requires a numeric 0/1 outcome or a categorical outcome with exactly two observed levels."
+msgstr ""
+
+msgid "Univariate Plots"
+msgstr ""
+
+msgid "Count"
+msgstr ""
+
+msgid "Plot of the Statistical Model"
+msgstr ""
+
+msgid "Parameter Estimates"
+msgstr ""
+
+msgid "Estimate"
+msgstr ""
+
+msgid "Standard Error"
+msgstr ""
+
+msgid "z-statistic"
+msgstr ""
+
+msgid "Note: the default link for %1$s was used (the %2$s function)."
+msgstr ""
+
+msgid "You must specify a dependent variable to view a graphic"
+msgstr ""
+
+msgid "You must have at least one independent variable to do paneling"
+msgstr ""
+
+msgid "glmbasic requires jmvcore to be installed (restart may be required)"
+msgstr ""
+
+msgid "No complete observations are available for this model."
+msgstr ""
+
+msgid "Logistic regression requires exactly two observed outcome levels."
+msgstr ""
+
+msgid "Logistic regression requires a numeric 0/1 outcome or a two-level categorical outcome, with both levels observed."
+msgstr ""
+
+msgid "The selected distribution requires a finite numeric outcome. For a two-level categorical outcome, choose Binomial / Logistic."
+msgstr ""
+
+msgid "Count regression requires nonnegative integer counts, including at least one positive count."
+msgstr ""
+
+msgid "Gamma regression requires strictly positive outcomes."
+msgstr ""
+
+msgid "Gaussian regression requires an outcome that varies."
+msgstr ""
+
+msgid "The model is not estimable because its terms are rank deficient. Remove redundant terms or check empty factor combinations."
+msgstr ""
+
+msgid "The model is not estimable or did not converge. Check redundant terms, sparse categories, separation, and the number of complete observations."
+msgstr ""
+
+msgid "Negative Binomial dispersion could not be estimated."
+msgstr ""
+
+msgid "Choose exactly one fitted-model predictor for the plot x variable; this model has no predictors."
+msgstr ""
+
+msgid "The requested prediction profiles leave the positive domain of the Gamma inverse link. Reconsider the model or plotting layout."
+msgstr ""
+
+msgid "Sorry, but some variables in formula don't match what's in the model. Specifically, these variables are your in your formula, but not in the model:\n    %s"
+msgstr ""
+
+msgid "Sorry, but some variables in formula don't match what's in the dataset. Specifically: %s. Did you input the wrong dataset?"
+msgstr ""
+
+msgid "location must be a probability strictly between 0 and 1."
+msgstr ""
+
+msgid "Model must be a logistic regression model"
+msgstr ""
+
+msgid "Note: You didn't specify predictions for:\n      %s\nI'm going to predict the average for quantitative variables and take the first level of categorical predictors."
+msgstr ""
+
+msgid "Hmmm. It looks like one of your coefficients is NA. Did you include a predictor with no variability?"
+msgstr ""
+
+msgid "youtube_plot() requires the optional package 'extrafont'."
+msgstr ""
+
+msgid "Must provide either 'plot' or 'data' + 'outcome_var'"
+msgstr ""
+
+msgid "logistic_overlay() requires a continuous numeric x-axis variable with at least %s distinct nonmissing values."
+msgstr ""
+
+msgid "Note: your models were fit to two different datasets.\nThis is *probably* because you have missing data in one, but not the other.\nI'm going to make the dangerous assumption this is the case and do some ninja moves\n in the background (hiya!). If you don't want me to do this, handle the missing data in advance"
+msgstr ""
+
+msgid "Your outcome variable for your model (%1$s) is not the same as your outcome variable for your avp (%2$s)"
+msgstr ""
+
+msgid "You need to specify a valid formula for added variable plots"
+msgstr ""
+
+msgid "One or more of the variables provided in the lm formula (%1$s) don't match your plotting formula (%2$s)"
+msgstr ""
+
+msgid "Oops! You're asking for a variable position that is larger than the number of predictors in your formula! Pick a smaller number for x."
+msgstr ""
+
+msgid "Oops! I can't find the variable %s in your formula"
+msgstr ""
+
+msgid "Note: I'm removing missing values so the function will work."
+msgstr ""
+
+msgid "Could not resolve '%1$s' or '%2$s' in the dataset."
+msgstr ""
+
+msgid "It looks like you're trying to compare two models with different outcome variables."
+msgstr ""
+
+msgid "One or more of your predictor variables: %s are missing. Did you specify the right dataset and spell the variables correctly?"
+msgstr ""
+
+msgid "extract_data_from_fitted_object: could not recover the original data from this model."
+msgstr ""
+
+msgid "It looks like you're trying to compare two models that are not both lme4 models. I can't do that! Sorry! \n\n Maybe you should go binge Netflix."
+msgstr ""
+
+msgid "Whoa there, tiger. You can't have different random effects for the two models."
+msgstr ""
+
+msgid "something's wrong with how you specified jittering."
+msgstr ""
+
+msgid "(No results found)"
+msgstr ""
+
+msgid "Model %1$s specification: %2$s"
+msgstr ""
+
+msgid "No complete observations are available for both models."
+msgstr ""
+
+msgid "Model 1: %s"
+msgstr ""
+
+msgid "Model 2: %s"
+msgstr ""
+
+msgid "The logit prediction grid contains invalid probabilities."
+msgstr ""
+
+msgid "Logit confidence limits are undefined at saturated probabilities. Disable Confidence intervals or use Probability scale."
+msgstr ""
+
+msgid "No finite logit predictions are available for this plotting grid. Use Probability scale or revise the plot variables."
+msgstr ""
+
+msgid "Use a model predictor on x; place the cluster variable in panels or color / symbol."
+msgstr ""
+
+msgid "CAS comparison requires identical fitted observations for both models."
+msgstr ""
+
+msgid "Model %1$s CAS: %2$s"
+msgstr ""
+
+msgid "Model 2 fixed effects must use selected predictor variables."
+msgstr ""
+
+msgid "No common complete observations are available for both mixed models."
+msgstr ""
+
+msgid "Choose population-level or cluster-specific comparisons."
+msgstr ""
+
+msgid "These intercept-only models have no predictor for an x-axis comparison."
+msgstr ""
+
+msgid "The number of displayed clusters must be a positive integer."
+msgstr ""
+
+msgid "The existing mixed-model visualization requires a simple shared cluster-variable name."
+msgstr ""
+
+msgid "Use a predictor on x; place the cluster variable in panels."
+msgstr ""
+
+msgid "For cluster-specific comparisons, place the shared cluster variable in panels."
+msgstr ""
+
+msgid "%s is not estimable. Check redundant terms, empty factor combinations, and the number of complete observations."
+msgstr ""
+
+msgid "The visualization does not have one supplied fitted prediction stream."
+msgstr ""
+
+msgid "Visualization variables must be predictors in the fitted model (either fitted model for comparisons)."
+msgstr ""
+
+msgid "Choose different model predictors for one x variable, one optional group, and up to two panels."
+msgstr ""
+
+msgid "Use a one-sided model-terms formula with predictor names and interactions only."
+msgstr ""
+
+msgid "The jamovi model-term controls include an intercept; no-intercept formulas are not supported."
+msgstr ""
+
+msgid "Model terms must use the selected predictor variables."
+msgstr ""
+
+msgid "Model terms must be a list of terms."
+msgstr ""
+
+msgid "Quadratic terms require selected numeric predictors."
+msgstr ""
+
+msgid "Too many column notes for superscript lettering."
+msgstr ""
+
+msgid "Invalid theme provided: %s"
+msgstr ""
+
+msgid "Baseline: Zero Model"
+msgstr ""
+
+msgid "Baseline: Mean Model"
+msgstr ""
+
+msgid "Baseline: Full Model"
+msgstr ""
+
+msgid "normal"
+msgstr ""
+
+msgid "logistic"
+msgstr ""
+
+msgid "poisson"
+msgstr ""
+
+msgid "negative binomial"
+msgstr ""
+
+msgid "gamma"
+msgstr ""
+
+msgid "numeric"
+msgstr ""
+
+msgid "character"
+msgstr ""
+
+msgid "logical"
+msgstr ""
+
+msgid "complex"
+msgstr ""
+
+msgid "raw"
+msgstr ""
+
+msgid "list"
+msgstr ""
+
+msgid "Added Variable Plot"
+msgstr ""
+
+msgid "Diagnostic Plots"
+msgstr ""
+
+msgid "It looks like one of your coefficients is NA. Did you include a predictor with no variability?"
+msgstr ""
+
+msgid "Means of Categorical Variables"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "Lower"
+msgstr ""
+
+msgid "95%% Confidence Interval"
+msgstr ""
+
+msgid "Upper"
+msgstr ""
+
+msgid "Mean Differences Between Groups"
+msgstr ""
+
+msgid "Comparison"
+msgstr ""
+
+msgid "Cohen's d"
+msgstr ""
+
+msgid "Regression Slopes and Intercept"
+msgstr ""
+
+msgid "Variables"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Standardized Slope (β)"
+msgstr ""
+
+msgid "Lower β"
+msgstr ""
+
+msgid "Upper β"
+msgstr ""
+
+msgid "Confidence intervals are 95%% confidence intervals.\nAll estimates are conditional estimates."
+msgstr ""
+
+msgid "Model Comparisons (Estimating the Effect of Removing Terms)"
+msgstr ""
+
+msgid "Term"
+msgstr ""
+
+msgid "Semi-partial R Squared"
+msgstr ""
+
+msgid "Semi-partial Bayes Factor"
+msgstr ""
+
+msgid "Inverted Bayes Factor"
+msgstr ""
+
+msgid "Test Statistic"
+msgstr ""
+
+msgid "Statistical Significance"
+msgstr ""
+
+msgid "df (spent)"
+msgstr ""
+
+msgid "df (remaining)"
+msgstr ""
+
+msgid "p-value"
+msgstr ""
+
+msgid "Semi-partials indicate the effect of removing that particular term from the model. Bayes factors are computed using the BIC.\nWhen interactions are present, main-effect R squared and Bayes factor estimates are suppressed."
+msgstr ""
+
+msgid "Semi-partials indicate the effect of removing that particular term from the model. Bayes factors are computed using the BIC."
+msgstr ""
+
+msgid "Use a one-sided formula for a formula component."
+msgstr ""
+
+msgid "response must be one column name or an explicit language object."
+msgstr ""
+
+msgid "predictors must be column names or explicit language objects."
+msgstr ""
+
+msgid "random must be one random-effects string or an explicit formula/call."
+msgstr ""
+
+msgid "Unsupported random-effects string. Use names and random-effects operators; supply a one-sided formula for trusted transformations."
+msgstr ""
+
+msgid "You can't do a margin plot without having a paneled flexplot."
+msgstr ""
+
+msgid "n can't be larger than the number of unique values of"
+msgstr ""
+
+msgid "Sorry, I can only plot one predictor variable at a time"
+msgstr ""
+
+msgid "Variability of Random Effects"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Parameter"
+msgstr ""
+
+msgid "Standard Deviation"
+msgstr ""
+
+msgid "Residual"
+msgstr ""
+
+msgid "Fixed Effects"
+msgstr ""
+
+msgid "t-statistic"
+msgstr ""
+
+msgid "Select exactly one cluster variable, different from the outcome."
+msgstr ""
+
+msgid "Random slopes must use selected predictor variables."
+msgstr ""
+
+msgid "Select a random intercept or at least one random slope."
+msgstr ""
+
+msgid "Mixed Model requires a finite numeric outcome that varies."
+msgstr ""
+
+msgid "The cluster variable needs at least two observed clusters."
+msgstr ""
+
+msgid "The fixed effects are rank deficient. Remove redundant terms; no simplified model is reported."
+msgstr ""
+
+msgid "Choose population-level, cluster-specific, or cluster-adjusted visualization."
+msgstr ""
+
+msgid "The existing mixed-model plot path cannot handle this cluster-variable name. Use a simple cluster name for visualization."
+msgstr ""
+
+msgid "This intercept-only model has no predictor for an x-axis visualization."
+msgstr ""
+
+msgid "For cluster-specific predictions, place the cluster variable in panels or color / symbol."
+msgstr ""
+
+msgid "Refitting REML models with ML for model comparison."
+msgstr ""
+
+msgid "Your AIC is infinite. I can't be sure why, but it may be because you tried to fit continuous data with a poisson model? If so, use a Gamma and try again."
+msgstr ""
+
+msgid "You must provide either a lm formula or a model"
+msgstr ""
+
+msgid "If you don't provide a dataset, you have to provide a model."
+msgstr ""
+
+msgid "You must provide a term"
+msgstr ""
+
+msgid "The term(s):"
+msgstr ""
+
+msgid ","
+msgstr ""
+
+msgid "are not in the model"
+msgstr ""
+
+msgid "CAS requires a fitted linear mixed-effects model (lmerMod)."
+msgstr ""
+
+msgid "CAS currently supports exactly one random-effects grouping factor."
+msgstr ""
+
+msgid "CAS requires an untransformed response variable."
+msgstr ""
+
+msgid "The CAS outcome must match the fitted model response."
+msgstr ""
+
+msgid "CAS requires a numeric response."
+msgstr ""
+
+msgid "Named CAS predictions must identify all fitted model rows uniquely."
+msgstr ""
+
+msgid "CAS predictions must align with the fitted model frame."
+msgstr ""
+
+msgid "Intercept adjustment requires exactly one random-intercept term."
+msgstr ""
+
+msgid "CAS metadata would overwrite model-frame columns:"
+msgstr ""
+
+msgid "Cannot align data with fitted model rows; preserve the original row names."
+msgstr ""
+
+msgid "Data do not match fitted model rows; preserve row identities and values."
+msgstr ""
+
+msgid "Supply outcome_name when model is NULL."
+msgstr ""
+
+msgid "Supply fixed and selected predictions when model is NULL."
+msgstr ""
+
+msgid "The response must be present in d."
+msgstr ""
+
+msgid "CAS marginal predictions require the original fixed-effect variables in the fitted model frame."
+msgstr ""
+
+msgid "CAS does not currently support model offsets."
+msgstr ""
+
+msgid "CAS prediction metadata would overwrite a displayed variable named prediction or model."
+msgstr ""
+
+msgid "CAS fixed-effects prediction failed for this model/predictor structure: %s"
+msgstr ""
+
+msgid "CAS requires one finite fixed-effects prediction per profile row; check the requested predictor domain."
+msgstr ""
+
+msgid "CAS requires a formula with an untransformed response and predictor."
+msgstr ""
+
+msgid "Formula must specify an x predictor."
+msgstr ""
+
+msgid "Supply both random and data when object is NULL."
+msgstr ""
+
+msgid "Plot variables must exist in the fitted model frame."
+msgstr ""
+
+msgid "CAS prediction ghosts do not yet support second-axis grouping."
+msgstr ""
+
+msgid "CAS prediction ghosts require a conditioning variable."
+msgstr ""
+
+msgid "This function only works with flexplot output that includes formula and data."
+msgstr ""
+
+msgid "Magnet plots support one paneling variable."
+msgstr ""
+
+msgid "Variables not found in data: %s"
+msgstr ""
+
+msgid "No complete observations available."
+msgstr ""
+
+msgid "The response variable must be binary and coded as 0/1."
+msgstr ""
+
+msgid "Your predictor variable must be categorical. Use the logistic_overlay function instead."
+msgstr ""
+
+msgid "Your outcome variable must have exactly 2 levels"
+msgstr ""
+
+msgid "Note: your outcome variable levels ("
+msgstr ""
+
+msgid "and"
+msgstr ""
+
+msgid ") are not 1/0."
+msgstr ""
+
+msgid "I have converted them to 1/0, where 1 ="
+msgstr ""
+
+msgid "and 0 ="
+msgstr ""
+
+msgid "You must provide either a flexplot-style formula + data, or a plot."
+msgstr ""
+
+msgid "One or more of your variable names isn't in your dataset"
+msgstr ""
+
+msgid "Specify model or predictors, not both."
+msgstr ""
+
+msgid "outcome must match the model response."
+msgstr ""
+
+msgid "Specify an outcome column, a model formula/object, or a visualization formula."
+msgstr ""
+
+msgid "All predictor names must identify columns in data."
+msgstr ""
+
+msgid "Preparation requires an untransformed outcome variable."
+msgstr ""
+
+msgid "Use an untransformed visualization formula with the same outcome and literal predictor names."
+msgstr ""
+
+msgid "Visualization variables must belong to the specified predictor set."
+msgstr ""
+
+msgid "No complete observations are available for plot preparation."
+msgstr ""
+
+msgid "Prediction preparation currently supports numeric or binary outcomes."
+msgstr ""
+
+msgid "Existing bin representatives fall outside the display breaks; use less precise/custom bin boundaries."
+msgstr ""
+
+msgid "Existing rounded bin representatives cannot cover all display bins; rescale the predictor or supply custom breaks."
+msgstr ""
+
+msgid "Log-odds model overlays require a continuous numeric x variable."
+msgstr ""
+
+msgid "Log Odds"
+msgstr ""
+
+msgid "Well, darn. You've found a limitation of flexplot. Flexplot cannot use visualize when\n         all your variables are categorical. Sorry!"
+msgstr ""
+
+msgid "Note: to visualize more than four variables, I'm going to do an 'added variable plot.'"
+msgstr ""
+
+msgid "Analysis Plot"
+msgstr ""
+
+msgid "Logistic Regression Analysis"
+msgstr ""
+
+msgid "Distribution of Binned Residuals"
+msgstr ""
+
+msgid "Binned Residuals (Logit Scale)"
+msgstr ""
+
+msgid "Binned Residuals vs Fitted Values"
+msgstr ""
+
+msgid "Fitted (Logit Scale)"
+msgstr ""
+
+msgid "Absolute Binned Residuals vs Fitted Values"
+msgstr ""
+
+msgid "Absolute Binned Residuals (Logit Scale)"
+msgstr ""
+
+msgid "Note: one or more of your variables has less than 5 values, yet they're treated as numeric."
+msgstr ""
+
+msgid "Residuals"
+msgstr ""
+
+msgid "Histogram of Residuals"
+msgstr ""
+
+msgid "Fitted"
+msgstr ""
+
+msgid "Residual Dependence Plot"
+msgstr ""
+
+msgid "fitted"
+msgstr ""
+
+msgid "Absolute Value of Residuals"
+msgstr ""
+
+msgid "S-L Plot"
+msgstr ""
+
+msgid "Absolute Value\nof Residuals"
+msgstr ""
